@@ -21,7 +21,7 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   button{ font:inherit; background:none; border:0; cursor:pointer; color:inherit; }
-  button:focus-visible, input:focus-visible, a:focus-visible, main:focus-visible{ outline:3px solid #a8430e; outline-offset:2px; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible, main:focus-visible{ outline:3px solid #a8430e; outline-offset:2px; }
   .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
   .skip-link{ position:absolute; top:-60px; inset-inline-start:12px; z-index:60; background:#fff; color:#17313d; font-weight:700; padding:10px 16px; border-radius:0 0 8px 8px; }
   .skip-link:focus{ top:0; }
@@ -90,7 +90,7 @@
   .item-btn .path{ display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:1px; }
   .no-results{ padding:16px 10px; color:var(--muted); font-size:15px; text-align:right; }
 
-  main.content{ overflow-y:auto; padding:26px 28px 40px; }
+  main.content{ overflow-y:auto; padding:26px 28px 112px; }
   .card{
     background:#fff; border:1px solid var(--line); border-radius:10px;
     max-width:880px; margin:0 auto; padding:28px 34px 30px;
@@ -243,7 +243,7 @@
     .search-count{ font-size:13.5px; }
 
     /* explanation column */
-    main.content{ padding:0 14px 34px; }
+    main.content{ padding:0 14px 106px; }
     .mobile-bar{
       display:block; position:sticky; top:0; z-index:20;
       background:var(--bg); padding:12px 0 10px;
@@ -291,7 +291,7 @@
     .body{ grid-template-columns:56px minmax(0,1fr); }
     header.top h1{ font-size:15px; }
     .rail-btn span{ font-size:9.5px; }
-    main.content{ padding:0 11px 30px; }
+    main.content{ padding:0 11px 102px; }
     .card{ padding:20px 16px 22px; }
     .explain{ font-size:16px; }
   }
@@ -389,10 +389,10 @@
   .agent-form textarea::placeholder{ color:#4f616c; }
   .agent-send{
     flex:0 0 auto; min-height:48px; padding:12px 20px;
-    background:var(--orange); color:#fff; border-radius:14px;
+    background:#b34a10; color:#fff; border-radius:14px;
     font-size:15.5px; font-weight:700;
   }
-  .agent-send:hover:not(:disabled){ background:#d9551a; }
+  .agent-send:hover:not(:disabled){ background:#9c3f0d; }
   .agent-send:disabled{ opacity:.45; cursor:default; }
   @media (max-width:680px){
     .agent-fab{
@@ -778,7 +778,7 @@ var INFO = {
 "wireless":{he:"אלחוטי — Wi-Fi",
  w:"הגדרת הרשתות האלחוטיות של המכשיר: שם רשת (SSID), סיסמה, תדרים 2.4 ו־5 גיגה־הרץ, רשת אורחים נפרדת והצפנה.",
  d:"יוצרים רשת Wi-Fi לעובדים ורשת נפרדת לאורחים, משנים סיסמה ובוחרים ערוץ פנוי.",
- o:["שם רשת (SSID) וסיסמה, הצפנת WPA2 (המאובטחת ביותר בדגם הזה); אפשר גם אימות RADIUS / 802.1x.",
+ o:["שם רשת (SSID) וסיסמה, הצפנת WPA2 (המאובטחת ביותר בדגם הזה); אפשר גם אימות RADIUS / 802.1X.",
     "תדרים: 2.4GHz לטווח, 5GHz למהירות; ערוץ ידני או אוטומטי.",
     "רשת אורחים (Guest) ורשתות נוספות (VAP) עם מדיניות גישה נפרדת ל־LAN ולאינטרנט.",
     "הסתרת שם הרשת, מניעת תקשורת בין תחנות אלחוטיות, וטבלת MAC מורשים."],
@@ -792,7 +792,7 @@ var INFO = {
  o:["כתובת IP ומסכת רשת של המכשיר בכל ממשק LAN.",
     "שרת DHCP: טווח כתובות, שער ברירת מחדל, שרתי DNS למחשבים.",
     "שריון כתובת (Reservation) נעשה דרך Network Object עם כתובת MAC — למדפסת או שרת.",
-    "VLAN (לפי פורט או תג 802.1q), גישור (Bridge), Alias IP ו־Bond בין ממשקים."],
+    "VLAN (לפי פורט או תג 802.1Q), גישור (Bridge), Alias IP ו־Bond בין ממשקים."],
  s:["לוחצים Edit על ממשק ה־LAN ומגדירים כתובת וטווח DHCP.",
     "לשריון כתובת: יוצרים Network Object עם ה־MAC והכתובת הרצויה ב־Users and Objects."],
  warn:"שינוי כתובת ה־LAN מנתק את הגישה לממשק הניהול בכתובת הישנה. רשמו את הכתובת החדשה לפני השמירה. שימו לב: תעבורה בין פורטי LAN Switch אינה מנוטרת או נבדקת במכשיר, בעוד תעבורת Bridge כן."},
@@ -2186,7 +2186,7 @@ var SYNONYMS = {
   "infected":"נגוע וירוס הדבקה בידוד מחשב נגוע",
   "sec-logs":"לוג חסימה למה נחסם אירועים",
   "sysops":"גיבוי שחזור עדכון גרסה firmware איפוס הפעלה מחדש",
-  "tools":"ping traceroute dns tcpdump לכידה חסימה נחסם drop debug cpinfo כלי בדיקה אבחון תקלה מעבד זיכרון ניתוב",
+  "tools":"ping traceroute dns tcpdump לכידה נחסם drop debug cpinfo כלי בדיקה אבחון תקלה מעבד זיכרון ניתוב",
   "opentelemetry":"prometheus grafana metrics מדדים ניטור חיצוני skyline גרפים"
 };
 
@@ -2290,17 +2290,38 @@ function wordMatch(text, w){
     }
     return false;
   }
-  return text.indexOf(w) !== -1;
+  var i = text.indexOf(w);
+  while (i !== -1) {
+    var pre = 0, ok = true;
+    while (i - pre - 1 >= 0 && /[\u0590-\u05FF]/.test(text.charAt(i - pre - 1))) {
+      if ("לבמהושכ".indexOf(text.charAt(i - pre - 1)) === -1) { ok = false; break; }
+      pre++;
+      if (pre > 2) { ok = false; break; }
+    }
+    if (ok) return true;
+    i = text.indexOf(w, i + 1);
+  }
+  return false;
 }
 function renderMenu(){
   var secForTitle = SECTIONS.filter(function(x){ return x.id === currentSec; })[0];
   if (drawerTitleEl && secForTitle) drawerTitleEl.textContent = secForTitle.label;
   var q = normText(searchEl.value.trim())
     .replace(/סיסמאות/g, "סיסמות").replace(/סיסמא/g, "סיסמה")
-    .replace(/וייפיי|וויפי|וייפי/g, "wifi")
+    .replace(/ו{1,2}י{1,2}פי{1,2}/g, "wifi")
+    .replace(/צאקפוינט|צקפוינט/g, "צק פוינט")
     .replace(/[\-־_]+/g, " ");
   if (q) {
     var words = q.split(/\s+/).filter(Boolean);
+    var stop = {"מה":1,"את":1,"של":1,"אינ":1,"לא":1,"על":1,"עם":1,
+      "אפשר":1,"עושים":1,"לעשות":1,"אני":1,"לי":1,"זה":1,"זאת":1,"הוא":1,"היא":1,
+      "יש":1,"כנ":1,"בבקשה":1,"תודה":1,"שלומ":1,"היי":1,"רוצה":1,"צריך":1,"צריכה":1};
+    var kept = words.filter(function(w){ return !stop[w]; });
+    if (!kept.length) {
+      menuEl.innerHTML = '<div class="no-results" role="status">לא נמצא פריט מתאים לחיפוש. נסו מילה אחרת, למשל: חסימה, VPN, סניפים, Wi-Fi.</div>';
+      return;
+    }
+    words = kept;
     var hits = flat.filter(function(e){
       return words.every(function(w){ return wordMatch(e.text, w); });
     });
@@ -2314,7 +2335,7 @@ function renderMenu(){
           if (wordMatch(label, w)) s += 8;
           if (wordMatch(he, w)) s += 6;
           if (wordMatch(syn, w)) s += 5;
-          (how.g || []).forEach(function(g){ if (wordMatch(g.t.toLowerCase(), w)) s += 7; });
+          if ((how.g || []).some(function(g){ return wordMatch(g.t.toLowerCase(), w); })) s += 7;
         });
         return s;
       }
@@ -2622,6 +2643,12 @@ if (window.location.hash !== entryHash(current)) {
   fab.addEventListener("click", function(){
     if (panel.hidden) openPanel(); else closePanel(true);
   });
+  menuOpenBtn.addEventListener("click", function(){
+    if (!panel.hidden) closePanel(false);
+  });
+  railEl.addEventListener("click", function(){
+    if (!panel.hidden && isPhone()) closePanel(false);
+  });
   closeBtn.addEventListener("click", function(){ closePanel(true); });
   document.addEventListener("keydown", function(ev){
     if (ev.key === "Escape" && !panel.hidden &&
@@ -2636,14 +2663,14 @@ if (window.location.hash !== entryHash(current)) {
   ("איך מה למה את של לי אני אפשר עושים לעשות ב ל מ על עם או גם זה זאת הוא היא " +
    "יש אין לא כן בבקשה תודה שלום היי רוצה צריך צריכה מגדירים להגדיר עושה עובד " +
    "the a an how what why to in on of for is do i")
-    .split(" ").forEach(function(w){ STOP[w] = true; });
+    .split(" ").forEach(function(w){ STOP[normText(w)] = true; });
 
   /* each token also tries its form without a leading Hebrew prefix
      (למצלמות -> מצלמות, בלוג -> לוג) */
   function tokens(q){
     var t = normText(q)
-      .replace(/סיסמאות/g, "סיסמות").replace(/סיסמה/g, "סיסמה")
-      .replace(/וייפיי|וויפי|וייפי/g, "wifi")
+      .replace(/סיסמאות/g, "סיסמות").replace(/סיסמא/g, "סיסמה")
+      .replace(/ו{1,2}י{1,2}פי{1,2}/g, "wifi")
       .replace(/צאקפוינט|צקפוינט|צק פוינט/g, "checkpoint");
     var out = [];
     t.split(/[^a-z0-9\u0590-\u05FF]+/).forEach(function(w){
@@ -2669,7 +2696,7 @@ if (window.location.hash !== entryHash(current)) {
     "ra-blade": "vpn עובדים מהבית גישה מרחוק",
     "s2s-blade": "סניפים מנהרה site to site",
     "infected": "נגוע וירוס הדבקה בידוד",
-    "admins": "מנהל סיסמה כניסה לממשק",
+    "admins": "מנהל מנהלים סיסמה סיסמות כניסה לממשק",
     "license": "רישיון תוקף חידוש פג",
     "localnet": "dhcp כתובות רשת פנימית vlan"
   };
@@ -2699,14 +2726,20 @@ if (window.location.hash !== entryHash(current)) {
     return bestScore >= 6 ? { entry: best, score: bestScore } : null;
   }
 
-  function localAnswer(q){
+  function smallTalk(q){
     var t = normText(q).trim();
     if (/^(שלומ|היי|הי|בוקר טוב|ערב טוב)[\s!.?]*$/.test(t)) {
-      return { text: "שלום! שאלו אותי כל דבר על צ'ק פוינט 1570 — חסימות, VPN, Wi-Fi, פורטים, לוגים או תקלות.", entry: null };
+      return "שלום! שאלו אותי כל דבר על צ'ק פוינט 1570 — חסימות, VPN, Wi-Fi, פורטים, לוגים או תקלות.";
     }
     if (/^(תודה|תודה רבה|מעולה|אחלה)[\s!.?]*$/.test(t)) {
-      return { text: "בכיף. אם תצוץ עוד שאלה על המכשיר, אני כאן.", entry: null };
+      return "בכיף. אם תצוץ עוד שאלה על המכשיר, אני כאן.";
     }
+    return null;
+  }
+
+  function localAnswer(q){
+    var small = smallTalk(q);
+    if (small) return { text: small, entry: null };
     var hit = bestEntry(q);
     if (!hit) {
       return { text: "אני עונה רק על צ'ק פוינט Quantum Spark 1570, ולא מצאתי במדריך תשובה לשאלה הזו. נסו לנסח אחרת — למשל: איך חוסמים אתר, איך מגדירים VPN לעובדים, או למה אין אינטרנט.", entry: null };
@@ -2748,8 +2781,8 @@ if (window.location.hash !== entryHash(current)) {
     past.forEach(function(h){
       p += (h.role === "user" ? "משתמש: " : "סוכן: ") + h.text.slice(0, 200) + "\n";
     });
-    p += "שאלה: " + q;
-    return p.slice(0, 3200);
+    var tail = "שאלה: " + q;
+    return p.slice(0, Math.max(0, 3200 - tail.length)) + tail;
   }
 
   function askWorker(q, hit){
@@ -2782,6 +2815,16 @@ if (window.location.hash !== entryHash(current)) {
     if (chips) chips.hidden = true;
     addMsg(q, "user");
     history.push({ role: "user", text: q });
+    var small = smallTalk(q);
+    if (small) {
+      addMsg(small, "bot");
+      history.push({ role: "bot", text: small });
+      busy = false;
+      sendBtn.disabled = false;
+      if (!panel.hidden) input.focus({preventScroll:true});
+      scrollMsgs();
+      return;
+    }
     var wait = addMsg("חושב…", "bot waiting");
     var hit = bestEntry(q);
     askWorker(q, hit).then(function(text){
@@ -2805,6 +2848,7 @@ if (window.location.hash !== entryHash(current)) {
 
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
+    if (busy) return;
     var q = input.value;
     input.value = "";
     autoGrow();
