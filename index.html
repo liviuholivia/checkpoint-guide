@@ -9,7 +9,7 @@
 <style>
   * { box-sizing: border-box; }
   :root{
-    --ink:#2f3e48; --ink2:#4a5a64; --muted:#71828c;
+    --ink:#2f3e48; --ink2:#4a5a64; --muted:#5c6e78;
     --line:#dde3e6; --sel:#cfe4ea; --sel-ink:#17313d;
     --hover:#eef4f6; --orange:#f26522; --bg:#e9edef;
   }
@@ -32,7 +32,7 @@
   header.top h1{ font-size:21px; font-weight:500; margin:0; color:#33424d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   header.top .guide-badge{
     margin-inline-start:auto; flex:0 0 auto;
-    background:#fff3ec; color:#c24e12; border:1px solid #f6cdb4;
+    background:#fff3ec; color:#b34a10; border:1px solid #f6cdb4;
     font-size:13px; font-weight:600; padding:5px 12px; border-radius:999px;
   }
 
@@ -56,7 +56,7 @@
   .rail-btn:hover{ background:var(--hover); }
   .rail-btn.active{ background:#e6f0f2; border-inline-start-color:var(--orange); color:var(--sel-ink); font-weight:600; }
   .rail-btn.active svg{ stroke:#2c4a57; }
-  .rail .credit{ margin-top:auto; padding:14px 4px 0; font-size:10px; color:#9fb0b9; text-align:center; line-height:1.4; }
+  .rail .credit{ margin-top:auto; padding:14px 4px 0; font-size:10px; color:#5f707a; text-align:center; line-height:1.4; }
 
   aside.menu{
     background:#f7f8f8; border-inline-end:1px solid var(--line);
@@ -67,7 +67,7 @@
     width:100%; min-height:42px; border:1px solid #c9d4da; border-radius:8px;
     padding:9px 14px; font-size:15px; background:#fff; color:var(--ink);
   }
-  .search input::placeholder{ color:#93a5ae; }
+  .search input::placeholder{ color:#667985; }
   .group-head{
     width:100%; display:flex; align-items:center; gap:8px; text-align:left;
     font-size:17px; font-weight:600; color:var(--ink);
@@ -95,7 +95,7 @@
   .crumbs{ direction:ltr; text-align:left; font-size:13.5px; color:var(--muted); margin-bottom:8px; }
   .crumbs b{ color:var(--ink2); font-weight:600; }
   .card h2{ direction:ltr; text-align:left; font-size:29px; font-weight:600; margin:0; color:#26363f; }
-  .card .he-name{ direction:rtl; text-align:right; font-size:19px; color:#c24e12; font-weight:700; margin:4px 0 0; }
+  .card .he-name{ direction:rtl; text-align:right; font-size:19px; color:#b34a10; font-weight:700; margin:4px 0 0; }
   .explain{ direction:rtl; text-align:right; margin-top:20px; font-size:16.5px; line-height:1.75; color:#33424d; }
   .explain h3{
     font-size:17px; margin:24px 0 8px; color:#26363f;
@@ -330,7 +330,7 @@ var INFO = {
  o:["פרטי מכשיר: דגם 1570, מספר סידורי, גרסת Firmware ותאריך התקנה.",
     "מצב אינטרנט: כל חיבור WAN והאם הוא מחובר (ירוק) או מנותק.",
     "מצב Blades: אילו מנועי אבטחה דלוקים — Firewall, IPS, אנטי־וירוס, VPN ועוד.",
-    "משאבים: אחוז שימוש במעבד (CPU) ובזיכרון, וזמן פעולה רצוף (Uptime)."],
+    "משאבים: אחוז שימוש במעבד (CPU) ובזיכרון, וזמן פעולה רציף (Uptime)."],
  s:["מסתכלים על שורת האינטרנט — כל החיבורים צריכים להיות ירוקים.",
     "אם יש סימון אדום או צהוב, לוחצים עליו כדי להגיע למסך שמסביר את הבעיה."]},
 
@@ -427,7 +427,7 @@ var INFO = {
     "ממיינים לפי צרכן כבד כדי למצוא את מקור העומס."]},
 
 "reports":{he:"דוחות",
- w:"הפקת דוחות מסוכמים על האבטחה והתעבורה: איומים שנחסמו, אתרים שנגלשו, שימוש ברוחב פס ועוד — כקובץ PDF שאפשר לשלוח למנהל או ללקוח.",
+ w:"הפקת דוחות מסוכמים על האבטחה והתעבורה: איומים שנחסמו, אתרים שבהם גלשו, שימוש ברוחב פס ועוד — כקובץ PDF שאפשר לשלוח למנהל או ללקוח.",
  d:"מפיקים דוח תקופתי, למשל חודשי, שמראה מה המכשיר חסם ומה קרה ברשת.",
  o:["סוגי דוחות: אבטחה, תעבורה, משתמשים, אפליקציות.",
     "טווח זמן לדוח.",
@@ -557,7 +557,7 @@ var INFO = {
  warn:"איפוס ליצרן מוחק את כל ההגדרות — אינטרנט, Wi-Fi, חוקים ומשתמשים. עושים זאת רק עם גיבוי ביד."},
 
 "admins":{he:"מנהלי מערכת",
- w:"מי רשאי לנהל את המכשיר: חשבונות המנהלים, הסיסמאות שלהם והרשאותיהם. מנהל יכול להיות בעל גישה מלאה או לצפייה בלבד.",
+ w:"מי רשאי לנהל את המכשיר: חשבונות המנהלים, הסיסמות שלהם והרשאותיהם. מנהל יכול להיות בעל גישה מלאה או לצפייה בלבד.",
  d:"מוסיפים מנהל נוסף, משנים סיסמה, מגבילים הרשאות או מוחקים חשבון שלא בשימוש.",
  o:["הוספת מנהל עם שם משתמש וסיסמה.",
     "הרשאות: גישה מלאה (Read-Write) או צפייה בלבד (Read-Only).",
@@ -573,7 +573,7 @@ var INFO = {
  o:["רשימת כתובות מורשות לניהול (Allowed Sources).",
     "פורט ממשק הניהול וזמן ניתוק אוטומטי (Session Timeout).",
     "גישת SSH לשורת פקודה והפעלה/כיבוי שלה.",
-    "מדיניות סיסמאות: אורך מינימלי ומורכבות."],
+    "מדיניות סיסמות: אורך מינימלי ומורכבות."],
  s:["מוסיפים את כתובת המחשב שלכם לרשימת המורשים.",
     "מוודאים שניהול מהאינטרנט כבוי, אלא אם יש צורך ממשי ומוגבל בכתובות."],
  warn:"אם מגבילים כתובות ושוכחים את הכתובת שלכם בחוץ — ננעלים מחוץ לממשק. בדקו פעמיים לפני שמירה."},
@@ -881,7 +881,7 @@ var INFO = {
  w:"המתג הראשי של סינון דואר הזבל: בדיקת מיילים נכנסים מול רשימות שחורות ודפוסי ספאם, לפני שהם מגיעים לתיבות העובדים.",
  d:"מפעילים סינון ספאם לשרת המייל של העסק וקובעים מה לעשות עם דואר חשוד.",
  o:["הפעלה/כיבוי של מנוע האנטי־ספאם.",
-    "פעולה על ספאם: מחיקה, סימון בכותרת או העברה להסגר.",
+    "פעולה על ספאם: מחיקה, סימון בכותרת או העברה להסגר (Quarantine).",
     "בדיקת רשימות שחורות (RBL) ומוניטין שולח.",
     "סף רגישות לסימון כספאם."],
  s:["מפעילים את המנוע ובוחרים פעולה — מומלץ להתחיל בסימון, לא במחיקה.",
@@ -928,7 +928,7 @@ var INFO = {
     "לניתוק: בוחרים את החיבור ולוחצים Disconnect."]},
 
 "authservers":{he:"שרתי אימות",
- w:"חיבור המכשיר לשרת המשתמשים של הארגון — Active Directory, RADIUS או LDAP — כדי שהעובדים יתחברו עם אותו שם משתמש וסיסמה של המחשב במשרד, בלי לנהל סיסמאות נפרדות במכשיר.",
+ w:"חיבור המכשיר לשרת המשתמשים של הארגון — Active Directory, RADIUS או LDAP — כדי שהעובדים יתחברו עם אותו שם משתמש וסיסמה של המחשב במשרד, בלי לנהל סיסמות נפרדות במכשיר.",
  d:"מחברים ל־AD/RADIUS כדי שמשתמשי VPN וזיהוי משתמשים יעבדו מול החשבונות הארגוניים.",
  o:["סוג שרת: Active Directory / RADIUS / LDAP / TACACS+.",
     "כתובת שרת, פורט ומפתח שיתוף (ב־RADIUS).",
@@ -1078,7 +1078,7 @@ var INFO = {
  d:"מגדירים אובייקט לשרת או למחלקה כדי לכתוב חוקים קריאים וקלים לתחזוקה.",
  o:["Host: מחשב/שרת בודד לפי כתובת IP.",
     "Network: רשת שלמה עם מסכה.",
-    "Range: טווח כתובות רצוף.",
+    "Range: טווח כתובות רציף.",
     "Group: קבוצת אובייקטים תחת שם אחד."],
  s:["לוחצים New ובוחרים סוג אובייקט.",
     "נותנים שם ברור (למשל שרת־קבצים) ומזינים כתובת."]},
@@ -1339,13 +1339,13 @@ f:["עדכונים נכשלים: בודקים כתובת/פורט וסיסמת �
 "להפעלה מחדש לוחצים Reboot ומאשרים; כל החיבורים יתנתקו לכמה דקות.",
 "איפוס יצרן רק כמוצא אחרון ועם גיבוי ביד."],
 c:"המכשיר חזר לפעולה עם גרסה/הגדרות כמצופה וכל השירותים עובדים.",
-f:["אחרי עדכון משהו נשבר: חוזרים לגרסה הקודמת מהמסך הזה או משחזרים גיבוי.","שכחתם סיסמת מנהל: איפוס יצרן מוחק הכול — לכן גיבוי ותיעוד סיסמאות מראש."]},
+f:["אחרי עדכון משהו נשבר: חוזרים לגרסה הקודמת מהמסך הזה או משחזרים גיבוי.","שכחתם סיסמת מנהל: איפוס יצרן מוחק הכול — לכן גיבוי ותיעוד סיסמות מראש."]},
 "admins":{h:["לוחצים New ויוצרים מנהל עם שם משתמש אישי — לא חשבון משותף לכולם.",
 "קובעים סיסמה חזקה וארוכה, ובוחרים הרשאות: מלאה למנהל ראשי, צפייה בלבד למי שרק בודק.",
 "מפעילים אימות דו־שלבי לכל מנהל עם גישה מלאה וסורקים את הקוד באפליקציית האימות.",
 "מוחקים או חוסמים חשבונות של מי שכבר לא מנהל את המכשיר.",
 "בודקים כניסה עם החשבון החדש לפני שסוגרים את החשבון הישן."],
-c:"לכל מנהל חשבון אישי עם 2FA, ואין חשבונות מיותרים או סיסמאות ברירת מחדל.",
+c:"לכל מנהל חשבון אישי עם 2FA, ואין חשבונות מיותרים או סיסמות ברירת מחדל.",
 f:["ננעלתם בחוץ: נכנסים עם מנהל אחר; אם אין, פונים לתמיכה עם הוכחת בעלות."]},
 "adminaccess":{h:["מוסיפים לרשימת הכתובות המורשות את כתובת המחשב שממנו מנהלים את המכשיר.",
 "מוודאים שניהול מהאינטרנט כבוי, אלא אם יש צורך ממשי ומוגבל בכתובות מוכרות.",
@@ -1555,7 +1555,7 @@ f:["עדיין נחסם: מנוע אחר חוסם — בודקים בלוג אי
 "מבודדים אותו מיד (Quarantine) כדי שלא ידביק אחרים ולא יצפין קבצים משותפים.",
 "רושמים מה האיום שזוהה ומתי, לצורך חקירה.",
 "מנקים את המחשב: סריקת אנטי־וירוס מלאה, ובמקרה חמור התקנה מחדש.",
-"משנים סיסמאות שהיו בשימוש במחשב הנגוע.",
+"משנים סיסמות שהיו בשימוש במחשב הנגוע.",
 "רק אחרי ניקוי משחררים מבידוד ועוקבים אחריו כמה ימים בלוגים."],
 c:"המחשב הנגוע מבודד, נוקה, ולא מופיע שוב ברשימה.",
 f:["אותו מחשב חוזר לרשימה: ההדבקה לא נוקתה באמת — התקנה מחדש ובדיקת מקור ההדבקה."]},
@@ -1619,7 +1619,7 @@ f:["חיבור לא מתנתק: מנתקים, חוסמים משתמש ובודק
 "ב־AD מזינים חשבון שירות עם הרשאות קריאת משתמשים וקבוצות בלבד.",
 "שומרים ומריצים בדיקת חיבור עם משתמש לדוגמה.",
 "בודקים שמשתמש VPN וזיהוי משתמשים עובדים מול החשבונות הארגוניים."],
-c:"עובדים מתחברים עם חשבון הארגון הרגיל, בלי סיסמאות נפרדות במכשיר.",
+c:"עובדים מתחברים עם חשבון הארגון הרגיל, בלי סיסמות נפרדות במכשיר.",
 f:["אימות נכשל: בודקים כתובת שרת, פורט, מפתח שיתוף ושעה מסונכרנת בין המכשיר לשרת."]},
 "ra-adv":{h:["מגדירים טווח כתובות וירטואליות (Office Mode Pool) פנוי שלא מתנגש עם הרשת הפנימית ולא עם רשתות בתים נפוצות.",
 "בוחרים Split Tunnel: גלישה רגילה ישירות מהבית ורק שרתים דרך המשרד — מהיר וקל על הקו.",
@@ -1827,6 +1827,7 @@ function esc(s){
 
 /* synonyms so Hebrew task words find the right screen */
 var SYNONYMS = {
+  "sys":"1570 צאקפוינט checkpoint quantum spark דגם מכשיר",
   "fw-policy":"חסימה חוסמים לחסום פוליסי חוק חוקים אתר אפליקציה קטגוריה block policy",
   "ra-blade":"vpn עובדים מהבית גישה מרחוק remote access חיבור עובד",
   "ra-users":"vpn עובדים מהבית משתמשים גישה מרחוק",
@@ -1882,7 +1883,7 @@ function renderRail(){
   html += '<div class="credit">Created by<br>Liviu Holivia</div>';
   railEl.innerHTML = html;
   Array.prototype.forEach.call(railEl.querySelectorAll(".rail-btn"), function(btn){
-    btn.addEventListener("click", function(){
+    btn.addEventListener("click", function(ev){
       var secId = btn.getAttribute("data-sec");
       searchEl.value = "";
       /* open the section and show its first screen, so menu and card always match */
@@ -1890,6 +1891,12 @@ function renderRail(){
       select(first, false);
       if (window.innerWidth <= 680) {
         document.querySelector("aside.menu").scrollIntoView({behavior:"smooth", block:"start"});
+      } else {
+        document.getElementById("content").scrollTop = 0;
+      }
+      if (ev.detail === 0) {
+        var nb = railEl.querySelector('[data-sec="' + secId + '"]');
+        if (nb) nb.focus({preventScroll:true});
       }
     });
   });
@@ -1905,19 +1912,36 @@ function itemButton(entry, showPath){
 
 function bindItems(){
   Array.prototype.forEach.call(menuEl.querySelectorAll(".item-btn"), function(btn){
-    btn.addEventListener("click", function(){
+    btn.addEventListener("click", function(ev){
+      var idx = btn.getAttribute("data-idx");
       searchEl.value = "";
-      select(flat[Number(btn.getAttribute("data-idx"))], true);
+      select(flat[Number(idx)], true);
+      if (ev.detail === 0 && window.innerWidth > 680) {
+        var nb = menuEl.querySelector('[data-idx="' + idx + '"]');
+        if (nb) nb.focus({preventScroll:true});
+      }
     });
   });
 }
 
+function wordMatch(text, w){
+  if (/^[a-z0-9]+$/.test(w)) {
+    var tokens = text.split(/[^a-z0-9]+/);
+    for (var i = 0; i < tokens.length; i++) {
+      if (w.length <= 3 ? tokens[i] === w : tokens[i].indexOf(w) === 0) return true;
+    }
+    return false;
+  }
+  return text.indexOf(w) !== -1;
+}
 function renderMenu(){
-  var q = searchEl.value.trim().toLowerCase();
+  var q = searchEl.value.trim().toLowerCase()
+    .replace(/סיסמאות/g, "סיסמות").replace(/סיסמא/g, "סיסמה")
+    .replace(/וייפיי|וויפי|וייפי/g, "wifi");
   if (q) {
     var words = q.split(/\s+/).filter(Boolean);
     var hits = flat.filter(function(e){
-      return words.every(function(w){ return e.text.indexOf(w) !== -1; });
+      return words.every(function(w){ return wordMatch(e.text, w); });
     });
     /* rank: exact screen name / Hebrew name / task synonyms first */
     hits.sort(function(a, b){
@@ -1926,10 +1950,10 @@ function renderMenu(){
         var label = e.label.toLowerCase(), he = (info.he || "").toLowerCase();
         var syn = (SYNONYMS[e.key] || "").toLowerCase();
         words.forEach(function(w){
-          if (label.indexOf(w) !== -1) s += 8;
-          if (he.indexOf(w) !== -1) s += 6;
-          if (syn.indexOf(w) !== -1) s += 5;
-          (how.g || []).forEach(function(g){ if (g.t.toLowerCase().indexOf(w) !== -1) s += 7; });
+          if (wordMatch(label, w)) s += 8;
+          if (wordMatch(he, w)) s += 6;
+          if (wordMatch(syn, w)) s += 5;
+          (how.g || []).forEach(function(g){ if (wordMatch(g.t.toLowerCase(), w)) s += 7; });
         });
         return s;
       }
@@ -1939,8 +1963,11 @@ function renderMenu(){
       menuEl.innerHTML = '<div class="no-results">לא נמצא פריט מתאים לחיפוש. נסו מילה אחרת, למשל: חסימה, VPN, סניפים, Wi-Fi.</div>';
       return;
     }
-    menuEl.innerHTML = '<div class="group-head" style="cursor:default"><span class="tri">▾</span>תוצאות חיפוש</div>' +
-      '<div class="search-count" role="status">נמצאו ' + hits.length + ' פריטים</div>' +
+    var countText = hits.length === 1 ? "נמצא פריט אחד"
+      : hits.length === 2 ? "נמצאו שני פריטים"
+      : "נמצאו " + hits.length + " פריטים";
+    menuEl.innerHTML = '<div class="group-head" style="cursor:default;direction:rtl"><span class="tri">▾</span>תוצאות חיפוש</div>' +
+      '<div class="search-count" role="status">' + countText + '</div>' +
       '<div class="group-items">' + hits.map(function(e){ return itemButton(e, true); }).join("") + '</div>';
     bindItems();
     return;
@@ -1963,10 +1990,15 @@ function renderMenu(){
   });
   menuEl.innerHTML = html;
   Array.prototype.forEach.call(menuEl.querySelectorAll(".group-head[data-group]"), function(btn){
-    btn.addEventListener("click", function(){
-      var k = currentSec + "|" + btn.getAttribute("data-group");
+    btn.addEventListener("click", function(ev){
+      var gname = btn.getAttribute("data-group");
+      var k = currentSec + "|" + gname;
       closedGroups[k] = !closedGroups[k];
       renderMenu();
+      if (ev.detail === 0) {
+        var nb = menuEl.querySelector('[data-group="' + gname + '"]');
+        if (nb) nb.focus({preventScroll:true});
+      }
     });
   });
   bindItems();
@@ -2087,6 +2119,9 @@ if (initial) {
 renderRail();
 renderMenu();
 renderCard();
+if (window.location.hash !== entryHash(current)) {
+  try { window.history.replaceState(null, "", entryHash(current)); } catch (err) {}
+}
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body>
 </html>
