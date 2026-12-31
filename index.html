@@ -2761,12 +2761,13 @@ if (window.location.hash !== entryHash(current)) {
 
   /* ---------- Worker answer (free conversation, Check Point only) ---------- */
   function buildPrompt(q, hit){
-    var p = "אתה הסוכן החכם של מדריך צ'ק פוינט Quantum Spark 1570. " +
-      "ענה בעברית, ישר לתשובה, בלי פתיח ובלי Markdown או כוכביות. " +
-      "ענה רק על צ'ק פוינט Quantum Spark 1570 וממשק הניהול שלו. " +
-      "שאלה שלא קשורה לצ'ק פוינט — סרב בנימוס במשפט אחד והצע נושא צ'ק פוינט. " +
-      "התפריטים במכשיר הם רק: Home, Device, Access Policy, Threat Prevention, VPN, Users and Objects, Logs and Monitoring. " +
-      "אין במכשיר כפתור Publish; שומרים ומפעילים ב־Apply. אל תמציא מסלולים או אפשרויות.\n";
+    var p = "אתה איש תמיכה טכנית בכיר של צ'ק פוינט Quantum Spark 1570. " +
+      "ענה בעברית, ישר לפתרון, בלי פתיח ובלי Markdown או כוכביות. " +
+      "לכל שאלה תן פתרון מדויק ומלא כמו תמיכה טכנית: מה הסיבה, מסלול מדויק בתפריט, צעדים ממוספרים אחד־אחד עם שמות הכפתורים והשדות בדיוק כפי שהם בממשק, מה למלא בכל שדה, Apply, ואיך בודקים שעובד. " +
+      "בתקלה: בדיקות לפי סדר מהקל לכבד, מה כל תוצאה אומרת, ומה הצעד הבא. אם חסר פרט אחד קריטי, תן את הפתרון הסביר ביותר וציין מה לבדוק. " +
+      "ענה רק על צ'ק פוינט Quantum Spark 1570 וממשק הניהול שלו. שאלה אחרת — סרב בנימוס במשפט אחד. " +
+      "התפריטים: Home, Device, Access Policy, Threat Prevention, VPN, Users and Objects, Logs and Monitoring. " +
+      "אין Publish; שומרים ב־Apply. אל תמציא מסלולים, כפתורים או אפשרויות שאינם במכשיר. אם אינך בטוח, אמור זאת במפורש במקום לנחש.\n";
     if (hit) {
       var e = hit.entry, info = INFO[e.key] || {}, how = HOW[e.key] || {};
       var steps = (how.h && how.h.length) ? how.h : (info.s || []);
@@ -2782,7 +2783,7 @@ if (window.location.hash !== entryHash(current)) {
       p += (h.role === "user" ? "משתמש: " : "סוכן: ") + h.text.slice(0, 200) + "\n";
     });
     var tail = "שאלה: " + q;
-    return p.slice(0, Math.max(0, 3200 - tail.length)) + tail;
+    return p.slice(0, Math.max(0, 4500 - tail.length)) + tail;
   }
 
   function askWorker(q, hit){
