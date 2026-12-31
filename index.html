@@ -110,6 +110,22 @@
   .explain p{ margin:0; }
   .explain ul{ margin:0; padding-inline-start:22px; }
   .explain li{ margin:5px 0; }
+  /* Wide, scannable option tiles (Tools / OpenTelemetry): short lines,
+     two columns on desktop, one full-width column on phone — never narrow. */
+  .card.wide{ max-width:1120px; }
+  body.wide-card .tasks, body.wide-card .pager{ max-width:1120px; }
+  .explain ul.opts-grid{
+    list-style:none; padding:0;
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  }
+  .explain ul.opts-grid li{
+    margin:0; background:#f4f8f9; border:1px solid var(--line);
+    border-radius:10px; padding:12px 15px; line-height:1.6; font-size:15.5px;
+  }
+  .explain ul.opts-grid li b{ color:#17313d; }
+  @media (max-width:900px){
+    .explain ul.opts-grid{ grid-template-columns:1fr; }
+  }
   .explain ol{ margin:0; padding-inline-start:24px; }
   .explain ol li{ margin:7px 0; }
   .explain bdi{ unicode-bidi:isolate; font-weight:600; }
@@ -433,7 +449,7 @@ var SECTIONS = [
      ["VPN Tunnels","vpn-tunnels"],["Connections","connections"],["Access Points","access-points"],
      ["Monitoring","monitoring"],["Extended Monitoring","extmon"],["Reports","reports"],
      ["Dr. Spark","drspark"] ]},
-   { name:"Diagnostics", items:[ ["Tools","tools"],["SNMP","snmp"] ]}
+   { name:"Diagnostics", items:[ ["Tools","tools"],["SNMP","snmp"],["OpenTelemetry","opentelemetry"] ]}
  ]}
 ];
 
@@ -568,16 +584,29 @@ var INFO = {
     "עוברים על הבעיות המסומנות באדום/צהוב ומתקנים לפי ההמלצה.",
     "אם פונים לתמיכה — מורידים את קובץ האבחון ומצרפים לפנייה."]},
 
-"tools":{he:"כלי בדיקה",
- w:"ארגז כלים לבדיקות רשת מתוך המכשיר עצמו: Ping, Traceroute, בדיקת DNS, לכידת תעבורה (Packet Capture), טבלת ניתוב ומשאבי מערכת. הבדיקה יוצאת מה־1570, כך שרואים בדיוק מה המכשיר רואה.",
- d:"מאבחנים תקלות: האם האינטרנט מגיע, איפה נתקע הניתוב, מה כתובת ה־IP של אתר.",
- o:["Ping — בדיקת הגעה לכתובת וזמן תגובה.",
-    "Traceroute — מעקב אחרי המסלול עד היעד ואיתור נקודת הניתוק.",
-    "DNS Lookup — תרגום שם אתר לכתובת IP.",
-    "Packet Capture — הקלטת תעבורה לקובץ לניתוח מעמיק.",
-    "טבלת ניתוב, משאבי מערכת ובדיקת פורטי שירותי ענן (Test Cloud Services Ports)."],
- s:["בוחרים כלי, מזינים כתובת יעד (למשל 8.8.8.8 או שם אתר) ולוחצים Start.",
-    "קוראים את התוצאה: תגובה תקינה, זמן תגובה גבוה, או כשל מוחלט."]},
+"tools":{he:"כלי בדיקה — אבחון תקלות מתוך המכשיר",
+ w:"כל הבדיקות במסך רצות מתוך ה־1570 עצמו — רואים מה המכשיר רואה, לא מה שהמחשב רואה. אותו מסך נמצא גם ב־Home ← Troubleshooting וב־Device ← System.",
+ d:"בוחרים כלי לפי התקלה: אין אינטרנט, חיבור נחסם, VPN לא עולה, המכשיר עמוס, או איסוף נתונים לתמיכה.",
+ o:["Monitor System Resources — מעבד, זיכרון ותהליכים בזמן אמת. לבדיקת עומס כשכל הרשת איטית.",
+    "Show Routing Table — לאן המכשיר שולח תעבורה ובאיזה שער. כשיעד מסוים לא מגיע.",
+    "Show Router Configuration — הגדרות הניתוב הדינמי (BGP/OSPF) כפי שהן שמורות. צפייה בלבד.",
+    "Run Command — הרצת פקודת בדיקה מוכנה וצפייה בפלט, בלי לפתוח SSH.",
+    "Test Cloud Services Ports — בדיקה שהמכשיר מגיע לשירותי הענן של צ'ק פוינט בכל הפורטים הנדרשים.",
+    "Tcpdump Tool — לכידת תעבורה בממשק, עם סינון לפי כתובת או פורט. מוכיח אם תעבורה מגיעה ויוצאת; נשמר כקובץ ‎.cap‎ ל־Wireshark.",
+    "Firewall Monitor Tool — מעקב אחרי חבילה בתוך בדיקות חומת האש. נכנסת ולא יוצאת = נחסמה בפנים.",
+    "Firewall Ctl Tool — חבילות שנזרקות בזמן אמת, עם סיבת הזריקה. כשחיבור נחסם בלי הסבר בלוג.",
+    "VPN Debug Tool — דיבאג VPN: מפעילים, משחזרים את התקלה, מורידים לוגים לתמיכה. לא סוגרים את החלון באמצע.",
+    "DSL Statistics — נתוני קו DSL: מהירות סנכרון, רעש ושגיאות. רק בדגמים עם מודם DSL מובנה.",
+    "Generate CPInfo File — כל נתוני האבחון לקובץ אחד לתמיכת צ'ק פוינט. מכיל מידע רגיש.",
+    "Ping — בדיקת הגעה ליעד וזמן תגובה. חלק מהשרתים חוסמים Ping, אז אין תשובה לא תמיד אומר תקלה.",
+    "Traceroute — כל הקפיצות בדרך ליעד. מראה באיזו נקודה המסלול נעצר.",
+    "DNS Lookup — תרגום שם אתר לכתובת IP מתוך המכשיר. כשיש אינטרנט אבל אתרים לא נפתחים בשם.",
+    "Download (USB-C Console) — דרייבר Windows לניהול המכשיר בכבל USB-C כשאין גישה דרך הרשת. מתקינים מראש."],
+ s:["אין אינטרנט: Ping ל־8.8.8.8, אחר כך DNS Lookup, אחר כך Traceroute.",
+    "חיבור נחסם: Firewall Ctl Tool עם סינון לכתובת הנבדקת.",
+    "איטיות כללית: Monitor System Resources. VPN לא עולה: VPN Debug Tool.",
+    "לפני פנייה לתמיכה: Generate CPInfo File, ולהוריד את הקובץ לפני סגירת ההפעלה."],
+ warn:"לכידה ודיבאג מעמיסים על המעבד — מריצים לזמן קצר, עם סינון צר, ומכבים בסיום. קבצי לכידה ו־CPInfo מכילים מידע רגיש: שולחים רק לתמיכה רשמית."},
 
 "support":{he:"תמיכה",
  w:"פרטי התמיכה של המכשיר וקישורים לעזרה: מספר סידורי ופרטי חוזה שצריך לפני פנייה לתמיכת צ'ק פוינט או לספק, ותיעוד רשמי. גישה מרחוק של טכנאי לממשק נעשית דרך שירות Reach My Device במסך Device ← DDNS and Device Access, לא מכאן.",
@@ -1300,7 +1329,20 @@ var INFO = {
     "פרטי מיקום ואיש קשר לזיהוי במערכת הניטור."],
  s:["מפעילים SNMP ובוחרים v3 כשאפשר — מאובטח יותר.",
     "מזינים את כתובת מערכת הניטור ומגדירים את אותם פרטים גם בה."],
- warn:"SNMP v2c עם Community ברירת מחדל (public) חושף מידע לכל מי ששואל. משנים Community או עוברים ל־v3."}
+ warn:"SNMP v2c עם Community ברירת מחדל (public) חושף מידע לכל מי ששואל. משנים Community או עוברים ל־v3."},
+
+"opentelemetry":{he:"OpenTelemetry — שליחת מדדי ניטור לשרת חיצוני",
+ w:"המכשיר שולח מדדי בריאות וביצועים — מעבד, זיכרון, חיבורים, תעבורה ומצב מנועי אבטחה — לשרת Prometheus חיצוני, ומשם בונים גרפים והתראות ב־Grafana. חלופה או תוספת ל־SNMP; זמין מגרסה R81.10.08.",
+ d:"מחברים את המכשיר למערכת הניטור הארגונית, כדי לראות גרפים והתראות לאורך זמן בלי להיכנס לממשק.",
+ o:["הפעלה/כיבוי של שליחת המדדים מהמכשיר.",
+    "כתובת שרת ה־Prometheus (Remote Write, בדרך כלל פורט 9090).",
+    "בדיקת חיבור לשרת, לוודא שהמדדים מגיעים.",
+    "ב־Access Policy חייב להיות היתר יציאה מהמכשיר אל השרת — בלי זה המדדים לא יגיעו."],
+ s:["מוודאים ששרת ה־Prometheus מקבל Remote Write, ורצוי Grafana להצגה.",
+    "מפעילים OpenTelemetry ומזינים את כתובת השרת.",
+    "מוסיפים היתר יציאה ב־Access Policy ומריצים בדיקת חיבור.",
+    "בודקים ב־Grafana שהמדדים מתחילים להופיע."],
+ warn:"מפנים מדדים רק לשרת שלכם, רצוי ברשת פנימית או דרך VPN. אין Prometheus? אין צורך להפעיל — הניטור הרגיל ו־SNMP מספיקים."}
 };
 
 /* ---------- Detailed how-to for every menu button ----------
@@ -1385,14 +1427,16 @@ f:["דוח ריק: בוחרים טווח זמן שבו המכשיר עבד ומ�
 "לפנייה לתמיכה מורידים את קובץ האבחון המלא ומצרפים אותו לפנייה."],
 c:"כל הבדיקות ירוקות, או שנשארו רק אזהרות מובנות ולא מזיקות.",
 f:["בדיקת אינטרנט נכשלת אבל הגלישה עובדת: בודקים DNS ושעה במכשיר.","הבדיקה נתקעת: מרעננים את הדף ומריצים שוב; אם חוזר, מפעילים את המכשיר מחדש בשעה שקטה."]},
-"tools":{h:["בוחרים כלי לפי הבעיה: Ping להגעה, Traceroute למסלול, DNS Lookup לתרגום שמות.",
-"מזינים יעד: כתובת IP כמו 8.8.8.8 או שם אתר, ובוחרים מאיזה ממשק לצאת אם יש כמה קווים.",
-"לוחצים Start וקוראים תוצאה: תגובות סדירות וזמן תגובה נמוך הם תקין; כוכביות או Timeout הם ניתוק.",
-"ב־Traceroute מסתכלים באיזו קפיצה המסלול נעצר — שם הבעיה.",
-"לחקירה מעמיקה מריצים Packet Capture לזמן קצר, מורידים את הקובץ ומנתחים או שולחים לתמיכה."],
-c:"Ping ל־8.8.8.8 עונה, DNS מתרגם שמות, והמסלול מגיע ליעד.",
-f:["Ping לכתובת עובד אבל לשם אתר לא: בעיית DNS — בודקים ב־Device ← DNS.","אין תגובה בכלל: בודקים חיבור אינטרנט ב־Device ← Internet וכבלים."],
-x:"דוגמה: אין גלישה. Ping ל־8.8.8.8 מצליח אבל Ping לשם אתר נכשל — האינטרנט תקין והבעיה היא DNS."},
+"tools":{h:["מתחילים מהכלי הפשוט שמתאים לתקלה: קישוריות ב־Ping, שמות ב־DNS Lookup, מסלול ב־Traceroute, עומס ב־Monitor System Resources.",
+"זוכרים שהבדיקה יוצאת מהמכשיר: Ping עובד מהמכשיר אבל לא מהמחשב = הבעיה בין המחשב למכשיר.",
+"בלכידה ודיבאג מסננים צר — כתובת או פורט אחד, לזמן קצר — ומשחזרים את התקלה בזמן שהכלי רץ.",
+"שומרים פלט או קובץ לפני סגירת החלון, ועוצרים כל לכידה ודיבאג בסיום."],
+c:"Ping ל־8.8.8.8 עונה בלי איבוד חבילות, DNS Lookup מתרגם שמות, והמעבד לא צמוד לתקרה.",
+f:["Ping לכתובת IP עובד אבל לשם אתר לא: בעיית DNS — בודקים שרתי DNS ב־Device ← DNS.",
+"אין תשובה ל־Ping בכלל: בודקים חיבור אינטרנט, כבלים ומודם, וטבלת ניתוב.",
+"עובד מהמכשיר אבל לא מהמחשב: בודקים רשת פנימית, Wi-Fi וחוקי חסימה ב־Access Policy.",
+"חיבור נחסם בלי הסבר בלוג: מריצים Firewall Ctl Tool וקוראים את סיבת הזריקה."],
+x:"דוגמה: אין גלישה. Ping ל־8.8.8.8 מצליח, אבל DNS Lookup לא מתרגם שמות — האינטרנט תקין והבעיה היא DNS."},
 "support":{h:["מעתיקים מספר סידורי, דגם וגרסת Firmware לפני פנייה לתמיכה או לספק.",
 "בודקים שחוזה השירות בתוקף; בלי חוזה ייתכן שלא תקבלו תמיכה או עדכוני אבטחה.",
 "מריצים Dr. Spark ומצרפים את דוח האבחון לפנייה — זה חוסך זמן רב.",
@@ -1917,7 +1961,16 @@ f:["כל הערוצים עמוסים: עוברים לתדר 5GHz, שם יש יו
 "מגדירים שליחת Traps על נפילת ממשק וחיבור אינטרנט.",
 "בודקים ממערכת הניטור שהנתונים מגיעים והגרפים מתמלאים."],
 c:"מערכת הניטור רואה עומס, תעבורה ומצב ממשקים, ומקבלת התראות.",
-f:["אין נתונים בניטור: בודקים גרסה, פרטי אימות וכתובת מורשית בשני הצדדים."]}
+f:["אין נתונים בניטור: בודקים גרסה, פרטי אימות וכתובת מורשית בשני הצדדים."]},
+"opentelemetry":{h:["מוודאים ששרת ה־Prometheus פעיל ומקבל Remote Write, ושיש Grafana מחובר אליו.",
+"מפעילים OpenTelemetry ומזינים את כתובת השרת, כולל פורט (בדרך כלל 9090).",
+"מוסיפים ב־Access Policy היתר יציאה מהמכשיר אל השרת — בלי זה החיבור ייחסם.",
+"מריצים בדיקת חיבור במסך ומוודאים שהיא מצליחה.",
+"בודקים ב־Grafana שהמדדים מופיעים ומתעדכנים, ומגדירים התראות על עומס ונפילת חיבור."],
+c:"בדיקת החיבור מצליחה, וב־Grafana רואים מדדים חיים של המכשיר.",
+f:["החיבור מצליח אבל אין מדדים ב־Grafana: בודקים שה־Prometheus מקבל Remote Write ושהמקור הנכון נבחר.",
+"החיבור נכשל: בודקים כתובת ופורט, היתר בפוליסי, ונגישות לשרת ב־Ping מתוך Tools.",
+"אין מסך OpenTelemetry בתפריט: הגרסה ישנה מ־R81.10.08 — מעדכנים Firmware או משתמשים ב־SNMP."]}
 };
 /* ---------- State & rendering ---------- */
 var flat = [];               /* every menu entry in order, for prev/next + search */
@@ -1990,7 +2043,9 @@ var SYNONYMS = {
   "localnet":"dhcp כתובות lan רשת פנימית שריון vlan",
   "infected":"נגוע וירוס הדבקה בידוד מחשב נגוע",
   "sec-logs":"לוג חסימה למה נחסם אירועים",
-  "sysops":"גיבוי שחזור עדכון גרסה firmware איפוס הפעלה מחדש"
+  "sysops":"גיבוי שחזור עדכון גרסה firmware איפוס הפעלה מחדש",
+  "tools":"ping traceroute dns tcpdump לכידה חסימה נחסם drop debug cpinfo כלי בדיקה אבחון תקלה מעבד זיכרון ניתוב",
+  "opentelemetry":"prometheus grafana metrics מדדים ניטור חיצוני skyline גרפים"
 };
 
 function normText(t){
@@ -2170,12 +2225,24 @@ function listItems(arr){
   return arr.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("");
 }
 
+/* Option tiles: bold tool name before the dash, short line after it. */
+function optionItems(arr){
+  return arr.map(function(s){
+    var i = s.indexOf(" — ");
+    if (i < 0) return "<li>" + esc(s) + "</li>";
+    return "<li><b lang=\"en\">" + esc(s.slice(0, i)) + "</b> — " + esc(s.slice(i + 3)) + "</li>";
+  }).join("");
+}
+
 function renderCard(){
   var info = INFO[current.key] || {};
   var how = HOW[current.key] || {};
   var pathHtml = esc(current.sec.label) + " &nbsp;›&nbsp; " + esc(current.group) +
     " &nbsp;›&nbsp; <b>" + esc(current.label) + "</b>";
-  var opts = listItems(info.o || []);
+  var wide = current.key === "tools" || current.key === "opentelemetry";
+  cardEl.className = "card" + (wide ? " wide" : "");
+  document.body.classList.toggle("wide-card", wide);
+  var opts = wide ? optionItems(info.o || []) : listItems(info.o || []);
   var stepList = (how.h && how.h.length) ? how.h : (info.s || []);
   var steps = "<li>בממשק המכשיר נכנסים ל־<bdi>" +
     esc(current.sec.label + " › " + current.group + " › " + current.label) + "</bdi>.</li>" +
@@ -2196,7 +2263,7 @@ function renderCard(){
     '<div class="explain">' +
       '<h3>מה זה?</h3><p>' + esc(info.w || "") + '</p>' +
       '<h3>מה עושים שם?</h3><p>' + esc(info.d || "") + '</p>' +
-      '<h3>האופציות במסך</h3><ul>' + opts + '</ul>' +
+      '<h3>האופציות במסך</h3><ul' + (wide ? ' class="opts-grid"' : '') + '>' + opts + '</ul>' +
       '<h3>איך משתמשים — צעד אחר צעד</h3><ol>' + steps + '</ol>' +
       deep + example + check + fix + warn +
     '</div>';
