@@ -42,7 +42,7 @@
 
   /* ===== Three columns: rail | menu | explanation ===== */
   .body{
-    display:grid; grid-template-columns:112px 312px 1fr;
+    display:grid; grid-template-columns:112px 312px minmax(0,1fr);
     height:calc(100vh - 58px); height:calc(100dvh - 58px);
   }
   nav.menu, main.content{ scroll-margin-top:64px; }
@@ -100,7 +100,7 @@
   .crumbs b{ color:var(--ink2); font-weight:600; }
   .card h2{ direction:ltr; text-align:left; font-size:29px; font-weight:600; margin:0; color:#26363f; }
   .card .he-name{ direction:rtl; text-align:right; font-size:19px; color:#b34a10; font-weight:700; margin:4px 0 0; }
-  .explain{ direction:rtl; text-align:right; margin-top:20px; font-size:16.5px; line-height:1.75; color:#33424d; }
+  .explain{ direction:rtl; text-align:right; margin-top:20px; font-size:16.5px; line-height:1.75; color:#33424d; overflow-wrap:break-word; }
   .explain h3{
     font-size:17px; margin:24px 0 8px; color:#26363f;
     display:flex; align-items:center; gap:9px;
@@ -124,7 +124,7 @@
   }
   .tasks .tasks-lbl{ font-size:14px; font-weight:700; color:var(--ink2); margin-inline-end:2px; }
   .tasks button{
-    min-height:44px; background:#fff; border:1px solid #6e858f; border-radius:999px;
+    min-width:0; min-height:44px; background:#fff; border:1px solid #6e858f; border-radius:999px;
     padding:8px 16px; font-size:14.5px; font-weight:600; color:var(--sel-ink);
   }
   .tasks button:hover{ background:var(--hover); border-color:var(--orange); }
@@ -149,7 +149,7 @@
     max-width:880px; margin:16px auto 0; display:flex; gap:12px; direction:rtl;
   }
   .pager button{
-    flex:1; min-height:50px; background:#fff; border:1px solid #6e858f; border-radius:9px;
+    flex:1; min-width:0; min-height:50px; background:#fff; border:1px solid #6e858f; border-radius:9px;
     font-size:15.5px; color:var(--ink); padding:10px 14px; text-align:center;
   }
   .pager button:hover:not(:disabled){ background:var(--hover); }
@@ -637,14 +637,14 @@ var INFO = {
     "מגדירים שיטת כניסה וזמן חיבור, ומוודאים שרשת האורחים מוגבלת לאינטרנט בלבד."]},
 
 "macfilter":{he:"סינון לפי כתובת MAC",
- w:"שליטה מי יכול להתחבר לפורטי ה־LAN לפי כתובת החומרה הייחודית (MAC) של כל מכשיר: רשימת מורשים בלבד, או חסימת מכשירים מסוימים. ל־Wi-Fi יש טבלת MAC מורשים נפרדת בהגדרות המתקדמות של הרשת האלחוטית.",
- d:"חוסמים מכשיר לא מוכר שמחובר בכבל, או מגבילים פורטים למכשירים מוכרים בלבד.",
- o:["Allow List — רק מכשירים ברשימה מתחברים לפורטי ה־LAN.",
-    "Deny List — כולם מתחברים חוץ מהחסומים.",
-    "הוספת מכשיר לפי כתובת MAC עם שם לזיהוי.",
-    "לרשת אלחוטית: טבלת MAC מורשים בהגדרות המתקדמות של ה־Wireless."],
- s:["מוצאים את כתובת ה־MAC של המכשיר (מופיעה במסך Assets).",
-    "מוסיפים אותה לרשימה המתאימה ושומרים."],
+ w:"רשימת מורשים (Allow List) לפורטי ה־LAN: רק מכשירים שכתובת החומרה שלהם (MAC) ברשימה יכולים להתחבר, וכל השאר חסומים. אין כאן רשימת חסומים (Deny List) — לחסימת מכשיר מסוים משתמשים במסך Assets או בחוק פוליסי. ל־Wi-Fi יש טבלת MAC מורשים נפרדת בהגדרות המתקדמות של הרשת האלחוטית.",
+ d:"מגבילים את פורטי ה־LAN למכשירים מוכרים בלבד.",
+ o:["Allow List — רק מכשירים ברשימה מתחברים לפורטי ה־LAN, כל השאר חסומים.",
+    "הרשימה חלה על כל הממשקים בפורטי LAN פיזיים; אפשר לכבות את הסינון לרשת מסוימת.",
+    "הוספת מכשיר לפי כתובת MAC, ידנית או מבחירת מכשיר פעיל מהרשימה.",
+    "לרשת אלחוטית: טבלת MAC מורשים נפרדת בהגדרות המתקדמות של ה־Wireless."],
+ s:["מוסיפים לרשימה את כתובות ה־MAC של כל המכשירים המוכרים (מופיעות במסך Assets).",
+    "רק אחר כך מפעילים את הסינון ושומרים."],
  warn:"במצב Allow List, מכשיר חדש שלא הוסף לא יתחבר בכלל. ודאו שהמכשירים שלכם ברשימה לפני ההפעלה, וזכרו שכתובת MAC אפשר לזייף — זה לא תחליף לאימות."},
 
 "dns":{he:"DNS — תרגום שמות לכתובות",
@@ -782,7 +782,7 @@ var INFO = {
  w:"הגדרות ניתוב כלליות של המכשיר ומסלולים סטטיים ליעדים מיוחדים, מעבר לפרוטוקולי הניתוב הדינמיים. ההיצע המדויק תלוי בגרסת התוכנה.",
  d:"מוסיפים מסלול ידני לרשת מרוחקת דרך שער או דרך מנהרת VPN (VTI).",
  o:["מסלול סטטי: רשת יעד + שער הבא (Next Hop) לפי כתובת, חיבור אינטרנט או VTI.",
-    "עדיפות/מטריקה למסלול כיש כמה מסלולים לאותו יעד.",
+    "עדיפות/מטריקה למסלול כשיש כמה מסלולים לאותו יעד.",
     "אפשרויות נוספות לפי מה שמופיע בגרסה שלכם."],
  s:["להוספת מסלול: מזינים רשת יעד ובוחרים שער הבא ושומרים.",
     "בודקים ב־Routing Monitor שהמסלול נכנס לטבלה."],
@@ -800,7 +800,7 @@ var INFO = {
 
 /* ===== Access Policy / Firewall ===== */
 "fw-blade":{he:"הפעלת חומת האש — מצב המדיניות הבסיסית",
- w:"המסך קובע את מצב היסוד של חומת האש: Standard — ברירת המחדל המומלצת, תעבורה יוצאת לאינטרנט מותרת בשירותים מוגדרים ותעבורה נכנסת לא מוצפנת מהאינטרנט חסומה; Strict — הכול חסום כברירת מחדל ורק חוקים ידניים במסך Policy פותחים גישה; Off — חומת האש כבויה והחוקים לא מיושמים.",
+ w:"המסך קובע את מצב היסוד של חומת האש: Standard — ברירת המחדל המומלצת, תעבורה יוצאת לאינטרנט מותרת בשירותים מוגדרים ותעבורה נכנסת מהאינטרנט חסומה; Strict — הכול חסום כברירת מחדל ורק חוקים ידניים במסך Policy פותחים גישה; Off — חומת האש כבויה והחוקים לא מיושמים.",
  d:"בוחרים את רמת הבסיס של ההגנה: Standard לרוב העסקים, Strict למי שמגדיר הכול ידנית.",
  o:["Standard: גלישה יוצאת מותרת, כניסה מהאינטרנט חסומה, חוקים ידניים הם חריגים לבסיס.",
     "ב־Standard אפשר להגביל אילו שירותים יוצאים מותרים.",
@@ -1208,7 +1208,7 @@ var INFO = {
     "Domain Name: אובייקט לפי שם דומיין. Device: אובייקט מכשיר.",
     "אפשר לראות היכן כל אובייקט בשימוש; עד 1000 אובייקטים בסך הכול."],
  s:["לוחצים New ובוחרים סוג אובייקט.",
-    "נותנים שם ברור (למשל שרת־קבצים) ומזינים כתובת."]},
+    "נותנים שם ברור באנגלית (למשל File_Server) ומזינים כתובת."]},
 
 /* ===== Logs and Monitoring ===== */
 "sec-logs":{he:"לוגי אבטחה",
@@ -1235,11 +1235,11 @@ var INFO = {
  w:"רישום כל פעולת ניהול במכשיר: מי התחבר, איזו הגדרה שונתה, מתי ומאיזו כתובת. חשוב לאחריות, לחקירת תקלות שנגרמו משינוי, ולדרישות רגולציה.",
  d:"בודקים מי שינה הגדרה ששברה משהו, ומתי בדיוק.",
  o:["כניסות ויציאות של מנהלים, כולל ניסיונות כושלים.",
-    "כל שינוי הגדרה עם ערך קודם וחדש.",
+    "שינויי הגדרות, אובייקטים וחוקים.",
     "סינון לפי מנהל, זמן וסוג פעולה.",
-    "ייצוא לצורך ביקורת."],
+    "מגרסה R81.10.15 אפשר לשלוח את לוגי הביקורת ל־Spark Management בענן."],
  s:["מסננים לפי זמן תחילת התקלה ורואים איזה שינוי קדם לה.",
-    "אם צריך — מחזירים את ההגדרה לערך הקודם שמופיע בלוג."]},
+    "אם צריך — מחזירים ידנית את ההגדרה ששונתה."]},
 
 "ext-log":{he:"שרתי לוג חיצוניים",
  w:"שליחת הלוגים של המכשיר לשרת חיצוני (Syslog / SIEM) לשמירה ארוכה, ניתוח מרכזי והתראות — כי במכשיר עצמו הלוגים נשמרים לזמן מוגבל.",
@@ -1252,14 +1252,14 @@ var INFO = {
     "מוודאים בשרת החיצוני שהאירועים מגיעים."]},
 
 "wifi-devices":{he:"מכשירים אלחוטיים פעילים",
- w:"מי מחובר עכשיו ל־Wi-Fi של המכשיר: שם מכשיר, כתובת MAC, לאיזו רשת מחובר, עוצמת קליטה ומהירות חיבור.",
+ w:"מי מחובר עכשיו ל־Wi-Fi של המכשיר: לאיזו רשת (SSID) מחובר, ערוץ ותדר, עוצמת קליטה, כתובת IP וכתובת MAC. זה מסך צפייה — ניתוק או חסימה של מכשיר עושים במסך Assets.",
  d:"בודקים מי על הרשת האלחוטית, מאתרים מכשיר עם קליטה חלשה או חיבור לא מוכר.",
- o:["רשימת מתחברים חיה לפי רשת אלחוטית.",
-    "עוצמת אות ומהירות לכל מכשיר.",
+ o:["רשימת מתחברים חיה לפי רשת אלחוטית (SSID), ערוץ ותדר.",
+    "עוצמת אות (Signal / RSSI) ורוחב פס חיבור לכל מכשיר.",
     "כתובת IP ו־MAC של כל מתחבר.",
-    "ניתוק מכשיר מהרשת."],
+    "צפייה בלבד — חסימת מכשיר נעשית במסך Assets."],
  s:["מחפשים את המכשיר ובודקים עוצמת קליטה — חלשה מעידה על מרחק או הפרעות.",
-    "מכשיר לא מוכר: מנתקים וחוסמים ב־MAC Filtering."]},
+    "מכשיר לא מוכר: חוסמים אותו במסך Assets, ושוקלים החלפת סיסמת Wi-Fi."]},
 
 "paired-mobile":{he:"מכשירים ניידים מצומדים",
  w:"טלפונים שצומדו לאפליקציית הניטור של צ'ק פוינט (WatchTower) ומקבלים התראות על אירועי אבטחה ותקלות במכשיר.",
@@ -1272,24 +1272,24 @@ var INFO = {
     "מסירים צימודים ישנים כדי שהתראות לא יגיעו למי שלא צריך."]},
 
 "connections":{he:"חיבורים פעילים",
- w:"טבלת כל החיבורים הפעילים כרגע דרך המכשיר: מי מחובר לאן, באיזה שירות, כמה זמן וכמה נתונים עברו. תמונת מצב חיה של התעבורה.",
- d:"מאתרים חיבור חשוד או צרכן כבד בזמן אמת, ובודקים אם חיבור מסוים בכלל נוצר.",
- o:["מקור, יעד, שירות/פורט ומשתמש לכל חיבור.",
-    "משך חיבור ונפח נתונים.",
-    "סינון לפי כתובת או שירות.",
-    "סגירת חיבור פעיל."],
+ w:"טבלת כל החיבורים הפעילים כרגע דרך המכשיר: פרוטוקול, כתובת ופורט מקור, כתובת ופורט יעד. תמונת מצב חיה של התעבורה.",
+ d:"מאתרים חיבור חשוד בזמן אמת, ובודקים אם חיבור מסוים בכלל נוצר.",
+ o:["פרוטוקול, כתובת מקור ופורט מקור לכל חיבור.",
+    "כתובת יעד ופורט יעד.",
+    "סינון (Filter) לפי כתובת או פורט.",
+    "רענון (Refresh) של הרשימה; חסימת מכשיר נעשית במסך Assets או בפוליסי."],
  s:["מסננים לפי כתובת המחשב הנבדק ורואים לאן הוא מחובר.",
     "חיבור לכתובת לא מוכרת במדינה זרה — בודקים בלוגי האבטחה."]},
 
 "access-points":{he:"נקודות גישה אלחוטיות",
- w:"נקודות גישה (Access Points) של צ'ק פוינט שמנוהלות מהמכשיר להרחבת כיסוי ה־Wi-Fi בעסק: מצב כל נקודה, ערוץ, ומספר מתחברים.",
- d:"בודקים שנקודות הגישה פעילות ומאתרים אזור בלי כיסוי.",
- o:["רשימת נקודות גישה ומצב חיבור שלהן.",
-    "ערוץ ותדר של כל נקודה.",
-    "מספר מכשירים מחוברים לכל נקודה.",
-    "עדכון תוכנה לנקודות הגישה."],
- s:["בודקים שכל הנקודות במצב מחובר.",
-    "נקודה מנותקת: בודקים כבל רשת וחשמל (PoE) במיקום שלה."]},
+ w:"סריקת נקודות הגישה האלחוטיות שסביב המכשיר — רשתות Wi-Fi של שכנים ועסקים קרובים: ערוץ, תדר, אבטחה ועוצמת אות. משמש לבחירת ערוץ פנוי לרשת שלכם כדי להימנע מהפרעות.",
+ d:"בוחרים ערוץ Wi-Fi שלא מתנגש עם הרשתות השכנות.",
+ o:["נקודות גישה סמוכות: ערוץ, תדר וסוג אבטחה.",
+    "עוצמת אות ורעש (Signal / Noise) של כל נקודה.",
+    "התדר והערוץ שהמכשיר עצמו משדר בהם כרגע.",
+    "הרשתות האלחוטיות המוגדרות במכשיר."],
+ s:["בודקים באילו ערוצים הרשתות השכנות החזקות משדרות.",
+    "בוחרים לרשת שלכם ערוץ רחוק מהן בהגדרות Wireless."]},
 
 "snmp":{he:"SNMP — ניטור ממערכת חיצונית",
  w:"פרוטוקול ניטור סטנדרטי שמאפשר למערכת ניטור חיצונית (כמו Zabbix או PRTG) לקרוא מהמכשיר נתוני ביצועים: עומס, תעבורה בממשקים ומצב חיבורים, ולקבל התראות (Traps).",
@@ -1436,9 +1436,9 @@ x:"דוגמה: LAN 192.168.1.1/24, DHCP מחלק .100–.200, מדפסת משו�
 c:"אורח מקבל אינטרנט רק אחרי אישור או אימות, ולא מגיע לשרתים פנימיים.",
 f:["דף הנחיתה לא עולה: בודקים שה־Hotspot חל על הרשת הנכונה וש־DNS עובד לאורחים."]},
 "macfilter":{h:["מוצאים את כתובת ה־MAC של המכשיר במסך Assets או על מדבקת המכשיר.",
-"בוחרים מצב: Deny List לחסימת מכשירים מסוימים, Allow List להתרת מוכרים בלבד בפורטי ה־LAN.",
-"לוחצים New ומזינים MAC ושם ברור לזיהוי. לסינון Wi-Fi משתמשים בטבלת ה־MAC בהגדרות המתקדמות של הרשת האלחוטית.",
-"שומרים ובודקים: מכשיר חסום לא מקבל גישה, מכשיר מורשה עובד כרגיל.",
+"מוסיפים לרשימת המורשים את כל המכשירים המוכרים לפני ההפעלה — מי שלא ברשימה ייחסם. אין רשימת חסומים; מכשיר מסוים חוסמים ב־Assets או בפוליסי.",
+"לוחצים New ומזינים MAC, או בוחרים מכשיר פעיל מהרשימה. לסינון Wi-Fi משתמשים בטבלת ה־MAC בהגדרות המתקדמות של הרשת האלחוטית.",
+"מפעילים את הסינון, שומרים ובודקים: מכשיר מורשה עובד כרגיל, ומכשיר שלא ברשימה לא מקבל גישה.",
 "מתעדים את הרשימה כדי לדעת בעתיד מי כל כתובת."],
 c:"רק המכשירים שרציתם מקבלים גישה דרך פורטי ה־LAN.",
 f:["מכשיר לגיטימי נחסם: בודקים MAC נכון — טלפונים רבים משתמשים ב־MAC אקראי לרשת.","במצב Allow List כולם נחסמו: מוסיפים קודם את כל המכשירים המוכרים."]},
@@ -1846,7 +1846,7 @@ f:["חוק לא תופס: בודקים פרוטוקול ופורט — TCP מו�
 c:"חוק אחד מכסה את כל שירותי הקבוצה, והתחזוקה פשוטה.",
 f:["שירות בקבוצה נחסם בטעות: בודקים חברות בקבוצה וחוקים שמשתמשים בה."]},
 "net-objects":{h:["לוחצים New ובוחרים סוג: Single IP למחשב בודד, Network לרשת, Range לטווח, Domain Name לדומיין.",
-"נותנים שם ברור בעברית או באנגלית שמסביר מה זה, למשל שרת־קבצים או מחלקת־מכירות.",
+"נותנים שם ברור באנגלית שמסביר מה זה, למשל File_Server או Sales_Network.",
 "מזינים כתובת מדויקת ובודקים מסכת רשת נכונה.",
 "משתמשים באובייקט בחוקי פוליסי, NAT ו־VPN.",
 "כשכתובת משתנה מעדכנים את האובייקט במקום אחד וכל החוקים מתעדכנים."],
@@ -1870,10 +1870,10 @@ c:"יודעים מתי בדיוק קרתה התקלה ומה המכשיר ראה
 f:["לוג קצר מהצפוי: המכשיר הופעל מחדש או שהלוג התמלא — שולחים לשרת לוג חיצוני."]},
 "audit-logs":{h:["מסננים לפי זמן תחילת התקלה ורואים איזה שינוי הגדרה קדם לה.",
 "מסננים לפי מנהל כדי לראות את כל פעולותיו.",
-"פותחים אירוע שינוי ורואים ערך קודם מול ערך חדש.",
-"אם שינוי שבר משהו, מחזירים את ההגדרה לערך הקודם שמופיע בלוג.",
+"פותחים את אירוע השינוי ורואים מה שונה ועל ידי מי.",
+"אם שינוי שבר משהו, מחזירים ידנית את ההגדרה למצבה הקודם.",
 "בודקים ניסיונות כניסה כושלים לממשק הניהול — סימן לניסיון פריצה."],
-c:"יודעים מי שינה מה ומתי, ויכולים לשחזר הגדרה קודמת.",
+c:"יודעים מי שינה מה ומתי, ויכולים להחזיר את ההגדרה ששברה.",
 f:["שינוי לא מופיע: ייתכן שנעשה מהשרת המרכזי בניהול מרכזי, לא מקומית."]},
 "ext-log":{h:["מקימים שרת Syslog או מערכת SIEM ורושמים כתובת ופורט.",
 "מוסיפים שרת במסך, מזינים כתובת ופורט ובוחרים סוגי לוגים לשליחה.",
@@ -1885,7 +1885,7 @@ f:["לא מגיע לשרת: בודקים כתובת, פורט, חוק פוליס
 "wifi-devices":{h:["עוברים על המתחברים כרגע ל־Wi-Fi לפי רשת.",
 "בודקים עוצמת קליטה למכשיר בעייתי: חלשה מעידה על מרחק, קירות או הפרעות.",
 "מזהים מכשיר לא מוכר לפי שם וכתובת MAC.",
-"מנתקים מכשיר חשוד וחוסמים אותו ב־MAC Filtering במידת הצורך.",
+"מכשיר חשוד חוסמים במסך Assets; אם נכנס בלי רשות, מחליפים סיסמת Wi-Fi.",
 "בודקים מהירות חיבור של מכשיר איטי מול שאר המתחברים."],
 c:"רק מכשירים מוכרים על ה־Wi-Fi, עם קליטה סבירה.",
 f:["מכשיר מתנתק הרבה: קליטה גבולית — מקרבים נקודת גישה או מוסיפים אחת."]},
@@ -1897,19 +1897,19 @@ f:["מכשיר מתנתק הרבה: קליטה גבולית — מקרבים נ�
 c:"המנהל מקבל התראות חשובות לנייד, ואין טלפונים זרים מצומדים.",
 f:["התראות לא מגיעות: בודקים הרשאות התראות באפליקציה וחיבור ענן של המכשיר."]},
 "connections":{h:["מסננים לפי כתובת מחשב כדי לראות לאן הוא מחובר כרגע.",
-"בודקים חיבורים לכתובות לא מוכרות או מדינות זרות.",
-"בודקים נפח ומשך: חיבור ארוך עם נפח עצום יכול להיות גיבוי או הדבקה.",
-"סוגרים חיבור חשוד ובודקים בלוגי האבטחה את פרטיו.",
+"בודקים חיבורים לכתובות יעד לא מוכרות או לפורטים חריגים.",
+"מרעננים את הרשימה כדי לראות חיבורים חדשים שנפתחו.",
+"חיבור חשוד: חוסמים את המכשיר במסך Assets או בחוק פוליסי, ובודקים בלוגי האבטחה את פרטיו.",
 "משתמשים במסך בזמן תקלה חיה, לא בדיעבד — הוא מראה רק את הרגע."],
 c:"רואים בזמן אמת מי מחובר לאן ומזהים חיבור חריג.",
 f:["חיבור לא מופיע: ייתכן שכבר נסגר — בודקים בלוגי האבטחה."]},
-"access-points":{h:["בודקים שכל נקודות הגישה במצב מחובר.",
-"בודקים ערוץ ותדר: נקודות קרובות על אותו ערוץ מפריעות זו לזו.",
-"בודקים מספר מתחברים לכל נקודה: נקודה עמוסה מול ריקה מעידה על מיקום לא מאוזן.",
-"מעדכנים תוכנה לנקודות גישה בשעה שקטה.",
-"נקודה מנותקת: בודקים כבל רשת וחשמל PoE במיקום שלה."],
-c:"כיסוי Wi-Fi מלא בעסק, בלי נקודות מנותקות או עמוסות מדי.",
-f:["אזור בלי קליטה למרות נקודה מחוברת: בודקים מיקום, קירות ועוצמת שידור."]},
+"access-points":{h:["מסתכלים על נקודות הגישה הסמוכות: ערוץ, תדר ועוצמת אות.",
+"מזהים את הרשתות השכנות החזקות ובאילו ערוצים הן משדרות.",
+"משווים לערוץ שהמכשיר שלכם משדר בו כרגע — אותו ערוץ כמו שכן חזק גורם הפרעות.",
+"בהגדרות Wireless בוחרים ערוץ פנוי ורחוק מהשכנים החזקים, או משאירים בחירה אוטומטית.",
+"בודקים שוב אחרי השינוי שהקליטה והיציבות השתפרו."],
+c:"הרשת שלכם משדרת בערוץ פנוי, בלי התנגשות עם שכנים חזקים.",
+f:["כל הערוצים עמוסים: עוברים לתדר 5GHz, שם יש יותר ערוצים פנויים בדרך כלל."]},
 "snmp":{h:["מפעילים SNMP ובוחרים גרסה v3 המאובטחת כשאפשר.",
 "ב־v3 מגדירים משתמש, סיסמת אימות והצפנה זהים במערכת הניטור.",
 "ב־v2c משנים Community מברירת המחדל public למשהו ייחודי.",
@@ -1976,7 +1976,7 @@ function esc(s){
 
 /* synonyms so Hebrew task words find the right screen */
 var SYNONYMS = {
-  "sys":"1570 צאקפוינט checkpoint quantum spark דגם מכשיר",
+  "sys":"1570 צאקפוינט צקפוינט צק פוינט checkpoint quantum spark דגם מכשיר",
   "fw-policy":"חסימה חוסמים לחסום פוליסי חוק חוקים אתר אפליקציה קטגוריה block policy",
   "ra-blade":"vpn עובדים מהבית גישה מרחוק remote access חיבור עובד",
   "ra-users":"vpn עובדים מהבית משתמשים גישה מרחוק",
@@ -1993,6 +1993,11 @@ var SYNONYMS = {
   "sysops":"גיבוי שחזור עדכון גרסה firmware איפוס הפעלה מחדש"
 };
 
+function normText(t){
+  return String(t || "").toLowerCase()
+    .replace(/ך/g,"כ").replace(/ם/g,"מ").replace(/ן/g,"נ").replace(/ף/g,"פ").replace(/ץ/g,"צ")
+    .replace(/['’`]/g,"");
+}
 function entryText(e){
   var info = INFO[e.key] || {}, how = HOW[e.key] || {};
   var parts = [e.label, e.group, e.sec.label, info.he, info.w, info.d,
@@ -2000,7 +2005,7 @@ function entryText(e){
     (how.h||[]).join(" "), how.c, (how.f||[]).join(" "), how.x,
     SYNONYMS[e.key] || ""];
   (how.g||[]).forEach(function(g){ parts.push(g.t); parts.push(g.steps.join(" ")); });
-  return parts.join(" ").toLowerCase();
+  return normText(parts.join(" "));
 }
 flat.forEach(function(e){ e.text = entryText(e); });
 
@@ -2048,10 +2053,8 @@ function renderRail(){
       var first = flat.filter(function(e){ return e.sec.id === secId; })[0];
       select(first, false);
       document.getElementById("content").scrollTop = 0;
-      if (ev.detail === 0) {
-        var nb = railEl.querySelector('[data-sec="' + secId + '"]');
-        if (nb) nb.focus({preventScroll:true});
-      }
+      var nb = railEl.querySelector('[data-sec="' + secId + '"]');
+      if (nb) nb.focus({preventScroll:true});
     });
   });
 }
@@ -2072,8 +2075,8 @@ function bindItems(){
       select(flat[Number(idx)], true);
       if (isPhone()) {
         closeMenu(false);
-        if (ev.detail === 0) menuOpenBtn.focus({preventScroll:true});
-      } else if (ev.detail === 0) {
+        menuOpenBtn.focus({preventScroll:true});
+      } else {
         var nb = menuEl.querySelector('[data-idx="' + idx + '"]');
         if (nb) nb.focus({preventScroll:true});
       }
@@ -2082,6 +2085,7 @@ function bindItems(){
 }
 
 function wordMatch(text, w){
+  text = normText(text);
   if (/^[a-z0-9]+$/.test(w)) {
     var tokens = text.split(/[^a-z0-9]+/);
     for (var i = 0; i < tokens.length; i++) {
@@ -2094,9 +2098,10 @@ function wordMatch(text, w){
 function renderMenu(){
   var secForTitle = SECTIONS.filter(function(x){ return x.id === currentSec; })[0];
   if (drawerTitleEl && secForTitle) drawerTitleEl.textContent = secForTitle.label;
-  var q = searchEl.value.trim().toLowerCase()
+  var q = normText(searchEl.value.trim())
     .replace(/סיסמאות/g, "סיסמות").replace(/סיסמא/g, "סיסמה")
-    .replace(/וייפיי|וויפי|וייפי/g, "wifi");
+    .replace(/וייפיי|וויפי|וייפי/g, "wifi")
+    .replace(/[\-־_]+/g, " ");
   if (q) {
     var words = q.split(/\s+/).filter(Boolean);
     var hits = flat.filter(function(e){
@@ -2154,10 +2159,8 @@ function renderMenu(){
       var k = currentSec + "|" + gname;
       closedGroups[k] = !closedGroups[k];
       renderMenu();
-      if (ev.detail === 0) {
-        var nb = menuEl.querySelector('[data-group="' + gname + '"]');
-        if (nb) nb.focus({preventScroll:true});
-      }
+      var nb = menuEl.querySelector('[data-group="' + gname + '"]');
+      if (nb) nb.focus({preventScroll:true});
     });
   });
   bindItems();
@@ -2248,7 +2251,10 @@ nextBtn.addEventListener("click", function(){
 });
 searchEl.addEventListener("input", renderMenu);
 searchEl.addEventListener("keydown", function(ev){
-  if (ev.key === "Escape") { searchEl.value = ""; renderMenu(); }
+  if (ev.key === "Escape" && searchEl.value) {
+    ev.stopPropagation();
+    searchEl.value = ""; renderMenu();
+  }
 });
 
 /* practical-guide shortcuts above the card */
@@ -2293,10 +2299,35 @@ menuOpenBtn.addEventListener("click", function(){
 drawerCloseBtn.addEventListener("click", function(){ closeMenu(true); });
 backdropEl.addEventListener("click", function(){ closeMenu(true); });
 document.addEventListener("keydown", function(ev){
-  if (ev.key === "Escape" && document.body.classList.contains("menu-open")) closeMenu(true);
+  if (!document.body.classList.contains("menu-open")) return;
+  if (ev.key === "Escape") { closeMenu(true); return; }
+  if (ev.key !== "Tab") return;
+  /* keep keyboard focus inside the open drawer */
+  var nav = document.getElementById("menuNav");
+  var focusables = nav.querySelectorAll("button, input");
+  var visible = [];
+  Array.prototype.forEach.call(focusables, function(el){
+    if (el.offsetParent !== null) visible.push(el);
+  });
+  if (!visible.length) return;
+  var first = visible[0], last = visible[visible.length - 1];
+  if (ev.shiftKey && document.activeElement === first) {
+    ev.preventDefault(); last.focus({preventScroll:true});
+  } else if (!ev.shiftKey && document.activeElement === last) {
+    ev.preventDefault(); first.focus({preventScroll:true});
+  } else if (!nav.contains(document.activeElement)) {
+    ev.preventDefault(); first.focus({preventScroll:true});
+  }
 });
 window.addEventListener("resize", function(){
-  if (!isPhone()) closeMenu(false);
+  if (isPhone() || !document.body.classList.contains("menu-open")) return;
+  var nav = document.getElementById("menuNav");
+  var hadFocus = nav.contains(document.activeElement);
+  closeMenu(false);
+  if (hadFocus) {
+    var nb = railEl.querySelector('[data-sec="' + current.sec.id + '"]');
+    if (nb) nb.focus({preventScroll:true});
+  }
 });
 
 var initial = entryFromHash();
