@@ -299,8 +299,123 @@
     .group-head .tri{ transition:none; }
     nav.menu, .backdrop{ animation:none; }
   }
+  /* ===== Smart agent (Check Point only) ===== */
+  .agent-fab{
+    position:fixed; z-index:60;
+    inset-inline-end:18px;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:flex; align-items:center; gap:9px;
+    min-height:52px; padding:12px 20px 12px 18px;
+    background:var(--teal); color:#fff; border-radius:999px;
+    font-size:16px; font-weight:700; direction:rtl;
+    box-shadow:0 6px 20px rgba(23,40,50,.35);
+  }
+  .agent-fab:hover{ background:#27505f; }
+  .agent-fab svg{ width:23px; height:23px; stroke:#ffb287; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto; }
+  .agent-panel{
+    position:fixed; z-index:61;
+    inset-inline-end:18px;
+    bottom:calc(82px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:min(392px, calc(100vw - 24px));
+    height:min(580px, calc(100dvh - 112px));
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    box-shadow:0 18px 48px rgba(23,40,50,.32);
+    display:none; flex-direction:column; overflow:hidden;
+    direction:rtl; text-align:right;
+  }
+  .agent-panel.open{ display:flex; }
+  .agent-head{
+    display:flex; align-items:center; gap:10px;
+    padding:14px 16px; background:var(--teal); color:#fff; flex:0 0 auto;
+  }
+  .agent-head .agent-title{ font-size:17px; font-weight:700; line-height:1.25; }
+  .agent-head .agent-sub{ display:block; font-size:12.5px; font-weight:500; color:#cfe3ea; margin-top:1px; }
+  .agent-close{
+    margin-inline-start:auto; width:44px; height:44px; flex:0 0 auto;
+    border-radius:12px; background:rgba(255,255,255,.13); color:#fff;
+    font-size:18px; line-height:1;
+  }
+  .agent-close:hover{ background:rgba(255,255,255,.24); }
+  .agent-msgs{
+    flex:1; overflow-y:auto; overscroll-behavior:contain;
+    padding:16px 14px 8px; background:#f4f8f9;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .agent-msg{
+    max-width:92%; padding:11px 14px; border-radius:16px;
+    font-size:15.5px; line-height:1.7; white-space:pre-wrap;
+    overflow-wrap:break-word; unicode-bidi:plaintext;
+  }
+  .agent-msg.bot{
+    align-self:flex-start; background:#fff; color:#26363f;
+    border:1px solid var(--line); border-start-start-radius:5px;
+  }
+  .agent-msg.user{
+    align-self:flex-end; background:var(--teal); color:#fff;
+    border-end-end-radius:5px;
+  }
+  .agent-msg.waiting{ color:var(--muted); }
+  .agent-open-screen{
+    align-self:flex-start; min-height:44px;
+    background:#fff3ec; color:#b34a10; border:1px solid #f6cdb4;
+    border-radius:999px; padding:8px 16px;
+    font-size:14px; font-weight:700; direction:rtl;
+  }
+  .agent-open-screen:hover{ background:#ffe9da; }
+  .agent-open-screen bdi{ unicode-bidi:isolate; }
+  .agent-chips{
+    display:flex; flex-wrap:wrap; gap:8px;
+    padding:10px 14px 4px; background:#f4f8f9; flex:0 0 auto;
+  }
+  .agent-chips[hidden]{ display:none; }
+  .agent-chips button{
+    min-height:44px; background:#fff; border:1px solid #6e858f;
+    border-radius:999px; padding:8px 14px;
+    font-size:13.5px; font-weight:600; color:var(--sel-ink);
+  }
+  .agent-chips button:hover{ background:var(--hover); border-color:var(--orange); }
+  .agent-form{
+    display:flex; gap:9px; align-items:flex-end;
+    padding:12px 14px;
+    background:#fff; border-top:1px solid var(--line); flex:0 0 auto;
+  }
+  .agent-form textarea{
+    flex:1; min-width:0; resize:none;
+    min-height:48px; max-height:120px;
+    border:1px solid #6e858f; border-radius:14px;
+    padding:12px 14px; font:inherit; font-size:16px; line-height:1.45;
+    background:#fff; color:var(--ink);
+  }
+  .agent-form textarea::placeholder{ color:#4f616c; }
+  .agent-send{
+    flex:0 0 auto; min-height:48px; padding:12px 20px;
+    background:var(--orange); color:#fff; border-radius:14px;
+    font-size:15.5px; font-weight:700;
+  }
+  .agent-send:hover:not(:disabled){ background:#d9551a; }
+  .agent-send:disabled{ opacity:.45; cursor:default; }
+  @media (max-width:680px){
+    .agent-fab{
+      inset-inline-end:14px;
+      bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      min-height:50px; padding:11px 18px 11px 16px; font-size:15.5px;
+    }
+    .agent-panel{
+      inset-inline-end:12px; inset-inline-start:12px; width:auto;
+      bottom:calc(76px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      height:min(580px, calc(100dvh - 100px));
+      border-radius:16px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .agent-panel.open{ animation:agent-in .18s ease; }
+    @keyframes agent-in{
+      from{ opacity:0; transform:translateY(10px); }
+      to{ opacity:1; transform:none; }
+    }
+  }
   @media print{
-    header.top .guide-badge, nav.rail, nav.menu, .pager, .tasks, .skip-link, .mobile-bar, .backdrop{ display:none !important; }
+    header.top .guide-badge, nav.rail, nav.menu, .pager, .tasks, .skip-link, .mobile-bar, .backdrop, .agent-fab, .agent-panel{ display:none !important; }
     .body{ display:block; height:auto; }
     main.content{ overflow:visible; padding:0; }
     .card{ border:0; box-shadow:none; max-width:none; }
@@ -362,6 +477,33 @@
     </div>
   </main>
 </div>
+
+<button type="button" class="agent-fab" id="agentFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="agentPanel">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></svg>
+  <span>סוכן חכם צאקפוינט</span>
+</button>
+
+<section class="agent-panel" id="agentPanel" role="dialog" aria-label="סוכן חכם צאקפוינט — שאלות על צ'ק פוינט 1570" hidden>
+  <div class="agent-head">
+    <div>
+      <span class="agent-title">סוכן חכם צאקפוינט</span>
+      <span class="agent-sub">שאלות חופשיות על צ'ק פוינט 1570</span>
+    </div>
+    <button type="button" class="agent-close" id="agentClose" aria-label="סגירת הסוכן החכם">✕</button>
+  </div>
+  <div class="agent-msgs" id="agentMsgs" aria-live="polite"></div>
+  <div class="agent-chips" id="agentChips" role="group" aria-label="שאלות לדוגמה">
+    <button type="button">איך חוסמים אתר לעובדים?</button>
+    <button type="button">איך מגדירים VPN לעובדים מהבית?</button>
+    <button type="button">אין אינטרנט — מה בודקים קודם?</button>
+    <button type="button">איך פותחים פורט למצלמות?</button>
+  </div>
+  <form class="agent-form" id="agentForm">
+    <label class="sr-only" for="agentInput">השאלה שלכם על צ'ק פוינט 1570</label>
+    <textarea id="agentInput" rows="1" maxlength="500" dir="rtl" placeholder="כתבו שאלה על הצ'ק פוינט…" autocomplete="off" enterkeyhint="send"></textarea>
+    <button type="submit" class="agent-send" id="agentSend">שלח</button>
+  </form>
+</section>
 
 <script>
 "use strict";
@@ -2408,6 +2550,284 @@ renderCard();
 if (window.location.hash !== entryHash(current)) {
   try { window.history.replaceState(null, "", entryHash(current)); } catch (err) {}
 }
+</script>
+<script>
+/* ===== Smart agent: free chat about the Check Point 1570 only =====
+   Answers come from the same free Cloudflare Worker as the site agent
+   (the Gemini key stays server-side). If the Worker is unreachable —
+   e.g. this page is opened outside liviuholivia.github.io, where the
+   Worker's CORS does not allow it — the agent answers from this
+   guide's own content instead, so it never dead-ends. */
+(function(){
+  "use strict";
+  var WORKER = "https://liviu-agent.liviuholivia.workers.dev/";
+  var fab = document.getElementById("agentFab");
+  var panel = document.getElementById("agentPanel");
+  var closeBtn = document.getElementById("agentClose");
+  var msgs = document.getElementById("agentMsgs");
+  var chips = document.getElementById("agentChips");
+  var form = document.getElementById("agentForm");
+  var input = document.getElementById("agentInput");
+  var sendBtn = document.getElementById("agentSend");
+  if (!fab || !panel || !msgs || !form || !input) return;
+
+  var history = [];   /* {role:"user"|"bot", text} for follow-up questions */
+  var busy = false;
+  var greeted = false;
+
+  function scrollMsgs(){ msgs.scrollTop = msgs.scrollHeight; }
+  function addMsg(text, who){
+    var d = document.createElement("div");
+    d.className = "agent-msg " + who;
+    d.textContent = text;
+    msgs.appendChild(d);
+    scrollMsgs();
+    return d;
+  }
+  function addOpenScreen(entry){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "agent-open-screen";
+    b.innerHTML = "פתחו את המסך במדריך: <bdi lang=\"en\"></bdi>";
+    b.querySelector("bdi").textContent = entry.label;
+    b.addEventListener("click", function(){
+      closePanel(false);
+      if (document.body.classList.contains("menu-open")) closeMenu(false);
+      searchEl.value = "";
+      select(entry, true);
+      document.getElementById("content").focus({preventScroll:true});
+    });
+    msgs.appendChild(b);
+    scrollMsgs();
+  }
+
+  function openPanel(){
+    if (document.body.classList.contains("menu-open")) closeMenu(false);
+    panel.hidden = false;
+    panel.classList.add("open");
+    fab.setAttribute("aria-expanded", "true");
+    if (!greeted) {
+      greeted = true;
+      addMsg("שלום, אני הסוכן החכם של מדריך צ'ק פוינט 1570. אפשר לשאול אותי חופשי על המכשיר — למשל איך חוסמים אתר, מגדירים VPN לעובדים, פותחים פורט או בודקים למה אין אינטרנט.", "bot");
+    }
+    input.focus({preventScroll:true});
+    scrollMsgs();
+  }
+  function closePanel(refocus){
+    panel.classList.remove("open");
+    panel.hidden = true;
+    fab.setAttribute("aria-expanded", "false");
+    if (refocus) fab.focus({preventScroll:true});
+  }
+  fab.addEventListener("click", function(){
+    if (panel.hidden) openPanel(); else closePanel(true);
+  });
+  closeBtn.addEventListener("click", function(){ closePanel(true); });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && !panel.hidden &&
+        (panel.contains(document.activeElement) || document.activeElement === fab)) {
+      ev.stopPropagation();
+      closePanel(true);
+    }
+  });
+
+  /* ---------- local answer from the guide itself (fallback) ---------- */
+  var STOP = {};
+  ("איך מה למה את של לי אני אפשר עושים לעשות ב ל מ על עם או גם זה זאת הוא היא " +
+   "יש אין לא כן בבקשה תודה שלום היי רוצה צריך צריכה מגדירים להגדיר עושה עובד " +
+   "the a an how what why to in on of for is do i")
+    .split(" ").forEach(function(w){ STOP[w] = true; });
+
+  /* each token also tries its form without a leading Hebrew prefix
+     (למצלמות -> מצלמות, בלוג -> לוג) */
+  function tokens(q){
+    var t = normText(q)
+      .replace(/סיסמאות/g, "סיסמות").replace(/סיסמה/g, "סיסמה")
+      .replace(/וייפיי|וויפי|וייפי/g, "wifi")
+      .replace(/צאקפוינט|צקפוינט|צק פוינט/g, "checkpoint");
+    var out = [];
+    t.split(/[^a-z0-9\u0590-\u05FF]+/).forEach(function(w){
+      if (w.length <= 1 || STOP[w]) return;
+      var variants = [w];
+      if (w.length >= 4 && "לבמהושכ".indexOf(w.charAt(0)) !== -1) {
+        variants.push(w.slice(1));
+        if (w.length >= 5 && "לבמהושכ".indexOf(w.charAt(1)) !== -1) variants.push(w.slice(2));
+      }
+      out.push(variants);
+    });
+    return out;
+  }
+
+  /* extra matching words for common questions, agent-only */
+  var BOOST = {
+    "internet": "אין אינטרנט נפל מנותק קו ספק",
+    "servers": "פורט מצלמות פרסום שרת",
+    "sysops": "גיבוי שחזור עדכון גרסה איפוס הפעלה מחדש",
+    "sec-logs": "לוג נחסם אירועים היסטוריה",
+    "wireless": "wifi סיסמה שם רשת אלחוטי",
+    "fw-policy": "חסימה חוסמים אתר אפליקציה קטגוריה",
+    "ra-blade": "vpn עובדים מהבית גישה מרחוק",
+    "s2s-blade": "סניפים מנהרה site to site",
+    "infected": "נגוע וירוס הדבקה בידוד",
+    "admins": "מנהל סיסמה כניסה לממשק",
+    "license": "רישיון תוקף חידוש פג",
+    "localnet": "dhcp כתובות רשת פנימית vlan"
+  };
+
+  function bestEntry(q){
+    var words = tokens(q);
+    if (!words.length) return null;
+    var best = null, bestScore = 0, seen = {};
+    flat.forEach(function(e){
+      var info = INFO[e.key] || {}, how = HOW[e.key] || {};
+      var strong = normText([e.label, info.he || "", SYNONYMS[e.key] || "", BOOST[e.key] || ""].join(" "));
+      var titles = normText((how.g || []).map(function(g){ return g.t; }).join(" "));
+      var score = 0;
+      words.forEach(function(variants){
+        var sc = 0;
+        variants.forEach(function(w){
+          if (wordMatch(strong, w)) sc = Math.max(sc, 6);
+          else if (wordMatch(titles, w)) sc = Math.max(sc, 3);
+          else if (wordMatch(e.text, w)) sc = Math.max(sc, 1);
+        });
+        score += sc;
+      });
+      if (seen[e.key] && seen[e.key] >= score) return;
+      seen[e.key] = score;
+      if (score > bestScore) { bestScore = score; best = e; }
+    });
+    return bestScore >= 6 ? { entry: best, score: bestScore } : null;
+  }
+
+  function localAnswer(q){
+    var t = normText(q).trim();
+    if (/^(שלומ|היי|הי|בוקר טוב|ערב טוב)[\s!.?]*$/.test(t)) {
+      return { text: "שלום! שאלו אותי כל דבר על צ'ק פוינט 1570 — חסימות, VPN, Wi-Fi, פורטים, לוגים או תקלות.", entry: null };
+    }
+    if (/^(תודה|תודה רבה|מעולה|אחלה)[\s!.?]*$/.test(t)) {
+      return { text: "בכיף. אם תצוץ עוד שאלה על המכשיר, אני כאן.", entry: null };
+    }
+    var hit = bestEntry(q);
+    if (!hit) {
+      return { text: "אני עונה רק על צ'ק פוינט Quantum Spark 1570, ולא מצאתי במדריך תשובה לשאלה הזו. נסו לנסח אחרת — למשל: איך חוסמים אתר, איך מגדירים VPN לעובדים, או למה אין אינטרנט.", entry: null };
+    }
+    var e = hit.entry, info = INFO[e.key] || {}, how = HOW[e.key] || {};
+    var lines = [];
+    lines.push((info.he || e.label) + " (" + e.sec.label + " › " + e.group + " › " + e.label + ")");
+    if (info.w) lines.push(info.w);
+    if (info.d) lines.push(info.d);
+    var steps = (how.h && how.h.length) ? how.h : (info.s || []);
+    if (steps.length) {
+      lines.push("איך עושים:");
+      steps.slice(0, 6).forEach(function(s, i){ lines.push((i + 1) + ". " + s); });
+    }
+    if (how.c) lines.push("איך בודקים שעובד: " + how.c);
+    if (info.warn) lines.push("שימו לב: " + info.warn);
+    return { text: lines.join("\n"), entry: e };
+  }
+
+  /* ---------- Worker answer (free conversation, Check Point only) ---------- */
+  function buildPrompt(q, hit){
+    var p = "אתה הסוכן החכם של מדריך צ'ק פוינט Quantum Spark 1570. " +
+      "ענה בעברית, ישר לתשובה, בלי פתיח ובלי Markdown או כוכביות. " +
+      "ענה רק על צ'ק פוינט Quantum Spark 1570 וממשק הניהול שלו. " +
+      "שאלה שלא קשורה לצ'ק פוינט — סרב בנימוס במשפט אחד והצע נושא צ'ק פוינט. " +
+      "התפריטים במכשיר הם רק: Home, Device, Access Policy, Threat Prevention, VPN, Users and Objects, Logs and Monitoring. " +
+      "אין במכשיר כפתור Publish; שומרים ומפעילים ב־Apply. אל תמציא מסלולים או אפשרויות.\n";
+    if (hit) {
+      var e = hit.entry, info = INFO[e.key] || {}, how = HOW[e.key] || {};
+      var steps = (how.h && how.h.length) ? how.h : (info.s || []);
+      p += "מקור מהמדריך — המסך הרלוונטי: " + e.sec.label + " > " + e.group + " > " + e.label +
+        (info.he ? " (" + info.he + ")" : "") + ". " +
+        (info.d || info.w || "") +
+        (steps.length ? " צעדים: " + steps.slice(0, 6).join(" ") : "") +
+        (info.warn ? " שימו לב: " + info.warn : "") +
+        "\nענה על בסיס המקור הזה, וציין את המסלול בתפריט.\n";
+    }
+    var past = history.slice(-5, -1);   /* turns before the current question */
+    past.forEach(function(h){
+      p += (h.role === "user" ? "משתמש: " : "סוכן: ") + h.text.slice(0, 200) + "\n";
+    });
+    p += "שאלה: " + q;
+    return p.slice(0, 3200);
+  }
+
+  function askWorker(q, hit){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 25000) : null;
+    return fetch(WORKER, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ q: buildPrompt(q, hit) }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function(d){
+      var text = (d && typeof d.text === "string") ? d.text.trim() : "";
+      if (!text || text === "לא הצלחתי לענות, נסה שוב.") throw new Error("empty");
+      return text.replace(/\*\*/g, "").replace(/^#{1,4}\s*/gm, "");
+    }, function(err){
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function ask(q){
+    q = String(q || "").trim().slice(0, 500);
+    if (!q || busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    if (chips) chips.hidden = true;
+    addMsg(q, "user");
+    history.push({ role: "user", text: q });
+    var wait = addMsg("חושב…", "bot waiting");
+    var hit = bestEntry(q);
+    askWorker(q, hit).then(function(text){
+      wait.remove();
+      addMsg(text, "bot");
+      history.push({ role: "bot", text: text });
+      if (hit) addOpenScreen(hit.entry);
+    }, function(){
+      wait.remove();
+      var local = localAnswer(q);
+      addMsg(local.text, "bot");
+      history.push({ role: "bot", text: local.text });
+      if (local.entry) addOpenScreen(local.entry);
+    }).then(function(){
+      busy = false;
+      sendBtn.disabled = false;
+      if (!panel.hidden) input.focus({preventScroll:true});
+      scrollMsgs();
+    });
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var q = input.value;
+    input.value = "";
+    autoGrow();
+    ask(q);
+  });
+  input.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" && !ev.shiftKey) {
+      ev.preventDefault();
+      form.dispatchEvent(new Event("submit", { cancelable: true }));
+    }
+  });
+  function autoGrow(){
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 120) + "px";
+  }
+  input.addEventListener("input", autoGrow);
+
+  if (chips) {
+    Array.prototype.forEach.call(chips.querySelectorAll("button"), function(b){
+      b.addEventListener("click", function(){ ask(b.textContent); });
+    });
+  }
+})();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body>
 </html>
