@@ -120,6 +120,75 @@ pre{direction:ltr;text-align:left;background:#04101f;border:1px solid var(--line
 .chain .bad{color:var(--rd)} .chain .good{color:var(--gr)}
 footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--dim);font-size:.93rem}
 .srcs li{margin:.45em 0}
+/* ===== Interactive Check Point-like interface ===== */
+.simwrap{margin-top:34px}
+.simtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.simtools .btn{padding:10px 18px}
+.simsearch{flex:1 1 220px;max-width:380px}
+.simsearch input{width:100%;background:#07182e;border:1px solid var(--line2);border-radius:10px;color:var(--txt);padding:10px 14px;direction:rtl;text-align:right}
+.simcount{color:var(--dim);font-size:.93rem}
+.sim{
+  direction:ltr;text-align:left;background:#f4f6f8;color:#26313d;border:1px solid #c9d4de;
+  border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);
+  font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+.simtop{
+  display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;
+  border-bottom:1px solid #dde5ec;flex-wrap:wrap;
+}
+.simtop .dot{flex:0 0 auto;width:26px;height:26px;border-radius:7px;background:#e6531d}
+.simtop .ttl{font-size:1.28rem;font-weight:600;color:#33424f;letter-spacing:.01em}
+.simtop .sub{margin-inline-start:auto;color:#7a8a99;font-size:.88rem}
+.simbody{display:grid;grid-template-columns:104px 272px 1fr;min-height:640px}
+.simrail{background:#eef2f5;border-inline-end:1px solid #dde5ec;padding:10px 6px;display:flex;flex-direction:column;gap:2px}
+.railbtn{
+  display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;
+  background:transparent;border:1px solid transparent;border-radius:10px;
+  padding:12px 4px 10px;color:#5a6b7a;cursor:pointer;font-size:.8rem;line-height:1.25;text-align:center;
+}
+.railbtn svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.railbtn:hover{background:#e2eaf0;color:#26313d}
+.railbtn[aria-current="true"]{background:#d7e9f2;color:#175d80;border-color:#b8d6e6;font-weight:700}
+.railbtn:focus-visible,.treeitem:focus-visible,.grouphead:focus-visible{outline:3px solid #1b8ac2;outline-offset:1px}
+.simtree{background:#fff;border-inline-end:1px solid #dde5ec;padding:14px 10px 20px;overflow-y:auto;max-height:820px}
+.grouphead{
+  display:flex;align-items:center;gap:7px;width:100%;background:transparent;border:none;cursor:pointer;
+  font-size:1.06rem;font-weight:600;color:#33424f;padding:10px 8px 6px;text-align:left;border-radius:8px;
+}
+.grouphead:hover{background:#f0f5f8}
+.grouphead .chev{font-size:.72rem;color:#7a8a99;transition:transform .15s}
+.grouphead[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.groupitems{margin:0 0 8px}
+.treeitem{
+  display:block;width:100%;background:transparent;border:none;cursor:pointer;text-align:left;
+  padding:8px 10px 8px 34px;font-size:.99rem;color:#526473;border-radius:8px;line-height:1.35;
+}
+.treeitem:hover{background:#f0f5f8;color:#26313d}
+.treeitem[aria-current="true"]{background:#cfe7f2;color:#175d80;font-weight:700}
+.treeitem .where{display:block;font-size:.78rem;color:#8a9bab;font-weight:400}
+.simdetail{background:#fbfcfd;padding:24px 28px 30px;direction:rtl;text-align:right;overflow-y:auto;max-height:820px}
+.simdetail .crumb{direction:ltr;text-align:left;color:#7a8a99;font-size:.92rem;font-weight:600;margin-bottom:4px}
+.simdetail h3{direction:ltr;text-align:left;color:#26313d;font-size:1.65rem;margin:0;line-height:1.25}
+.simdetail .he{color:#5a6b7a;font-size:1.05rem;margin:2px 0 16px}
+.simdetail h4{color:#175d80;font-size:1.02rem;margin:20px 0 4px}
+.simdetail p{color:#3c4c5b;margin:.35em 0;font-size:1.02rem;line-height:1.75}
+.simdetail .tip{background:#fff6e5;border:1px solid #f0d9a8;border-radius:10px;padding:12px 16px;margin-top:20px}
+.simdetail .tip b{color:#9a6a00}
+.simdetail .tip p{color:#5c4a1e}
+.simdetail .chaplink{display:inline-block;margin-top:20px;color:#17719e;font-weight:700;text-decoration:none;border:1px solid #b8d6e6;background:#eef6fb;border-radius:999px;padding:8px 18px}
+.simdetail .chaplink:hover{background:#dceef7}
+.simempty{padding:18px 12px;color:#7a8a99;font-size:.97rem;line-height:1.6}
+@media(max-width:920px){
+  .simbody{grid-template-columns:1fr;min-height:0}
+  .simrail{flex-direction:row;flex-wrap:wrap;border-inline-end:none;border-bottom:1px solid #dde5ec;padding:8px}
+  .railbtn{flex:1 1 21%;padding:10px 2px 8px;font-size:.74rem}
+  .railbtn svg{width:25px;height:25px}
+  .simtree{border-inline-end:none;border-bottom:1px solid #dde5ec;max-height:none;overflow:visible}
+  .simdetail{max-height:none;overflow:visible;padding:20px 18px 26px}
+  .simtop .ttl{font-size:1.1rem}
+  .simtop .sub{margin-inline-start:0;width:100%}
+}
+@media print{.simtools{display:none}.sim{box-shadow:none}}
 @media print{
   body{background:#fff;color:#111} .toc,.builder .btnrow{display:none}
   .card,.steps>li,details,.rulevis,table{background:#fff;border-color:#bbb}
@@ -189,7 +258,36 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
   <p style="color:var(--mut)">הפריטים במדריך הם בדיוק כפי שהם מופיעים בתפריט ה־1570, לפי הסדר. אם שם מסוים לא מופיע אצלכם — חפשו אותו ב־<span class="path">Home &gt; Site Map</span>, שמציג את כל דפי ה־WebUI בעץ אחד.</p>
 </header>
 
+<section id="simulator" class="simwrap">
+  <h2 class="sec">ממשק אינטראקטיבי — כמו במכשיר עצמו</h2>
+  <p class="secsub">ככה נראה ה־WebUI של ה־1570: לוחצים על קטגוריה בסרגל שבצד שמאל — למשל <span class="en">Home</span> — והכול נפתח. אז לוחצים על פריט — למשל <span class="en">System</span> — וההסבר מופיע בצד: מה זה, איך עושים, ודגש מהשטח. ככה לכל פריט בכל שבע הקטגוריות, בדיוק לפי הסדר שבמכשיר.</p>
+  <div class="simtools">
+    <button class="btn" type="button" id="sim-open-all">פתח הכל</button>
+    <button class="btn" type="button" id="sim-close-all" style="background:var(--panel2);border:1px solid var(--line2)">סגור הכל</button>
+    <div class="simsearch">
+      <label for="sim-q" style="margin:0 0 4px">חיפוש פריט בתפריט</label>
+      <input type="text" id="sim-q" placeholder="למשל: System, NAT, VPN Sites, לוגים…" autocomplete="off">
+    </div>
+    <span class="simcount" id="sim-count" role="status"></span>
+  </div>
+
+  <div class="sim" id="sim">
+    <div class="simtop">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="ttl">Quantum Spark 1570 Appliance</span>
+      <span class="sub">לחצו על קטגוריה ← לחצו על פריט ← קראו את ההסבר</span>
+    </div>
+    <div class="simbody">
+      <nav class="simrail" id="sim-rail" aria-label="קטגוריות התפריט של המכשיר"></nav>
+      <div class="simtree" id="sim-tree" aria-label="תפריט הקטגוריה שנבחרה"></div>
+      <article class="simdetail" id="sim-detail" aria-live="polite"></article>
+    </div>
+  </div>
+  <p style="color:var(--mut);margin-top:14px">ההסבר כאן הוא תקציר מעשי. הפירוט המלא של כל קטגוריה — טבלאות, צעדים ודוגמאות — נמצא בפרקים שלמטה, ומכל הסבר יש קישור ישר לפרק המתאים.</p>
+</section>
+
 <div class="toc"><nav aria-label="תוכן עניינים לפי קטגוריות">
+  <a href="#simulator">ממשק אינטראקטיבי</a>
   <a href="#home">1 · Home</a>
   <a href="#device">2 · Device</a>
   <a href="#access">3 · Access Policy</a>
@@ -977,6 +1075,246 @@ mgmt_cli -r true publish
     }
   });
   render();
+})();
+</script>
+<script>
+(function(){
+  /* Each item: [name, hebrew, what, how, tip] */
+  var DATA=[
+  {id:'home',label:'Home',he:'בית — מצב המכשיר',anchor:'#home',icon:'<path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/>',groups:[
+    ['Overview',[
+      ['System','מערכת — מצב המכשיר במבט אחד','דגם (1570 Appliance), גרסת קושחה, זמן פעולה (Uptime), עומס CPU וזיכרון, ומצב החיבורים: ISP (primary), ISP-WAN נוסף אם יש, ו-Management (חיבור הניהול). נקודה ירוקה = מחובר ותקין, אדומה או אפורה = מנותק או כבוי.','נכנסים בתחילת כל טיפול: Home > System, ובודקים שלושה דברים — המכשיר חי, האינטרנט מחובר (ISP ירוק), ואיזו גרסה מותקנת.','זה המסך שבתמונה. אם ה-ISP לא ירוק, קודם מטפלים בקו — לא בחוקים.'],
+      ['Security Dashboard','דשבורד אבטחה','תמונת אבטחה מרוכזת: אירועי אבטחה אחרונים, מכשירים נגועים, אפליקציות בסיכון ומצב הבליידים.','Home > Security Dashboard לבדיקה מהירה אם יש משהו חריג ברשת, לפני שצוללים ללוגים.','דשבורד נקי לא אומר שאין בעיה — לאימות נכנסים ל-Security Logs.'],
+      ['Security Management','מצב הניהול של המכשיר','מי מנהל את המכשיר: Locally Managed (מה-WebUI הזה), Centrally Managed (מ-SmartConsole) או מנוהל מהענן (Spark Management). זה קובע איפה מותר לערוך חוקים.','Home > Security Management לפני כל עריכת חוקים, כדי לא לערוך במקום שיידרס בסנכרון.','חוק שנעלם אחרי זמן הוא כמעט תמיד עריכה במקום הלא נכון.'],
+      ['Cloud Services','שירותי ענן','חיבור המכשיר לענן של Check Point: רישום ל-Spark Management ב-Infinity Portal, סטטוס סנכרון ושגיאות חיבור.','Home > Cloud Services כשהמכשיר לא מופיע בפורטל או לפני חיבור ראשון לענן: בודקים סטטוס, חשבון ושגיאות.','לא עושים Factory Reset כדי לחבר מחדש בלי גיבוי ותוכנית.'],
+      ['License','רישיון ומנויים','אילו בליידים מורשים (Application Control, URL Filtering, IPS, Anti-Virus ועוד), תאריכי תפוגה וחבילת תמיכה.','Home > License כשחוק לא נאכף או בלייד כבוי — קודם בודקים שהמנוי בתוקף.','מנוי שפג = חסימת אתרים והגנות מפסיקות בשקט.'],
+      ['Site Map','מפת האתר','עץ כל דפי ה-WebUI במקום אחד.','Home > Site Map כשלא זוכרים באיזו קטגוריה נמצאת הגדרה — מחפשים בעץ ולוחצים.','הדרך המהירה ביותר לענות על ״איפה מגדירים X?״.']
+    ]],
+    ['Monitoring',[
+      ['Notifications','התראות מערכת','התראות: רישיון שעומד לפוג, עדכון זמין, חיבור ISP שנפל, מכשיר נגוע.','Home > Monitoring > Notifications בתחילת טיפול — ההתראות מספרות מה השתנה.','התראת רישיון מתעלמים ממנה חודש, ואז ההגנה נכבית.'],
+      ['Assets','מכשירים שהתגלו ברשת','כל המכשירים ברשת: IP, MAC, שם, מערכת הפעלה וסוג מכשיר.','Home > Monitoring > Assets, מאתרים את המחשב, ושומרים אותו כאובייקט — ה-MAC מתמלא אוטומטית. מושלם לפני חסימת אתר למחשב ספציפי.','ככה לא טועים ב-IP או ב-MAC של המחשב הלא נכון.'],
+      ['Monitoring','ניטור תעבורה','גרפי תעבורה ורוחב פס, האפליקציות שצורכות הכי הרבה, ואירועי אבטחה לאורך זמן.','Home > Monitoring > Monitoring כששואלים ״מה אוכל את הקו?״ או ״מתי התחילה הבעיה?״.','גרף בלי לוג הוא רמז, לא הוכחה.'],
+      ['Extended Monitoring','ניטור מורחב','ניטור מפורט יותר, תלוי רישיון וחיבור לענן.','נכנסים כשצריך היסטוריה ועומק מעבר לגרפים הבסיסיים.','אם המסך ריק או חסום — כנראה חסר רישיון או חיבור ענן.'],
+      ['Reports','דוחות','דוחות תקופתיים: ניתוח רשת, ניתוח אבטחה ומכשירים נגועים.','Home > Monitoring > Reports לסקירה תקופתית מול לקוח או הנהלה.','לדוח חודשי כן, לאבחון תקלה חיה לא.']
+    ]],
+    ['Troubleshooting',[
+      ['Dr. Spark','כלי אבחון מובנה','בודק חיבורים, הגדרות ובעיות נפוצות ומציע תיקונים.','Home > Troubleshooting > Dr. Spark כצעד ראשון כשמשהו לא עובד ולא יודעים למה — מריצים ובודקים את הממצאים.','צעד ראשון טוב, אבל לא מחליף לוגים.'],
+      ['Tools','כלי רשת מהמכשיר','Ping, Traceroute, בדיקת DNS ולכידת תעבורה — מה-1570 עצמו החוצה.','Home > Troubleshooting > Tools: מריצים Ping ל-Gateway של הספק ול-8.8.8.8 כדי להפריד תקלת קו מתקלת מחשב.','בודקים מהמכשיר, בלי תלות במחשב של המשתמש.'],
+      ['Support','תמיכה','פרטי תמיכה ויצירת קובץ אבחון (CPinfo) לפתיחת קריאה מול Check Point או הספק.','Home > Troubleshooting > Support, יוצרים קובץ אבחון ומצרפים לקריאה.','שולחים קובץ אבחון, לא צילומי מסך חלקיים.']
+    ]]
+  ]},
+  {id:'device',label:'Device',he:'מכשיר — רשת והגדרות מערכת',anchor:'#device',icon:'<path d="M5 16h14v5H5z"/><path d="M8 16V9M12 16V6M16 16V9"/><circle cx="8.5" cy="18.5" r=".5"/><circle cx="12" cy="18.5" r=".5"/>',groups:[
+    ['Network',[
+      ['Internet','חיבורי האינטרנט (ISP)','חיבור ראשי וחיבורים נוספים, סוג חיבור (DHCP / PPPoE / IP סטטי), עדיפות וגיבוי בין קווים, בדיקת חיות וכתובת ציבורית.','Device > Network > Internet: בוחרים חיבור, מגדירים סוג ופרטי ספק, Apply, ובודקים ב-Home > System שה-ISP ירוק.','נתב בזק מקדימה = בדרך כלל DHCP ממנו (Double NAT); Bridge בנתב = PPPoE כאן. לא משנים בלי לדעת מי מנהל את הקו.'],
+      ['Wireless','רשת אלחוטית','רשתות ה-Wi-Fi של המכשיר (בדגמי W): SSID, סיסמה והצפנה, ערוצים, רשת אורחים ושיוך ל-VLAN או לרשת מבודדת.','Device > Network > Wireless: יוצרים רשת, שם וסיסמה חזקה, מצמידים לרשת הפנימית או לאורחים מבודדת, Apply.','מחשב ב-Wi-Fi של נתב בזק עוקף את ה-1570. רשת אורחים חייבת בידוד מהרשת הפנימית.'],
+      ['Local Network','רשת פנימית ו-DHCP','ממשקי LAN, Switch פנימי, Bridge, VLAN, DMZ, ושרת DHCP לכל רשת: טווח, Gateway, DNS ושמירת כתובת קבועה לפי MAC (Reserve IP).','Device > Network > Local Network > הרשת > DHCP > Reserve IP address for specific MAC, עם ה-MAC של המחשב. ככה חוק לפי IP לא נשבר.','שינוי כתובת LAN מנתק את כולם — רק עם גיבוי ותוכנית חזרה.'],
+      ['Hotspot','פורטל התחברות לאורחים','Captive Portal: משתמש מאשר תנאים או מזדהה בדף בדפדפן לפני גלישה, עם הגבלות זמן ומשתמשים.','Device > Network > Hotspot: מפעילים על רשת האורחים, מגדירים דף כניסה והגבלות, Apply.','מתאים לאורחים, לא לעובדים. Hotspot בלי בידוד = אורח בתוך הרשת הפנימית.'],
+      ['MAC Filtering','סינון לפי כתובת MAC','רשימת מורשים (Allow) או חסומים (Deny) בממשקי LAN ו-Wireless.','Device > Network > MAC Filtering: בוחרים ממשק ומצב, מוסיפים כתובות MAC, Apply.','MAC אפשר לזייף — זו שכבת סדר, לא אבטחה. רשימת Allow שגויה נועלת את כולם בחוץ, כולל אתכם.'],
+      ['DNS','הגדרות DNS','שרתי ה-DNS שהמכשיר שואל, DNS שמוחזר ללקוחות DHCP ורשומות מקומיות.','Device > Network > DNS: מגדירים שרתי DNS תקינים (למשל של הספק או 8.8.8.8 / 1.1.1.1), Apply, ובודקים גלישה.','DNS שגוי = ״אין אינטרנט״ למרות שהקו תקין.'],
+      ['Proxy','פרוקסי של המכשיר עצמו','Proxy חיצוני שהמכשיר משתמש בו ליציאה לשירותים (עדכונים, ענן) כשאין יציאה ישירה לאינטרנט.','Device > Network > Proxy: ממלאים כתובת ופורט של שרת ה-Proxy הארגוני רק אם באמת קיים כזה.','זה לא סינון גלישה למשתמשים. בלי Proxy ארגוני אמיתי — משאירים כבוי.']
+    ]],
+    ['System',[
+      ['System Operations','פעולות מערכת: גיבוי, עדכון, אתחול','גיבוי הגדרות ושחזור, עדכון קושחה (Firmware Upgrade), אתחול (Reboot) וחזרה להגדרות יצרן (Factory Defaults).','Device > System > System Operations > Backup לפני כל שינוי משמעותי, ושומרים את הקובץ מחוץ למכשיר.','Factory Defaults מוחק הכול — חוקים, VPN ואובייקטים.'],
+      ['Administrators','מנהלי המכשיר','משתמשי מנהל: יצירה, סיסמות, הרשאות (מלא או קריאה בלבד) וחוזק סיסמה.','Device > System > Administrators > New: מנהל אישי לכל אדם, סיסמה חזקה, הרשאה מינימלית.','לא חשבון משותף. מוחקים או משביתים מנהל שעזב.'],
+      ['Administrator Access','מאיפה מותר לנהל','WebUI ו-SSH, מאילו רשתות וכתובות, פורטים וגישת ניהול מרחוק.','Device > System > Administrator Access: מגבילים ניהול לרשת פנימית, VPN או ענן בלבד.','לעולם לא WebUI פתוח לאינטרנט.'],
+      ['Device Details','פרטי המכשיר','שם (Hostname), דגם, מספר סידורי, גרסה ופרטי זיהוי.','Device > System > Device Details: נותנים למכשיר שם ברור, למשל שם הלקוח והסניף.','שם ברור חוסך בלבול בפורטל ובלוגים כשיש כמה מכשירים.'],
+      ['Date and Time','תאריך ושעה','אזור זמן, שעה ידנית או סנכרון NTP משרתי זמן.','Device > System > Date and Time: אזור זמן ישראל ו-NTP פעיל, ובודקים שהשעה נכונה.','שעון שגוי שובר חיבור לענן, רישיונות, תעודות ו-VPN, ומשבש לוגים.'],
+      ['DDNS and Device Access','שם דינמי וגישה מרחוק','Dynamic DNS שמצביע לכתובת הציבורית המשתנה, ו-Reach My Device — הגעה לממשק מרחוק דרך הענן בלי כתובת קבועה.','Device > System > DDNS and Device Access: מפעילים שירות DDNS או גישה דרך הענן, עם סיסמות חזקות.','שימושי בקו בלי IP קבוע. גישה מרחוק תמיד עם הגבלות.'],
+      ['Tools','כלי מערכת ורשת','Ping, Traceroute, בדיקות DNS וחיבור ולכידת תעבורה מהמכשיר עצמו.','Device > System > Tools: בודקים מה-1570 החוצה כדי להפריד תקלת קו מתקלת מחשב.','אותם כלים מופיעים גם ב-Logs and Monitoring > Diagnostics.']
+    ]],
+    ['Advanced Routing',[
+      ['BGP','ניתוב דינמי בין מערכות','שכנים (Peers), מספר AS, הכרזת רשתות וקבלת מסלולים — מול ספק אינטרנט או רשת ארגונית גדולה.','מגדירים רק עם תכנון AS ומסננים מול הצד השני, ובודקים ב-Routing Monitor.','BGP שגוי יכול להכריז רשתות לא נכונות החוצה. לא נוגעים בלי תכנון.'],
+      ['PIM','ניתוב Multicast','הפצת שידור קבוצתי (וידאו, שידורים) בין רשתות, עם IGMP בממשקים.','מפעילים רק אם באמת יש שירות Multicast ברשת.','אין Multicast? משאירים כבוי.'],
+      ['OSPF','ניתוב פנימי דינמי','המכשיר לומד מסלולים מנתבים פנימיים אחרים באזורים (Areas) ומחשב את הדרך הקצרה, במקום ניתוב סטטי ידני.','מגדירים Area וממשקים מול הנתבים הפנימיים, ובודקים מסלולים ב-Routing Monitor.','אזור או ממשק שגוי = מסלולים חסרים או לולאות.'],
+      ['Inbound Route Filters','מסנני מסלולים נכנסים','אילו מסלולים מ-BGP / OSPF / RIP מתקבלים לטבלת הניתוב ואילו נדחים, עם שינוי עדיפות.','בונים מסנן שמקבל רק את הרשתות הצפויות מהשכן.','ההגנה מפני מסלול שגוי או זדוני שמשתלט על הניתוב.'],
+      ['Route Redistribution','העברת מסלולים בין פרוטוקולים','למשל מסלולים סטטיים או OSPF מוכרזים ל-BGP, עם מסננים ומדדים.','בוחרים מקור, יעד ומסנן, ובודקים מה הוכרז החוצה.','בלי מסנן קל להכריז החוצה רשתות פנימיות שלא התכוונתם.'],
+      ['Routing Options','הגדרות ניתוב כלליות','עדיפויות (Preference) למקורות מסלול והתנהגות טבלת הניתוב.','משנים רק כשמבינים איזה מסלול ינצח ולמה.','עדיפות שגויה שולחת תעבורה לקו הלא נכון.'],
+      ['Routing Monitor','ניטור ניתוב','טבלת הניתוב הפעילה, מסלולים שנלמדו ומצב שכני הפרוטוקולים.','Device > Advanced Routing > Routing Monitor לפני שמשנים הגדרת ניתוב.','המקום לבדוק ״למה התעבורה יוצאת דווקא מכאן״.']
+    ]]
+  ]},
+  {id:'access',label:'Access Policy',he:'מדיניות גישה — חוקי Firewall',anchor:'#access',icon:'<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 15h16M10 5v14M16 5v14"/>',groups:[
+    ['Firewall',[
+      ['Blade Control','הפעלת בליידי מדיניות הגישה','הפעלה וכיבוי של Firewall, Application Control ו-URL Filtering, ורמת המדיניות הכללית (Standard / Strict / Off). מנעול ליד בלייד = מנוהל מהענן.','Access Policy > Firewall > Blade Control: מוודאים ש-Application Control ו-URL Filtering דלוקים ומורשים, ובודקים מול Home > License.','בלי הבליידים האלה דלוקים, חסימת אתר לא תיאכף. Off = אין הגנה בכלל.'],
+      ['Policy','רשימת החוקים עצמה','Outgoing access to the Internet (יציאה לאינטרנט, עם עמודת Application — כאן חוסמים אתר) ו-Incoming, internal and VPN traffic (כניסה, פנימי ו-VPN).','Access Policy > Firewall > Policy > Outgoing > New Rule מעל חוק ההיתר הכללי: Source = המחשב, Destination = Any, Application = האתר, Action = Block, Log = Log, ואז Apply.','סדר החוקים קובע: הראשון שמתאים מנצח. חוק חסימה חייב להיות מעל חוק ההיתר.'],
+      ['Servers','אשף חשיפת שרתים פנימיים','בוחרים סוג שרת (Web, דואר, מצלמות, אחר), כתובת ופורטים, והמכשיר יוצר חוקי גישה ו-NAT מתאימים.','Access Policy > Firewall > Servers > New: מגדירים שרת ופורטים ומגבילים Source לכתובות מוכרות.','RDP או מצלמות לכל האינטרנט = הזמנה לתקיפה. עדיף VPN.'],
+      ['NAT','תרגום כתובות','Hide NAT ביציאה לאינטרנט (כל הרשת בכתובת הציבורית של הקו), NAT סטטי לשרת וכללי NAT ידניים.','Access Policy > Firewall > NAT: ברירת המחדל Hide NAT בדרך כלל לא נוגעים בה; NAT סטטי מגדירים לשרת ספציפי.','ב-Double NAT מול נתב בזק, NAT כאן לבד לא פותח כניסה מבחוץ. לחסימת אתר יוצאת זה לא מפריע.'],
+      ['SD-WAN','בחירת קו חכמה','כשיש כמה חיבורי אינטרנט: ניתוב אפליקציות לפי ביצועים ועדיפות, עם בדיקת איכות קווים.','Access Policy > Firewall > SD-WAN: מגדירים מדיניות לפי אפליקציה, למשל שיחות בקו היציב והורדות בקו המהיר.','דורש רישיון SD-WAN וכמה קווים. עם קו אחד אין לזה משמעות.'],
+      ['VoIP','טיפול בטלפוניה','זיהוי SIP ו-H.323, פתיחת פורטי מדיה דינמיים (RTP) בצורה מבוקרת ואשף טופולוגיות מול מרכזייה מקומית או בענן.','Access Policy > Firewall > VoIP: מריצים את האשף לפי סוג המרכזייה, בתיאום עם ספק הטלפוניה.','שיחות חד-כיווניות או ניתוקים הם לרוב NAT. משנים כאן רק מול ספק הטלפוניה.'],
+      ['Fast Accel','האצת תעבורה','Smart Accel מאיץ אפליקציות אמינות בעלות רוחב פס גבוה, ו-Bypass מעביר תעבורה מוגדרת בלי בדיקה מעמיקה.','Access Policy > Firewall > Fast Accel: מגדירים Bypass רק לתעבורה מוכרת ובטוחה, עם תיעוד.','Bypass = פחות בדיקה. לא פתרון ל״איטי״ בלי אבחון.'],
+      ['IoT','הגנת מכשירי IoT','IoT Protect: זיהוי מצלמות, מדפסות ובקרים, סיווגם והגנה עליהם במדיניות ייעודית.','Access Policy > Firewall > IoT: מפעילים, בודקים אילו מכשירים התגלו ומחילים מדיניות.','דורש רישיון. מצלמות IoT הן יעד תקיפה נפוץ — בידוד VLAN פלוס IoT Protect הם שילוב נכון.']
+    ]],
+    ['User Awareness',[
+      ['Blade Control','זיהוי משתמשים','המכשיר מקשר כתובת IP למשתמש או קבוצת Active Directory, כדי לכתוב חוקים לפי זהות ולא רק לפי IP.','Access Policy > User Awareness > Blade Control: מפעילים ובוחרים מקור זהות (AD, אימות בדפדפן או Identity Collector).','בלי זה, Source בחוק הוא מחשב או רשת בלבד. עם זה חוסמים לפי מחלקה גם כשהמשתמש עובר מחשב.']
+    ]],
+    ['QoS',[
+      ['Blade Control','הפעלת תעדוף רוחב פס','הפעלת QoS במכשיר ורוחב הפס הכולל של הקו שעליו מחשבים את התעדוף.','Access Policy > QoS > Blade Control: מפעילים ומזינים את רוחב הקו האמיתי.','QoS בלי רוחב קו נכון מתעדף לפי מספרים דמיוניים.'],
+      ['Policy','חוקי תעדוף','איזו אפליקציה, משתמש או רשת מקבלים עדיפות, מגבלת רוחב פס או מינימום מובטח.','Access Policy > QoS > Policy > New: למשל שיחות VoIP בעדיפות גבוהה והורדות במגבלה.','תעדוף לא יוצר רוחב פס; הוא מחליט מי סובל כשאין מספיק.']
+    ]],
+    ['SSL Inspection',[
+      ['Policy','מדיניות פענוח HTTPS','למי ולמה מפענחים תעבורה מוצפנת (Inspect) ולמי לא (Bypass), לפי מקור, יעד וקטגוריה.','Access Policy > SSL Inspection > Policy: מפעילים רק עם תעודת CA מותקנת במחשבים ומדיניות מתוכננת.','לחסימת אתר שלם בדרך כלל לא צריך Inspection. בלי תעודה במחשבים יהיו אזהרות אבטחה.'],
+      ['Exceptions','חריגי פענוח','מה שלא מפענחים: בנקים, שירותי בריאות, אפליקציות עם Certificate Pinning ויעדים רגישים.','Access Policy > SSL Inspection > Exceptions > New: חריג ממוקד לפי דומיין או קטגוריה, עם הערה.','חריג רחב מדי מבטל את הבדיקה.'],
+      ['Advanced','הגדרות מנוע מתקדמות','תעודת ה-CA של המכשיר, טיפול בשגיאות תעודה, גרסאות TLS וביצועים.','נוגעים רק באבחון תקלת Inspection ספציפית, עם לוג ביד.','שינוי כאן בלי אבחון עלול לשבור גלישה לכולם.']
+    ]]
+  ]},
+  {id:'threat',label:'Threat Prevention',he:'מניעת איומים',anchor:'#threat',icon:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="11" r="2.5"/>',groups:[
+    ['Threat Prevention',[
+      ['Blade Control','הפעלת בליידי מניעת האיומים','IPS, Anti-Virus, Anti-Bot ו-DNS Security ו-Threat Emulation, ורמת ההגנה הכללית. מנעול = מנוהל מהענן.','Threat Prevention > Blade Control: מוודאים שהבליידים דלוקים ובודקים מול Home > License.','בלייד כבוי = אין הגנה, גם עם רישיון. חסימת אתר לפי מדיניות היא Access Policy, לא כאן.'],
+      ['Exceptions','חריגי מניעת איומים','שירות לגיטימי שנחסם מקבל חריג ממוקד לפי Source, Destination והגנה, במקום לכבות בלייד שלם.','Threat Prevention > Exceptions > New: חריג מצומצם ככל האפשר, עם הערה ותאריך.','חריג Any/Any מבטל את ההגנה.'],
+      ['Infected Devices','מכשירים נגועים','מכשירים ברשת שזוהו כנגועים או חשודים, למשל מדברים עם שרת פיקוד (Command and Control).','Threat Prevention > Infected Devices: מזהים את המכשיר, מבודדים ומטפלים בו, ובודקים ב-Security Logs מה קרה.','אירוע כאן הוא מחשב שצריך טיפול עכשיו, לא רעש.']
+    ]],
+    ['Protections',[
+      ['IPS Protections','הגנות IPS אחת-אחת','חיפוש הגנה וקביעת Prevent (חוסם), Detect (רק לוג) או Inactive לפי פרופיל, ועדכון חתימות מהענן.','Threat Prevention > Protections > IPS Protections: מחפשים הגנה, משנים מצב רק עם סיבה ולוג שמוכיח בעיה.','Prevent הוא ברירת המחדל בעסק חי. Detect הוא כלי אבחון זמני.'],
+      ['Engine Settings','הגדרות מנועי בדיקה','התנהגות IPS, Anti-Virus, Anti-Bot ו-Threat Emulation בעומס, היקף סריקת קבצים ודואר והגדרות DNS Security.','נכנסים רק באבחון ממוקד של בעיית ביצועים או סריקה.','אזור למנוסים. שינוי בלי לוג עלול להחליש הגנה בשקט.']
+    ]],
+    ['Anti-Spam',[
+      ['Blade Control','סינון דואר זבל','סינון ספאם ואבטחת דואר כששרת דואר יושב מאחורי המכשיר: רמת סינון ופעולה על הודעות חשודות.','Threat Prevention > Anti-Spam > Blade Control: מפעילים רק אם יש שרת דואר מקומי.','בלי שרת דואר מקומי זה לרוב לא רלוונטי — דואר בענן מסונן בענן.'],
+      ['Exceptions','חריגי Anti-Spam','שולחים ודומיינים שלא ייחסמו (Allow) או שייחסמו תמיד (Block).','Threat Prevention > Anti-Spam > Exceptions > New: כתובת מדויקת ככל האפשר.','Allow לפי דומיין שלם פותח דלת לזיוף שולח.']
+    ]]
+  ]},
+  {id:'vpn',label:'VPN',he:'גישה מרחוק וחיבור סניפים',anchor:'#vpn',icon:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.4 6.6l7.1.9M7.4 8.4l1.5 7M16.2 10.2l-4.2 5.8"/>',groups:[
+    ['Remote Access',[
+      ['Blade Control','הפעלת גישה מרחוק','בחירת שיטות חיבור: לקוח Check Point למחשב, אפליקציית Mobile, SSL VPN בדפדפן, L2TP מובנה, ומדיניות ברירת מחדל למחוברים.','VPN > Remote Access > Blade Control: מפעילים רק שיטות שבאמת משתמשים בהן.','כל שיטה פתוחה היא דלת נוספת לארגון.'],
+      ['Remote Access Users','מי מורשה להתחבר מרחוק','משתמשים מקומיים, קבוצות, קבוצות Active Directory ו-RADIUS, והרשאות הגישה של כל אחד.','VPN > Remote Access > Remote Access Users: מוסיפים משתמש או קבוצה ומגבילים לאילו שרתים מותר להגיע.','משתמש VPN הוא Source בחוקי Access Policy — לא נותנים לו את כל הרשת.'],
+      ['Connected Remote Users','מי מחובר עכשיו','משתמש, כתובת, זמן חיבור ותעבורה של מחוברי VPN מרחוק, וניתוק משתמש.','VPN > Remote Access > Connected Remote Users לבדיקת ״הוא באמת מחובר?״ או ניתוק חיבור חשוד.','חיבור לא מוכר מנתקים קודם, חוקרים אחר כך.'],
+      ['Authentication Servers','שרתי אימות ל-VPN','Active Directory ו-RADIUS לאימות משתמשי VPN, ואימות דו-שלבי (2FA) אם מופעל.','VPN > Remote Access > Authentication Servers: מחברים AD או RADIUS ומפעילים 2FA.','סיסמה חלשה ב-VPN היא דלת פתוחה. 2FA הוא חובה מעשית.'],
+      ['Advanced','הגדרות מתקדמות לגישה מרחוק','טווח כתובות למחוברים, DNS שמוחזר ללקוח, Split Tunnel מול ניתוב הכול במנהרה, פורטים וסימניות SSL VPN.','VPN > Remote Access > Advanced: מגדירים טווח ו-DNS, ומחליטים במפורש על Split Tunnel.','Split Tunnel מהיר, אבל חלק מהתעבורה עוקף את המכשיר — החלטת מדיניות, לא ברירת מחדל שקטה.']
+    ]],
+    ['Site to Site',[
+      ['Blade Control','הפעלת חיבור בין אתרים','הפעלת Site to Site VPN במכשיר.','VPN > Site to Site > Blade Control: מפעילים לפני הגדרת אתרים.','בלי הבלייד דלוק, אף מנהרה לא תעלה גם אם האתר מוגדר.'],
+      ['VPN Sites','אתרים מרוחקים','כל אתר: שם, כתובת ציבורית של המכשיר השני, אימות (מפתח משותף PSK או תעודה), רשתות היעד בצד השני והצפנה.','VPN > Site to Site > VPN Sites > New: ממלאים בדיוק כמו בצד השני — PSK, אלגוריתמים ורשתות.','אי-התאמה בין הצדדים = מנהרה שלא עולה.'],
+      ['Community','קהילת VPN','קבוצת מכשירים בטופולוגיית Star (מרכז וסניפים) או Mesh, עם הגדרות משותפות.','VPN > Site to Site > Community כשיש כמה סניפים.','לסניף אחד, VPN Site בודד פשוט יותר.'],
+      ['VPN Tunnels','מצב המנהרות','איזו מנהרה למעלה או למטה, מתי עלתה, שגיאות IKE ו-IPsec ותעבורה.','VPN > Site to Site > VPN Tunnels כצעד ראשון במנהרה שנפלה, יחד עם Security Logs.','מנהרה למעלה לא אומרת שהכול מורשה לעבור — החוקים ב-Access Policy.'],
+      ['Advanced','הגדרות מנהרה מתקדמות','אלגוריתמי IKE ו-IPsec, מנהרה קבועה, NAT-T מאחורי NAT, VTI לניתוב דרך מנהרה וזמני חידוש מפתחות.','VPN > Site to Site > Advanced בתיאום מלא עם הצד השני.','ב-Double NAT מול נתב בזק צריך NAT-T והפניות בנתב, אחרת המנהרה לא תעלה מבחוץ.']
+    ]],
+    ['Certificates',[
+      ['Trusted CAs','רשויות אישור מהימנות','CA שהמכשיר סומך עליהם לאימות תעודות של צד שני ב-VPN ובשירותים אחרים.','VPN > Certificates > Trusted CAs: מוסיפים CA חיצוני ובודקים תוקף.','CA לא מוכר או פג תוקף = אימות נכשל ומנהרה שלא עולה.'],
+      ['Installed Certificates','תעודות מותקנות','תעודות על המכשיר עצמו לשימושי VPN ושירותים: ייבוא, תוקף והחלפה.','VPN > Certificates > Installed Certificates: עוקבים אחרי תאריכי תפוגה ומחליפים לפני.','תעודה שפגה מפילה VPN בלי ששיניתם כלום.'],
+      ['Internal Certificate','התעודה הפנימית של המכשיר','תעודה מה-CA הפנימי של המכשיר לאימות מול שותפי VPN ולקוחות.','VPN > Certificates > Internal Certificate לצפייה וחידוש מתוכנן.','מחדשים רק בתכנון — שותפים שסומכים על הישנה יפסיקו להתחבר.']
+    ]]
+  ]},
+  {id:'objects',label:'Users and Objects',he:'משתמשים ואובייקטים',anchor:'#objects',icon:'<rect x="3" y="5" width="13" height="10" rx="1"/><path d="M7 19h7"/><circle cx="18" cy="15.5" r="2.2"/><path d="M14.5 21c.6-1.8 1.9-2.7 3.5-2.7s2.9.9 3.5 2.7"/>',groups:[
+    ['Users Management',[
+      ['User Awareness','מקורות זהות משתמשים','מקורות שמקשרים IP למשתמש או קבוצה: Active Directory, אימות בדפדפן ו-Identity Collector, לחוקים לפי זהות.','Users and Objects > Users Management > User Awareness: מגדירים מקור זהות; ההפעלה עצמה ב-Access Policy > User Awareness.','חסימה לפי קבוצת AD עדיפה כשהאדם עובר בין מחשבים.'],
+      ['Users','משתמשים וקבוצות','משתמשים מקומיים וקבוצות: יצירה, סיסמות, שיוך לקבוצות והרשאות VPN וגישה.','Users and Objects > Users Management > Users > New: משתמש אישי לכל אדם, קבוצות לפי מחלקה או תפקיד.','קבוצה לפי שם אדם היא קבוצה שתתפרק. לפי תפקיד.'],
+      ['Administrators','מנהלי המכשיר','מי מנהל את ה-WebUI וה-CLI ובאילו הרשאות.','Users and Objects > Users Management > Administrators — אותם מנהלים כמו ב-Device > System > Administrators.','שני מסכים, אותו נושא. לא חשבון משותף.'],
+      ['Authentication Servers','שרתי AD ו-RADIUS','שרתים שהמכשיר מאמת מולם משתמשים, וקבוצות AD לחוקים.','Users and Objects > Users Management > Authentication Servers: מחברים שרת עם חשבון שירות בהרשאות מינימליות.','כשל כאן מפיל זיהוי משתמשים ו-VPN יחד.']
+    ]],
+    ['Network Resources',[
+      ['Servers','אובייקטי שרתים','שרתים פנימיים עם כתובת, שירותים ומדיניות גישה ו-NAT, כפי שנוצרו באשף השרתים.','Users and Objects > Network Resources > Servers לצפייה ועריכה; יצירה בחשיפה החוצה דרך Access Policy > Firewall > Servers.','מגבילים Source לכתובות מוכרות. עדיף VPN על פתיחה לעולם.'],
+      ['Applications and URLs','אפליקציות ואתרים — כאן מגדירים את האתר לחסימה','אפליקציות וקטגוריות מובנות מהענן, Custom URL, Custom Application וקבוצות אפליקציות.','Users and Objects > Network Resources > Applications and URLs: קודם מחפשים אפליקציה מובנית בשם האתר. אין? New > Custom URL עם הדומיין המלא בלי https://, למשל youtube.com, ומוסיפים *.youtube.com לתתי-דומיינים אם אפשר.','מחרוזת חלקית כמו youtube תתפוס גם אתרים לגיטימיים. תמיד דומיין מלא.'],
+      ['Services','שירותים ופורטים','TCP ו-UDP, פורט בודד או טווח, שירותים מובנים ומותאמים לעמודת Service בחוקים.','Users and Objects > Network Resources > Services > New: שירות מותאם עם שם שמסביר מה זה.','לא ״פורט 8443״ בלי הסבר — שם ברור והערה.'],
+      ['Service Groups','קבוצות שירותים','איגוד כמה שירותים תחת שם אחד לחוק אחד, למשל כל שירותי שרת דואר או מצלמות.','Users and Objects > Network Resources > Service Groups > New ובוחרים שירותים.','קבוצה רחבה מדי בחוק היתר פותחת יותר ממה שהתכוונתם.'],
+      ['Network Objects','אובייקטי רשת — כאן יוצרים את המחשב','מחשב (Single IP), רשת, טווח IP, קבוצת אובייקטים ודומיין (FQDN).','Users and Objects > Network Resources > Network Objects > New > Single IP: שם בלי רווחים, למשל PC-OFFICE-05, כתובת 192.168.10.50, הערה מי המשתמש ומי ביקש, Apply.','מחשב אחד = אובייקט אחד עם כתובת קבועה (Reserve IP לפי MAC ב-Device).']
+    ]]
+  ]},
+  {id:'logs',label:'Logs and Monitoring',he:'לוגים וניטור',anchor:'#logs',icon:'<rect x="6" y="4" width="12" height="17" rx="1.5"/><path d="M9.5 4.5h5V7h-5zM9 12h6M9 16h6"/>',groups:[
+    ['Logs',[
+      ['Security Logs','לוגי אבטחה — כאן מוכיחים חסימה','כל אירועי האבטחה: חוקים שהתאימו (Accept / Block / Drop), Application Control, URL Filtering, IPS, Anti-Bot ו-Anti-Virus, עם סינון לפי IP, אתר, שם חוק, בלייד וזמן.','Logs and Monitoring > Logs > Security Logs: מסננים לפי ה-IP של המחשב והאתר ומחפשים אירוע Block עם שם החוק שלכם.','אין לוג בכלל? התעבורה כנראה לא עוברת במכשיר. יש Accept בחוק אחר? החוק שלכם מתחתיו.'],
+      ['System Logs','לוגי מערכת','עליית ונפילת חיבור ISP, DHCP, שגיאות שירותים, אתחולים ועדכונים.','Logs and Monitoring > Logs > System Logs בתקלות חיבור ומערכת.','תקלת קו מתחילה כאן, לא ב-Security Logs.'],
+      ['Audit Logs','לוג ביקורת שינויים','מי שינה מה בממשק ומתי: כניסות מנהלים, שינויי חוקים, אובייקטים והגדרות.','Logs and Monitoring > Logs > Audit Logs כששואלים ״מי נגע בחוק?״.','בקרה ומעקב אחרי שינויים — במיוחד עם כמה מנהלים.'],
+      ['External Log Servers','שרתי לוג חיצוניים','שליחת לוגים לשרת Syslog או SIEM: כתובת, פורט, פורמט ואילו לוגים נשלחים.','Logs and Monitoring > Logs > External Log Servers: מגדירים שרת יעד ובודקים שהלוגים מגיעים.','לוגים על המכשיר מוגבלים במקום ובזמן. SIEM שומר היסטוריה ומתריע.'],
+      ['Notifications','התראות מערכת','רישיון שעומד לפוג, עדכון זמין, קו שנפל, מכשיר נגוע.','Logs and Monitoring > Logs > Notifications — אותן התראות כמו ב-Home.','מתחילים טיפול בבדיקת התראות.']
+    ]],
+    ['Status',[
+      ['Assets','מכשירים ברשת','מכשירים שהתגלו: IP, MAC, שם, סוג ומערכת הפעלה. מכאן שומרים מחשב כאובייקט עם MAC אוטומטי.','Logs and Monitoring > Status > Assets לזיהוי המחשב האמיתי לפני חסימה.','הדרך המהירה לא לטעות במחשב.'],
+      ['Wireless Active Devices','מחוברים ל-Wi-Fi עכשיו','מי מחובר כרגע ל-Wi-Fi של המכשיר, לאיזו רשת, עוצמת אות ותעבורה.','Logs and Monitoring > Status > Wireless Active Devices כשחוק ״לא עובד״ על מחשב אלחוטי.','מחשב שלא עובד עליו החוק מתגלה כאן מחובר לרשת אורחים או לרשת אחרת.'],
+      ['Paired Mobile Devices','מכשירים ניידים מצומדים','טלפונים שצומדו למכשיר, למשל לאפליקציית ניהול או אישורים, וניהול הצימוד.','Logs and Monitoring > Status > Paired Mobile Devices: בודקים שכל מכשיר מוכר.','מכשיר מצומד לא מוכר בודקים מיד — מי צימד ולמה.'],
+      ['Infected Devices','מכשירים נגועים','מכשירים שזוהו כנגועים או חשודים, עם פרטי האירוע.','Logs and Monitoring > Status > Infected Devices: בידוד וטיפול, ובדיקה בלוגים.','אותו מסך כמו ב-Threat Prevention. לא מתעלמים.'],
+      ['VPN Tunnels','מצב מנהרות VPN','מנהרות Site to Site ומשתמשי Remote Access מחוברים.','Logs and Monitoring > Status > VPN Tunnels לבדיקת מנהרה שנפלה.','אותו מידע כמו בקטגוריית VPN.'],
+      ['Connections','חיבורים פתוחים עכשיו','מקור, יעד, שירות או אפליקציה ותעבורה של חיבורים פעילים דרך המכשיר.','Logs and Monitoring > Status > Connections: לאן המחשב מדבר עכשיו, לפני שמאשימים חוק.','אבחון חי, לא היסטוריה. להיסטוריה הולכים ללוגים.'],
+      ['Access Points','נקודות גישה אלחוטיות','נקודות גישה מנוהלות או שהתגלו, מצבן והרשתות שהן משדרות.','Logs and Monitoring > Status > Access Points: מוודאים שכל נקודה מוכרת.','נקודת גישה לא מוכרת ברשת היא סיכון אבטחה, לא רק Wi-Fi נוסף.'],
+      ['Monitoring','ניטור תעבורה','גרפי תעבורה ורוחב פס, אפליקציות ומשתמשים מובילים ואירועי אבטחה לאורך זמן.','Logs and Monitoring > Status > Monitoring כששואלים מה אוכל את הקו.','אותו ניטור כמו ב-Home.'],
+      ['Extended Monitoring','ניטור מורחב','ניטור מפורט יותר, תלוי רישיון וחיבור לענן.','כשצריך היסטוריה ועומק מעבר לגרפים הבסיסיים.','מסך חסום = כנראה חסר רישיון או ענן.'],
+      ['Reports','דוחות','דוחות תקופתיים: ניתוח רשת, ניתוח אבטחה ומכשירים נגועים.','Logs and Monitoring > Status > Reports לסקירה תקופתית.','לדוח חודשי כן, לתקלה חיה לא.'],
+      ['Dr. Spark','כלי אבחון מובנה','בדיקות חיבור והגדרות והצעות תיקון לבעיות נפוצות.','Logs and Monitoring > Status > Dr. Spark כצעד ראשון כשלא יודעים למה משהו לא עובד.','אותו כלי כמו ב-Home > Troubleshooting.']
+    ]],
+    ['Diagnostics',[
+      ['Tools','כלי אבחון מהמכשיר','Ping, Traceroute, בדיקת DNS, לכידת תעבורה (tcpdump) ובדיקות חיבור.','Logs and Monitoring > Diagnostics > Tools: בודקים מה-1570 החוצה, למשל Ping ל-8.8.8.8 ולשם אתר.','אותם כלים גם ב-Device וב-Home.'],
+      ['SNMP','ניטור חיצוני ב-SNMP','גרסה (v2c או v3), Community או משתמשים, ומאילו כתובות מותר לשאול את המכשיר.','Logs and Monitoring > Diagnostics > SNMP: SNMPv3 עם אימות, רק משרת הניטור.','Community ציבורי = מידע רשת לכולם.']
+    ]]
+  ]}
+  ];
+  var rail=document.getElementById('sim-rail'), tree=document.getElementById('sim-tree'),
+      detail=document.getElementById('sim-detail'), qEl=document.getElementById('sim-q'),
+      countEl=document.getElementById('sim-count');
+  if(!rail||!tree||!detail) return;
+  var total=0;
+  DATA.forEach(function(c){c.groups.forEach(function(g){total+=g[1].length;});});
+  var cur={c:0,g:0,i:0};               /* Home > Overview > System, כמו בתמונה */
+  var open={};                          /* key catId|group -> bool, ברירת מחדל פתוח */
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function isOpen(c,g){var k=DATA[c].id+'|'+g;return open[k]!==false;}
+  function renderRail(){
+    rail.innerHTML=DATA.map(function(c,ci){
+      return '<button type="button" class="railbtn" data-cat="'+ci+'" aria-current="'+(ci===cur.c)+'">'+
+        '<svg viewBox="0 0 24 24" aria-hidden="true">'+c.icon+'</svg><span>'+esc(c.label)+'</span></button>';
+    }).join('');
+  }
+  function itemBtn(c,g,i,showWhere){
+    var it=DATA[c].groups[g][1][i];
+    var sel=(c===cur.c&&g===cur.g&&i===cur.i);
+    return '<button type="button" class="treeitem" data-c="'+c+'" data-g="'+g+'" data-i="'+i+'" aria-current="'+sel+'">'+
+      esc(it[0])+(showWhere?'<span class="where">'+esc(DATA[c].label)+' &gt; '+esc(DATA[c].groups[g][0])+'</span>':'')+'</button>';
+  }
+  function renderTree(){
+    var q=(qEl.value||'').trim().toLowerCase();
+    if(q){
+      var hits=[];
+      DATA.forEach(function(c,ci){c.groups.forEach(function(g,gi){g[1].forEach(function(it,ii){
+        if((it[0]+' '+it[1]+' '+it[2]).toLowerCase().indexOf(q)>-1) hits.push([ci,gi,ii]);
+      });});});
+      tree.innerHTML=hits.length
+        ? '<div class="grouphead" style="cursor:default">תוצאות חיפוש ('+hits.length+')</div>'+
+          hits.map(function(h){return itemBtn(h[0],h[1],h[2],true);}).join('')
+        : '<div class="simempty">לא נמצא פריט שמתאים לחיפוש. נסו שם באנגלית כמו System או NAT, או מילה בעברית כמו לוגים.</div>';
+      countEl.textContent=hits.length+' מתוך '+total+' פריטים';
+      return;
+    }
+    countEl.textContent=total+' פריטים ב-7 קטגוריות · '+DATA[cur.c].label;
+    tree.innerHTML=DATA[cur.c].groups.map(function(g,gi){
+      var o=isOpen(cur.c,gi);
+      return '<button type="button" class="grouphead" data-group="'+gi+'" aria-expanded="'+o+'">'+
+        '<span class="chev" aria-hidden="true">▾</span>'+esc(g[0])+'</button>'+
+        (o?'<div class="groupitems">'+g[1].map(function(it,ii){return itemBtn(cur.c,gi,ii,false);}).join('')+'</div>':'');
+    }).join('');
+  }
+  function renderDetail(){
+    var c=DATA[cur.c], g=c.groups[cur.g], it=g[1][cur.i];
+    detail.innerHTML=
+      '<div class="crumb">'+esc(c.label)+' &gt; '+esc(g[0])+' &gt; '+esc(it[0])+'</div>'+
+      '<h3>'+esc(it[0])+'</h3>'+
+      '<div class="he">'+esc(it[1])+'</div>'+
+      '<h4>מה זה / מה רואים שם</h4><p>'+esc(it[2])+'</p>'+
+      '<h4>איך עושים</h4><p>'+esc(it[3])+'</p>'+
+      '<div class="tip"><b>דגש מהשטח</b><p>'+esc(it[4])+'</p></div>'+
+      '<a class="chaplink" href="'+c.anchor+'">לפרק המלא במדריך: '+esc(c.label)+' ↓</a>';
+  }
+  function renderAll(){renderRail();renderTree();renderDetail();}
+  rail.addEventListener('click',function(e){
+    var b=e.target.closest('[data-cat]'); if(!b) return;
+    cur.c=+b.getAttribute('data-cat'); cur.g=0; cur.i=0;
+    DATA[cur.c].groups.forEach(function(g,gi){open[DATA[cur.c].id+'|'+gi]=true;}); /* לחיצה על קטגוריה פותחת הכל */
+    renderAll();
+  });
+  tree.addEventListener('click',function(e){
+    var gb=e.target.closest('[data-group]');
+    if(gb){var gi=+gb.getAttribute('data-group');
+      open[DATA[cur.c].id+'|'+gi]=!isOpen(cur.c,gi); renderTree(); return;}
+    var b=e.target.closest('[data-c]'); if(!b) return;
+    cur.c=+b.getAttribute('data-c'); cur.g=+b.getAttribute('data-g'); cur.i=+b.getAttribute('data-i');
+    renderAll();
+    if(window.innerWidth<=920) detail.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('sim-open-all').addEventListener('click',function(){
+    DATA.forEach(function(c){c.groups.forEach(function(g,gi){open[c.id+'|'+gi]=true;});});
+    renderTree();
+  });
+  document.getElementById('sim-close-all').addEventListener('click',function(){
+    DATA.forEach(function(c){c.groups.forEach(function(g,gi){open[c.id+'|'+gi]=false;});});
+    renderTree();
+  });
+  qEl.addEventListener('input',renderTree);
+  renderAll();
 })();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body>
