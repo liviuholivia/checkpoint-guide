@@ -11,8 +11,8 @@
   * { box-sizing: border-box; }
   :root{
     --ink:#2f3e48; --ink2:#4a5a64; --muted:#4f616c;
-    --line:#dde3e6; --sel:#cfe4ea; --sel-ink:#17313d;
-    --hover:#eef4f6; --orange:#f26522; --bg:#e9edef;
+    --line:#d3dde1; --sel:#c3dfe9; --sel-ink:#17313d;
+    --hover:#e9f1f4; --orange:#f26522; --bg:#e3eaed; --teal:#1d3a47;
   }
   html,body{ margin:0; padding:0; }
   body{
@@ -28,7 +28,7 @@
 
   /* ===== Top bar, like the appliance ===== */
   header.top{
-    height:58px; background:#fff; border-bottom:1px solid var(--line);
+    height:58px; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 1px 6px rgba(31,45,54,.07);
     display:flex; align-items:center; gap:12px; padding:0 18px;
     position:sticky; top:0; z-index:30;
   }
@@ -94,7 +94,7 @@
   .card{
     background:#fff; border:1px solid var(--line); border-radius:10px;
     max-width:880px; margin:0 auto; padding:28px 34px 30px;
-    box-shadow:0 1px 3px rgba(31,45,54,.06);
+    box-shadow:0 2px 10px rgba(31,45,54,.09);
   }
   .crumbs{ direction:ltr; text-align:left; font-size:13.5px; color:var(--muted); margin-bottom:8px; }
   .crumbs b{ color:var(--ink2); font-weight:600; }
@@ -158,67 +158,133 @@
   .pager button .ttl{ direction:ltr; unicode-bidi:isolate; font-weight:600; }
   .pager button .pth{ display:block; direction:ltr; unicode-bidi:isolate; font-size:11.5px; color:var(--muted); margin-top:2px; }
   .search-count{ padding:2px 10px 8px; font-size:13px; color:var(--muted); text-align:right; direction:rtl; }
+  .mobile-bar, .drawer-head, .backdrop, .drawer-credit{ display:none; }
 
   @media (max-width:900px){
     .body{ grid-template-columns:84px 222px minmax(0,1fr); }
     main.content{ padding:20px 16px 34px; }
     .card{ padding:22px 20px 24px; }
   }
-  /* Phone: same three columns as the computer — rail | menu | explanation,
-     all on one screen, each column scrolling on its own. */
+  /* Phone: appliance look, readable size — slim icon rail + full-width
+     explanation; the menu opens as a wide drawer over the page. */
   @media (max-width:680px){
-    header.top{ height:52px; padding:0 10px; gap:8px; }
-    header.top h1{ font-size:13.5px; }
-    header.top .guide-badge{ font-size:10.5px; padding:3px 7px; }
-    .mark{ width:24px; height:24px; }
+    header.top{ height:54px; padding:0 14px; gap:10px; }
+    header.top h1{ font-size:16.5px; font-weight:600; }
+    header.top .guide-badge{ display:none; }
+    .mark{ width:28px; height:28px; }
     .body{
-      grid-template-columns:54px 128px minmax(0,1fr);
-      height:calc(100vh - 52px); height:calc(100dvh - 52px);
+      grid-template-columns:62px minmax(0,1fr);
+      height:calc(100vh - 54px); height:calc(100dvh - 54px);
     }
     nav.rail, nav.menu, main.content{ overscroll-behavior:contain; }
-    nav.rail{ padding:6px 0 10px; }
-    .rail-btn{ min-height:70px; padding:9px 2px 7px; gap:4px; }
-    .rail-btn svg{ width:24px; height:24px; }
-    .rail-btn span{ font-size:9.5px; line-height:1.2; overflow-wrap:anywhere; }
-    .rail .credit{ font-size:9px; padding:10px 2px 0; }
-    nav.menu{ padding:10px 6px 20px; }
-    .search{ margin-bottom:8px; }
-    .search input{ min-height:44px; padding:8px; font-size:13px; border-radius:7px; }
-    .search input::placeholder{ font-size:12.5px; }
-    .group-head{ font-size:13px; gap:5px; padding:10px 4px 6px; }
-    .group-head span{ min-width:0; overflow-wrap:anywhere; }
-    .group-head .tri{ font-size:9px; }
-    .item-btn{ font-size:13.5px; padding:9px 6px 9px 16px; overflow-wrap:anywhere; }
-    .item-btn .path{ font-size:10px; }
-    .no-results{ font-size:13.5px; padding:12px 6px; }
-    .search-count{ font-size:12px; padding:2px 6px 6px; }
-    main.content{ padding:14px 10px 26px; }
-    .tasks{ gap:6px; margin-bottom:10px; }
-    .tasks .tasks-lbl{ font-size:12.5px; }
-    .tasks button{ padding:7px 10px; font-size:12.5px; min-height:44px; }
-    .card{ padding:16px 14px 18px; }
-    .crumbs{ font-size:11.5px; }
-    .card h2{ font-size:22px; }
-    .card .he-name{ font-size:16.5px; }
-    .explain{ font-size:15px; line-height:1.65; margin-top:14px; overflow-wrap:break-word; }
-    .explain h3{ font-size:15.5px; margin:18px 0 6px; }
-    .explain .sub{ font-size:15px; }
-    .warn, .check-box, .example-box{ font-size:14px; padding:10px 12px; }
-    .pager{ gap:8px; margin-top:12px; }
-    .pager button{ font-size:13.5px; padding:8px 6px; min-height:50px; }
-    .pager button .pth{ font-size:10px; }
+    nav.rail{ background:#fff; padding:8px 0 12px; }
+    .rail-btn{ min-height:74px; padding:10px 3px 8px; gap:5px; }
+    .rail-btn svg{ width:27px; height:27px; }
+    .rail-btn span{ font-size:10.5px; line-height:1.25; overflow-wrap:anywhere; }
+    .rail .credit{ display:none; }
+
+    /* menu drawer */
+    nav.menu{
+      position:fixed; top:0; bottom:0; left:0; z-index:55;
+      width:min(86vw, 340px); background:#fbfcfc;
+      padding:0 14px calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      box-shadow:6px 0 28px rgba(23,40,50,.28);
+      display:none;
+    }
+    body.menu-open nav.menu{
+      display:block;
+      animation:drawer-in .24s ease;
+    }
+    @keyframes drawer-in{
+      from{ transform:translateX(-106%); }
+      to{ transform:translateX(0); }
+    }
+    .backdrop{
+      display:none; position:fixed; inset:0; z-index:50;
+      background:rgba(20,34,43,.48);
+    }
+    body.menu-open .backdrop{ display:block; animation:backdrop-in .24s ease; }
+    @keyframes backdrop-in{ from{ opacity:0; } to{ opacity:1; } }
+    .drawer-head{
+      display:flex; align-items:center; gap:10px;
+      position:sticky; top:0; z-index:2; background:#fbfcfc;
+      padding:16px 2px 12px; border-bottom:1px solid var(--line); margin-bottom:12px;
+    }
+    .drawer-head .drawer-title{ font-size:18px; font-weight:700; color:var(--teal); direction:ltr; }
+    .drawer-head .drawer-sub{ display:block; font-size:12.5px; font-weight:500; color:var(--muted); direction:rtl; text-align:left; margin-top:1px; }
+    .drawer-close{
+      margin-inline-start:auto; width:44px; height:44px; flex:0 0 auto;
+      border:1px solid var(--line); border-radius:12px; background:#fff;
+      font-size:19px; line-height:1; color:var(--teal);
+    }
+    .drawer-credit{ display:block; padding:22px 4px 0; font-size:12px; color:var(--muted); }
+    .search{ margin-bottom:10px; }
+    .search input{ min-height:50px; padding:11px 14px; font-size:16px; border-radius:12px; }
+    .group-head{ font-size:17px; padding:14px 6px 8px; }
+    .item-btn{ font-size:16px; padding:12px 12px 12px 34px; min-height:50px; border-radius:10px; }
+    .item-btn .path{ font-size:12px; }
+    .no-results{ font-size:15px; line-height:1.6; padding:16px 8px; }
+    .search-count{ font-size:13.5px; }
+
+    /* explanation column */
+    main.content{ padding:0 14px 34px; }
+    .mobile-bar{
+      display:block; position:sticky; top:0; z-index:20;
+      background:var(--bg); padding:12px 0 10px;
+    }
+    .menu-open-btn{
+      width:100%; min-height:52px; border-radius:14px;
+      background:var(--teal); color:#fff;
+      display:flex; align-items:center; gap:10px;
+      padding:10px 16px; direction:rtl; text-align:right;
+      box-shadow:0 3px 10px rgba(29,58,71,.28);
+    }
+    .menu-open-btn .burger{ font-size:20px; line-height:1; }
+    .menu-open-btn .menu-open-lbl{ font-size:16px; font-weight:700; }
+    .menu-open-btn .menu-open-path{
+      margin-inline-start:auto; direction:ltr; unicode-bidi:isolate;
+      font-size:12.5px; font-weight:600; color:#cfe3ea;
+      background:rgba(255,255,255,.13); padding:4px 10px; border-radius:999px;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:46%;
+    }
+    .tasks{
+      display:grid; grid-template-columns:1fr 1fr; gap:8px;
+      margin:4px 0 14px; align-items:stretch;
+    }
+    .tasks .tasks-lbl{ grid-column:1 / -1; font-size:13.5px; margin:2px 2px 0; }
+    .tasks button{
+      min-height:50px; padding:9px 10px; font-size:14px; line-height:1.35;
+      border-radius:13px; box-shadow:0 1px 4px rgba(31,45,54,.07);
+    }
+    .tasks button:last-child{ grid-column:1 / -1; }
+    .card{ padding:22px 19px 24px; border-radius:16px; }
+    .crumbs{ font-size:12.5px; line-height:1.5; margin-bottom:10px; }
+    .card h2{ font-size:27px; line-height:1.2; }
+    .card .he-name{ font-size:18.5px; line-height:1.45; margin-top:7px; }
+    .explain{ font-size:16.5px; line-height:1.82; margin-top:18px; overflow-wrap:break-word; }
+    .explain h3{ font-size:17px; margin:26px 0 9px; }
+    .explain li{ margin:7px 0; }
+    .explain ol li{ margin:9px 0; }
+    .explain .sub{ font-size:16px; }
+    .warn, .check-box, .example-box{ font-size:15px; line-height:1.7; padding:13px 15px; border-radius:12px; }
+    .pager{ gap:9px; margin-top:14px; }
+    .pager button{ font-size:14.5px; padding:11px 8px; min-height:58px; border-radius:13px; }
+    .pager button .pth{ font-size:11px; }
   }
   @media (max-width:380px){
-    .body{ grid-template-columns:50px 112px minmax(0,1fr); }
-    .group-head{ font-size:12px; }
-    header.top h1{ font-size:12.5px; }
-    .explain{ font-size:14.5px; }
+    .body{ grid-template-columns:56px minmax(0,1fr); }
+    header.top h1{ font-size:15px; }
+    .rail-btn span{ font-size:9.5px; }
+    main.content{ padding:0 11px 30px; }
+    .card{ padding:20px 16px 22px; }
+    .explain{ font-size:16px; }
   }
   @media (prefers-reduced-motion: reduce){
     .group-head .tri{ transition:none; }
+    nav.menu, .backdrop{ animation:none; }
   }
   @media print{
-    header.top .guide-badge, nav.rail, nav.menu, .pager, .tasks, .skip-link{ display:none !important; }
+    header.top .guide-badge, nav.rail, nav.menu, .pager, .tasks, .skip-link, .mobile-bar, .backdrop{ display:none !important; }
     .body{ display:block; height:auto; }
     main.content{ overflow:visible; padding:0; }
     .card{ border:0; box-shadow:none; max-width:none; }
@@ -239,17 +305,34 @@
   <span class="guide-badge">מדריך צאקפוינט 1570</span>
 </header>
 
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
 <div class="body">
   <nav class="rail" id="rail" aria-label="תפריט ראשי"></nav>
 
-  <nav class="menu" aria-label="תפריט משנה">
+  <nav class="menu" id="menuNav" aria-label="תפריט משנה">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-title" id="drawerTitle" lang="en">Home</span>
+        <span class="drawer-sub">בחרו מסך כדי לראות הסבר</span>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="סגירת התפריט">✕</button>
+    </div>
     <div class="search">
       <input id="search" type="search" dir="rtl" placeholder="חיפוש בתפריט…" aria-label="חיפוש בתפריט" autocomplete="off" enterkeyhint="search" />
     </div>
     <div id="menuList"></div>
+    <div class="drawer-credit" lang="en">Created by Liviu Holivia</div>
   </nav>
 
   <main class="content" id="content" tabindex="-1">
+    <div class="mobile-bar">
+      <button type="button" class="menu-open-btn" id="menuOpenBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuNav">
+        <span class="burger" aria-hidden="true">☰</span>
+        <span class="menu-open-lbl">תפריט המסכים</span>
+        <span class="menu-open-path" id="menuOpenPath" lang="en">Home</span>
+      </button>
+    </div>
     <div class="tasks" role="group" aria-label="מדריכים מעשיים">
       <span class="tasks-lbl">מדריך מעשי:</span>
       <button type="button" data-task="block">איך חוסמים ב־<bdi>Policy</bdi></button>
@@ -1864,6 +1947,35 @@ var menuEl = document.getElementById("menuList");
 var cardEl = document.getElementById("card");
 var searchEl = document.getElementById("search");
 var prevBtn = document.getElementById("prevBtn");
+var menuOpenBtn = document.getElementById("menuOpenBtn");
+var drawerCloseBtn = document.getElementById("drawerClose");
+var backdropEl = document.getElementById("backdrop");
+var drawerTitleEl = document.getElementById("drawerTitle");
+var menuOpenPathEl = document.getElementById("menuOpenPath");
+var lastOpener = null;
+function isPhone(){ return window.matchMedia && window.matchMedia("(max-width:680px)").matches; }
+function openMenu(opener){
+  if (!isPhone()) return;
+  lastOpener = opener || menuOpenBtn;
+  document.body.classList.add("menu-open");
+  menuOpenBtn.setAttribute("aria-expanded", "true");
+  drawerCloseBtn.focus({preventScroll:true});
+}
+function closeMenu(refocus){
+  if (!document.body.classList.contains("menu-open")) return;
+  document.body.classList.remove("menu-open");
+  menuOpenBtn.setAttribute("aria-expanded", "false");
+  /* browsing another section without choosing: return to the shown screen */
+  if (currentSec !== current.sec.id) {
+    currentSec = current.sec.id;
+    renderRail(); renderMenu();
+  }
+  if (refocus) {
+    var target = (lastOpener && document.contains(lastOpener)) ? lastOpener
+      : railEl.querySelector('[data-sec="' + current.sec.id + '"]') || menuOpenBtn;
+    if (target) target.focus({preventScroll:true});
+  }
+}
 var nextBtn = document.getElementById("nextBtn");
 
 function esc(s){
@@ -1932,6 +2044,15 @@ function renderRail(){
     btn.addEventListener("click", function(ev){
       var secId = btn.getAttribute("data-sec");
       searchEl.value = "";
+      if (isPhone()) {
+        /* show this section's screens in the drawer; the card changes
+           only when a screen is chosen */
+        currentSec = secId;
+        renderRail(); renderMenu();
+        document.getElementById("menuNav").scrollTop = 0;
+        openMenu(btn);
+        return;
+      }
       /* open the section and show its first screen, so menu and card always match */
       var first = flat.filter(function(e){ return e.sec.id === secId; })[0];
       select(first, false);
@@ -1958,7 +2079,10 @@ function bindItems(){
       var idx = btn.getAttribute("data-idx");
       searchEl.value = "";
       select(flat[Number(idx)], true);
-      if (ev.detail === 0) {
+      if (isPhone()) {
+        closeMenu(false);
+        if (ev.detail === 0) menuOpenBtn.focus({preventScroll:true});
+      } else if (ev.detail === 0) {
         var nb = menuEl.querySelector('[data-idx="' + idx + '"]');
         if (nb) nb.focus({preventScroll:true});
       }
@@ -1977,6 +2101,8 @@ function wordMatch(text, w){
   return text.indexOf(w) !== -1;
 }
 function renderMenu(){
+  var secForTitle = SECTIONS.filter(function(x){ return x.id === currentSec; })[0];
+  if (drawerTitleEl && secForTitle) drawerTitleEl.textContent = secForTitle.label;
   var q = searchEl.value.trim().toLowerCase()
     .replace(/סיסמאות/g, "סיסמות").replace(/סיסמא/g, "סיסמה")
     .replace(/וייפיי|וויפי|וייפי/g, "wifi");
@@ -2081,6 +2207,7 @@ function renderCard(){
       deep + example + check + fix + warn +
     '</div>';
   document.title = current.label + " — מדריך צאקפוינט 1570";
+  if (menuOpenPathEl) menuOpenPathEl.textContent = current.sec.label;
 
   var i = flat.indexOf(current);
   var prev = flat[i-1], next = flat[i+1];
@@ -2158,6 +2285,22 @@ window.addEventListener("hashchange", function(){
     renderRail(); renderMenu(); renderCard();
     document.getElementById("content").scrollTop = 0;
   }
+});
+
+menuOpenBtn.addEventListener("click", function(){
+  searchEl.value = "";
+  currentSec = current.sec.id;
+  renderRail(); renderMenu();
+  document.getElementById("menuNav").scrollTop = 0;
+  openMenu(menuOpenBtn);
+});
+drawerCloseBtn.addEventListener("click", function(){ closeMenu(true); });
+backdropEl.addEventListener("click", function(){ closeMenu(true); });
+document.addEventListener("keydown", function(ev){
+  if (ev.key === "Escape" && document.body.classList.contains("menu-open")) closeMenu(true);
+});
+window.addEventListener("resize", function(){
+  if (!isPhone()) closeMenu(false);
 });
 
 var initial = entryFromHash();
