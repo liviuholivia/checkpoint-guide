@@ -2768,22 +2768,12 @@ if (window.location.hash !== entryHash(current)) {
       "ענה רק על צ'ק פוינט Quantum Spark 1570 וממשק הניהול שלו. שאלה אחרת — סרב בנימוס במשפט אחד. " +
       "התפריטים: Home, Device, Access Policy, Threat Prevention, VPN, Users and Objects, Logs and Monitoring. " +
       "אין Publish; שומרים ב־Apply. אל תמציא מסלולים, כפתורים או אפשרויות שאינם במכשיר. אם אינך בטוח, אמור זאת במפורש במקום לנחש.\n";
-    if (hit) {
-      var e = hit.entry, info = INFO[e.key] || {}, how = HOW[e.key] || {};
-      var steps = (how.h && how.h.length) ? how.h : (info.s || []);
-      p += "מקור מהמדריך — המסך הרלוונטי: " + e.sec.label + " > " + e.group + " > " + e.label +
-        (info.he ? " (" + info.he + ")" : "") + ". " +
-        (info.d || info.w || "") +
-        (steps.length ? " צעדים: " + steps.slice(0, 6).join(" ") : "") +
-        (info.warn ? " שימו לב: " + info.warn : "") +
-        "\nענה על בסיס המקור הזה, וציין את המסלול בתפריט.\n";
-    }
     var past = history.slice(-5, -1);   /* turns before the current question */
     past.forEach(function(h){
       p += (h.role === "user" ? "משתמש: " : "סוכן: ") + h.text.slice(0, 200) + "\n";
     });
     var tail = "שאלה: " + q;
-    return p.slice(0, Math.max(0, 4500 - tail.length)) + tail;
+    return p.slice(0, Math.max(0, 2000 - tail.length)) + tail;
   }
 
   function askWorker(q, hit){
