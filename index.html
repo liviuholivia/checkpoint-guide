@@ -160,33 +160,59 @@
   .search-count{ padding:2px 10px 8px; font-size:13px; color:var(--muted); text-align:right; direction:rtl; }
 
   @media (max-width:900px){
-    .body{ grid-template-columns:96px 262px 1fr; }
+    .body{ grid-template-columns:84px 222px minmax(0,1fr); }
     main.content{ padding:20px 16px 34px; }
     .card{ padding:22px 20px 24px; }
   }
+  /* Phone: same three columns as the computer — rail | menu | explanation,
+     all on one screen, each column scrolling on its own. */
   @media (max-width:680px){
     header.top{ height:52px; padding:0 10px; gap:8px; }
-    header.top h1{ font-size:14px; }
-    header.top .guide-badge{ font-size:11px; padding:3px 8px; }
+    header.top h1{ font-size:13.5px; }
+    header.top .guide-badge{ font-size:10.5px; padding:3px 7px; }
     .mark{ width:24px; height:24px; }
     .body{
-      grid-template-columns:74px 1fr; height:auto;
-      grid-template-areas:"rail menu" "rail content";
+      grid-template-columns:54px 128px minmax(0,1fr);
+      height:calc(100vh - 52px); height:calc(100dvh - 52px);
     }
-    nav.rail{
-      grid-area:rail; position:sticky; top:52px; align-self:start;
-      height:calc(100dvh - 52px);
-    }
-    .rail-btn{ min-height:76px; padding:11px 3px 9px; }
-    .rail-btn svg{ width:27px; height:27px; }
-    .rail-btn span{ font-size:11px; }
-    nav.menu{ grid-area:menu; overflow:visible; border-inline-end:0; border-bottom:1px solid var(--line); padding:12px 10px 16px; }
-    .item-btn{ padding-inline-start:28px; font-size:15.5px; }
-    main.content{ grid-area:content; overflow:visible; padding:16px 12px 30px; }
-    .tasks button{ padding:7px 11px; font-size:13.5px; min-height:44px; }
-    .tasks .tasks-lbl{ font-size:13px; }
-    .card h2{ font-size:24px; }
-    .explain{ font-size:16px; }
+    nav.rail, nav.menu, main.content{ overscroll-behavior:contain; }
+    nav.rail{ padding:6px 0 10px; }
+    .rail-btn{ min-height:70px; padding:9px 2px 7px; gap:4px; }
+    .rail-btn svg{ width:24px; height:24px; }
+    .rail-btn span{ font-size:9.5px; line-height:1.2; overflow-wrap:anywhere; }
+    .rail .credit{ font-size:9px; padding:10px 2px 0; }
+    nav.menu{ padding:10px 6px 20px; }
+    .search{ margin-bottom:8px; }
+    .search input{ min-height:44px; padding:8px; font-size:13px; border-radius:7px; }
+    .search input::placeholder{ font-size:12.5px; }
+    .group-head{ font-size:13px; gap:5px; padding:10px 4px 6px; }
+    .group-head span{ min-width:0; overflow-wrap:anywhere; }
+    .group-head .tri{ font-size:9px; }
+    .item-btn{ font-size:13.5px; padding:9px 6px 9px 16px; overflow-wrap:anywhere; }
+    .item-btn .path{ font-size:10px; }
+    .no-results{ font-size:13.5px; padding:12px 6px; }
+    .search-count{ font-size:12px; padding:2px 6px 6px; }
+    main.content{ padding:14px 10px 26px; }
+    .tasks{ gap:6px; margin-bottom:10px; }
+    .tasks .tasks-lbl{ font-size:12.5px; }
+    .tasks button{ padding:7px 10px; font-size:12.5px; min-height:44px; }
+    .card{ padding:16px 14px 18px; }
+    .crumbs{ font-size:11.5px; }
+    .card h2{ font-size:22px; }
+    .card .he-name{ font-size:16.5px; }
+    .explain{ font-size:15px; line-height:1.65; margin-top:14px; overflow-wrap:break-word; }
+    .explain h3{ font-size:15.5px; margin:18px 0 6px; }
+    .explain .sub{ font-size:15px; }
+    .warn, .check-box, .example-box{ font-size:14px; padding:10px 12px; }
+    .pager{ gap:8px; margin-top:12px; }
+    .pager button{ font-size:13.5px; padding:8px 6px; min-height:50px; }
+    .pager button .pth{ font-size:10px; }
+  }
+  @media (max-width:380px){
+    .body{ grid-template-columns:50px 112px minmax(0,1fr); }
+    .group-head{ font-size:12px; }
+    header.top h1{ font-size:12.5px; }
+    .explain{ font-size:14.5px; }
   }
   @media (prefers-reduced-motion: reduce){
     .group-head .tri{ transition:none; }
@@ -1909,11 +1935,7 @@ function renderRail(){
       /* open the section and show its first screen, so menu and card always match */
       var first = flat.filter(function(e){ return e.sec.id === secId; })[0];
       select(first, false);
-      if (window.innerWidth <= 680) {
-        document.querySelector("nav.menu").scrollIntoView({behavior:scrollBehavior(), block:"start"});
-      } else {
-        document.getElementById("content").scrollTop = 0;
-      }
+      document.getElementById("content").scrollTop = 0;
       if (ev.detail === 0) {
         var nb = railEl.querySelector('[data-sec="' + secId + '"]');
         if (nb) nb.focus({preventScroll:true});
@@ -1936,7 +1958,7 @@ function bindItems(){
       var idx = btn.getAttribute("data-idx");
       searchEl.value = "";
       select(flat[Number(idx)], true);
-      if (ev.detail === 0 && window.innerWidth > 680) {
+      if (ev.detail === 0) {
         var nb = menuEl.querySelector('[data-idx="' + idx + '"]');
         if (nb) nb.focus({preventScroll:true});
       }
@@ -2093,9 +2115,7 @@ function select(entry, scroll){
     try { window.history.pushState(null, "", h); }
     catch (err) { window.location.hash = h; }
   }
-  if (scroll && window.innerWidth <= 680) {
-    document.getElementById("content").scrollIntoView({behavior:scrollBehavior(), block:"start"});
-  } else if (scroll) {
+  if (scroll) {
     document.getElementById("content").scrollTop = 0;
   }
 }
