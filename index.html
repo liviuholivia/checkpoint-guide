@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>מדריך Check Point 1470 + Infinity Portal — חסימת אתר למחשב ספציפי</title>
+<title>מדריך צ׳קפוינט 1570</title>
 <style>
 :root{
   --bg:#050d1a; --bg2:#081426; --panel:#0a1a30; --panel2:#0d213c;
@@ -31,8 +31,6 @@ a{color:var(--cy2)}
 .en{direction:ltr;unicode-bidi:isolate;font-weight:600;color:#cfe9ff}
 code{direction:ltr;unicode-bidi:isolate;background:#0b2748;border:1px solid var(--line);border-radius:6px;padding:.05em .45em;font-size:.92em;color:#bae6fd;white-space:nowrap}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px}
-
-/* ---------- hero ---------- */
 .hero{padding:44px 0 8px}
 .kicker{color:var(--cy);font-weight:700;letter-spacing:.02em;font-size:.95rem}
 h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.25;margin:.35em 0 .4em}
@@ -48,8 +46,6 @@ h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.25;margin:.35em 0 .4em}
 .ok b{color:var(--gr)}
 .info{border-color:var(--line2);background:rgba(56,189,248,.07)}
 .info b{color:var(--cy2)}
-
-/* rule visual */
 .rulevis{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:20px 0;overflow:hidden}
 .rulevis h2{margin:0 0 4px;font-size:1.15rem}
 .rulevis p{margin:0 0 14px;color:var(--mut);font-size:.98rem}
@@ -65,15 +61,11 @@ h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.25;margin:.35em 0 .4em}
 .cell.act .v{color:var(--rd)} .cell.log{border-top:3px solid var(--gr)}
 .arrow{align-self:center;color:var(--cy);font-weight:900;padding:0 2px}
 @media(max-width:760px){.flow{flex-direction:column}.cell{border-radius:12px!important;margin-bottom:8px}.arrow{transform:rotate(90deg);padding:0}}
-
-/* ---------- toc ---------- */
 .toc{position:sticky;top:0;z-index:20;background:rgba(5,13,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:26px -18px 0;padding:10px 18px}
 .toc nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .toc nav::-webkit-scrollbar{display:none}
 .toc a{white-space:nowrap;text-decoration:none;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.92rem;background:var(--panel)}
 .toc a:hover,.toc a:focus{color:#fff;border-color:var(--cy)}
-
-/* ---------- sections ---------- */
 section{margin-top:44px;scroll-margin-top:76px}
 h2.sec{font-size:clamp(1.45rem,3.6vw,2rem);margin:0 0 6px;line-height:1.35}
 .secsub{color:var(--mut);margin:0 0 18px;max-width:48em}
@@ -85,14 +77,20 @@ li{margin:.35em 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
 .card h3{margin-top:0;font-size:1.08rem}
 .card p,.card li{color:var(--mut);font-size:.97rem}
-.card .big{font-size:1.5rem;font-weight:900;color:var(--cy2);direction:ltr;text-align:right}
+.cathead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.catnum{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#0ea5e9,#2563eb);color:#fff;font-weight:900;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.cathead h2{margin:0}
+.cathead .enname{color:var(--dim);font-weight:700;direction:ltr;unicode-bidi:isolate}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.menu .card{padding:14px 16px}
+.menu .card h3{font-size:1rem;direction:ltr;text-align:right}
 table{width:100%;border-collapse:collapse;margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:block;overflow-x:auto}
 th,td{padding:11px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line);font-size:.97rem;min-width:130px}
 th{background:var(--panel2);color:#d6ecff}
 tr:last-child td{border-bottom:none}
 td{color:var(--mut)} td b,td strong{color:var(--txt)}
 .steps{counter-reset:st;list-style:none;padding:0;margin:18px 0}
-.steps>li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px 16px 18px;padding-inline-start:64px;margin:12px 0}
+.steps>li{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;padding-inline-start:64px;margin:12px 0}
 .steps>li::before{counter-increment:st;content:counter(st);position:absolute;inset-inline-start:16px;top:16px;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#0ea5e9,#2563eb);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
 .steps h3{margin:2px 0 6px;font-size:1.1rem}
 .steps p,.steps li{color:var(--mut)}
@@ -105,8 +103,6 @@ td{color:var(--mut)} td b,td strong{color:var(--txt)}
 details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px;margin:10px 0}
 summary{cursor:pointer;font-weight:800;padding:10px 0;color:#d6ecff}
 details p,details li{color:var(--mut)}
-
-/* builder */
 .builder{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:20px;padding:20px;margin:18px 0}
 .builder h3{margin-top:0}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
@@ -116,14 +112,8 @@ input[type=text],select{width:100%;background:#07182e;border:1px solid var(--lin
 input[type=text]{direction:ltr;text-align:left}
 input:focus,select:focus{outline:2px solid var(--cy);outline-offset:1px}
 .btn{background:linear-gradient(145deg,#0ea5e9,#2563eb);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-weight:800;cursor:pointer}
-.btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--cy2)}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 pre{direction:ltr;text-align:left;background:#04101f;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:.92rem;line-height:1.65;color:#c9e7ff;white-space:pre-wrap;word-break:break-word}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
-.tab{border:1px solid var(--line2);background:var(--panel);color:var(--mut);border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer}
-.tab[aria-selected=true]{background:linear-gradient(145deg,#0ea5e9,#2563eb);color:#fff;border-color:transparent}
-.tabpanel{display:none}
-.tabpanel.on{display:block}
 .topo{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:16px 0}
 .topo .card{font-size:.97rem}
 .chain{direction:ltr;text-align:center;font-weight:800;background:#04101f;border:1px solid var(--line);border-radius:10px;padding:12px 8px;margin:10px 0;line-height:2}
@@ -154,94 +144,200 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
 <div class="wrap">
 
 <header class="hero">
-  <div class="kicker">מדריך שטח מפורט · צעד אחר צעד</div>
-  <h1>Check Point 1470 + Infinity Portal:<br>איך חוסמים אתר למחשב ספציפי אחד</h1>
-  <p class="lead">מה זה <span class="en">Source</span>, מה זה <span class="en">Destination</span>, איפה באמת שמים את שם האתר (רמז: בדרך כלל <b>לא</b> ב־Destination), איך בונים את החוק בממשק המקומי של ה־1470, איך עושים את אותו דבר ב־<span class="en">Infinity Portal / Spark Management</span>, ומה עושים כשאין ניהול לנתב או כשה־1470 בכלל לא מופיע בפורטל.</p>
+  <div class="kicker">מדריך שטח מפורט · מסודר לפי קטגוריות התפריט של המכשיר</div>
+  <h1>מדריך צ׳קפוינט 1570</h1>
+  <p class="lead">המדריך מסודר בדיוק כמו התפריט בצד שמאל של ה־WebUI בתמונה: <span class="en">Home · Device · Access Policy · Threat Prevention · VPN · Users and Objects · Logs and Monitoring</span> — ובסוף <span class="en">Infinity Portal</span> כשאין ניהול לנתב, ופקודות <span class="en">CLI</span> עם קלט ופלט. הדוגמה המרכזית לאורך כל הדרך: חסימת אתר למחשב ספציפי אחד — מה זה <span class="en">Source</span>, מה זה <span class="en">Destination</span>, ואיפה באמת שמים את שם האתר.</p>
   <div class="badges">
-    <span class="badge">מכשיר: <b>Check Point 1470</b> (סדרת 1400)</span>
-    <span class="badge">קושחה: <b>R77.20.xx</b></span>
-    <span class="badge">ממשקים: <b>WebUI מקומי · Infinity Portal · SmartConsole</b></span>
+    <span class="badge">מכשיר: <b>Quantum Spark 1570 Appliance</b> (סדרת 1500)</span>
+    <span class="badge">מערכת: <b>Gaia Embedded R81.10.X</b></span>
+    <span class="badge">ממשקים: <b>WebUI מקומי · Infinity Portal · SmartConsole · CLI</b></span>
     <span class="badge">רמה: <b>תמיכה טכנית / מנהל רשת</b></span>
   </div>
 
-  <div class="alert danger">
-    <b>קודם כול, עובדה חשובה על ה־1470:</b> הדגם יצא מסוף תמיכה (<span class="en">End of Support</span>) באוקטובר 2024, והקושחה האחרונה שלו היא <span class="en">R77.20.87</span>. הוא לא יקבל R80/R81, לא תיקוני אבטחה חדשים, וחלק מהיכולות החדשות של Infinity Portal לא חלות עליו. המדריך הזה מראה איך לעבוד איתו נכון היום — ובסוף גם למה כדאי לתכנן החלפה (למשל 1570 ומעלה).
+  <div class="alert ok">
+    <b>תוקן לפי התמונה:</b> המכשיר הוא <b>1570</b> — לא 1470. זה משנה הרבה: ה־1570 הוא מסדרת Quantum Spark 1500, רץ על קושחת <span class="en">R81.10.X</span> (ולא R77.20 הישנה), נתמך ומתעדכן, ומתחבר ל־<span class="en">Spark Management</span> ב־Infinity Portal עם כל היכולות של הסדרה. את הגרסה המדויקת שמותקנת אצלכם בודקים ב־<span class="path">Home &gt; System</span> — שם גם רואים דגם, מצב חיבור אינטרנט (<span class="en">ISP</span>) ומצב ניהול (<span class="en">Management</span>): נקודה ירוקה = מחובר ותקין.
   </div>
 
   <div class="rulevis">
-    <h2>התשובה הקצרה — ככה נראה החוק</h2>
+    <h2>התשובה הקצרה — ככה נראה חוק חסימת אתר למחשב אחד</h2>
     <p>דוגמה: המחשב <span class="en">PC-OFFICE-05</span> בכתובת <code>192.168.10.50</code> לא יוכל להיכנס ל־<code>youtube.com</code>. שימו לב איפה יושב כל דבר:</p>
-    <div class="flow" role="img" aria-label="מבנה החוק: Source המחשב, Destination Internet, Applications and Services האתר, Action Block, Log">
+    <div class="flow" role="img" aria-label="מבנה החוק: Source המחשב, Destination Any, Application האתר, Action Block, Log">
       <div class="cell src"><div class="h">Source</div><div class="v">PC-OFFICE-05</div><div class="s">192.168.10.50<br>המחשב הספציפי</div></div>
       <div class="arrow">←</div>
-      <div class="cell dst"><div class="h">Destination</div><div class="v">Internet / Any</div><div class="s">היעד הכללי:<br>האינטרנט</div></div>
+      <div class="cell dst"><div class="h">Destination</div><div class="v">Any / Internet</div><div class="s">היעד הכללי:<br>האינטרנט</div></div>
       <div class="arrow">←</div>
-      <div class="cell app"><div class="h">Applications &amp; Services</div><div class="v">youtube.com</div><div class="s">כאן שמים את האתר!<br>Custom URL / Application</div></div>
+      <div class="cell app"><div class="h">Application</div><div class="v">youtube.com</div><div class="s">כאן שמים את האתר!<br>Custom URL / Application</div></div>
       <div class="arrow">←</div>
       <div class="cell act"><div class="h">Action</div><div class="v">Block</div><div class="s">חסום<br>(או Block &amp; Inform)</div></div>
       <div class="arrow">←</div>
-      <div class="cell log"><div class="h">Track / Log</div><div class="v">Log</div><div class="s">רשום בלוג<br>כדי לאמת</div></div>
+      <div class="cell log"><div class="h">Log</div><div class="v">Log</div><div class="s">רשום בלוג<br>כדי לאמת</div></div>
     </div>
-    <p style="margin-top:14px"><b>הטעות הכי נפוצה:</b> לשים את שם האתר ב־<span class="en">Destination</span>. ב־1470 וב־SmartConsole ה־Destination הוא <b>כתובת IP / אובייקט רשת</b> של היעד, ואתר אינטרנט מגדירים בעמודת <span class="en">Application</span> (ב־1470) או <span class="en">Services &amp; Applications</span> (ב־SmartConsole), כ־<span class="en">Custom URL / Custom Application</span> או כקטגוריה. רק ב־<span class="en">Harmony Connect</span> בתוך Infinity Portal ה־Destination עצמו יכול להיות אובייקט של אתר — נסביר גם את זה.</p>
+    <p style="margin-top:14px"><b>הטעות הכי נפוצה:</b> לשים את שם האתר ב־<span class="en">Destination</span>. ב־1570 וב־SmartConsole ה־Destination הוא <b>כתובת IP / אובייקט רשת</b> של היעד, ואתר אינטרנט מגדירים בעמודת <span class="en">Application</span> (ב־1570) או <span class="en">Services &amp; Applications</span> (ב־SmartConsole), כ־<span class="en">Custom URL / Custom Application</span> או כקטגוריה. רק ב־<span class="en">Harmony Connect</span> בתוך Infinity Portal ה־Destination עצמו יכול להיות אובייקט של אתר — נסביר גם את זה בפרק Infinity.</p>
   </div>
+
+  <h3>מפת התפריט — שבע הקטגוריות</h3>
+  <div class="menu">
+    <div class="card"><h3>1 · Home</h3><p>מצב המכשיר, דשבורד אבטחה, מצב ניהול, חיבור לענן, רישיון, ניטור ואבחון (Dr. Spark).</p></div>
+    <div class="card"><h3>2 · Device</h3><p>Network (Internet, Wireless, Local Network, Hotspot, MAC Filtering, DNS, Proxy) · System · Advanced Routing (BGP, PIM, OSPF).</p></div>
+    <div class="card"><h3>3 · Access Policy</h3><p>Firewall (Blade Control, Policy, Servers, NAT, SD-WAN, VoIP, Fast Accel, IoT) · User Awareness · QoS · SSL Inspection.</p></div>
+    <div class="card"><h3>4 · Threat Prevention</h3><p>Blade Control, Exceptions, Infected Devices · Protections (IPS Protections, Engine Settings) · Anti-Spam.</p></div>
+    <div class="card"><h3>5 · VPN</h3><p>Remote Access · Site to Site · Certificates (Trusted CAs, Installed Certificates, Internal Certificate).</p></div>
+    <div class="card"><h3>6 · Users and Objects</h3><p>Users Management (User Awareness, Users, Administrators, Authentication Servers) · Network Resources (Servers, Applications and URLs, Services, Service Groups, Network Objects).</p></div>
+    <div class="card"><h3>7 · Logs and Monitoring</h3><p>Logs (Security/System/Audit, External Log Servers, Notifications) · Status · Diagnostics (Tools, SNMP).</p></div>
+    <div class="card"><h3>+ Infinity Portal / CLI</h3><p>ניהול מהענן (Spark Management), מה עושים כשאין ניהול לנתב, ופקודות CLI עם קלט ופלט.</p></div>
+  </div>
+  <p style="color:var(--mut)">הפריטים במדריך הם בדיוק כפי שהם מופיעים בתפריט ה־1570, לפי הסדר. אם שם מסוים לא מופיע אצלכם — חפשו אותו ב־<span class="path">Home &gt; Site Map</span>, שמציג את כל דפי ה־WebUI בעץ אחד.</p>
 </header>
 
-<div class="toc"><nav aria-label="תוכן עניינים">
-  <a href="#concepts">1 · מושגים: Source / Destination</a>
-  <a href="#builder">2 · בונה חוק</a>
-  <a href="#prep">3 · הכנה</a>
-  <a href="#webui">4 · חסימה ב־1470 (WebUI)</a>
-  <a href="#infinity">5 · Infinity Portal</a>
-  <a href="#smartconsole">6 · SmartConsole</a>
-  <a href="#norouter">7 · אין ניהול נתב</a>
-  <a href="#https">8 · HTTPS ומה לא ייחסם</a>
-  <a href="#verify">9 · בדיקה ולוגים</a>
-  <a href="#trouble">10 · תקלות נפוצות</a>
-  <a href="#cli">11 · פקודות CLI</a>
-  <a href="#faq">שאלות</a>
+<div class="toc"><nav aria-label="תוכן עניינים לפי קטגוריות">
+  <a href="#home">1 · Home</a>
+  <a href="#device">2 · Device</a>
+  <a href="#access">3 · Access Policy</a>
+  <a href="#threat">4 · Threat Prevention</a>
+  <a href="#vpn">5 · VPN</a>
+  <a href="#objects">6 · Users and Objects</a>
+  <a href="#logs">7 · Logs and Monitoring</a>
+  <a href="#infinity">Infinity · אין ניהול נתב</a>
+  <a href="#cli">CLI</a>
+  <a href="#trouble">תקלות ושאלות</a>
 </nav></div>
 
-<section id="concepts">
-  <h2 class="sec">1 · המושגים: כל עמודה בחוק, בלי בלבול</h2>
-  <p class="secsub">חוק (<span class="en">Rule</span>) הוא משפט אחד: <b>מי</b> פונה, <b>לאן</b>, <b>באיזה שירות/אתר</b>, ו<b>מה לעשות</b> עם זה. ה־1470 קורא את החוקים מלמעלה למטה, והחוק הראשון שמתאים (<span class="en">First Match</span>) מנצח — לכן הסדר חשוב לא פחות מהתוכן.</p>
+<section id="home">
+  <div class="cathead"><div class="catnum">1</div><h2 class="sec">בית — מצב המכשיר במבט אחד</h2><span class="enname">Home</span></div>
+  <p class="secsub">זו הקטגוריה שבתמונה. היא לא משנה מדיניות — היא מראה מה המצב, מי מנהל את המכשיר, האם הוא מחובר לענן, והאם הרישיון בתוקף. <b>כל ביקור במכשיר מתחיל כאן</b>, לפני שנוגעים בכל דבר אחר.</p>
 
+  <h3>Overview — סקירה</h3>
   <table>
-    <tr><th>עמודה</th><th>מה זה אומר</th><th>מה שמים בחסימת אתר למחשב אחד</th><th>טעות נפוצה</th></tr>
-    <tr><td><b class="en">Source</b><br>מקור</td><td>מי יוזם את החיבור. כתובת IP, אובייקט רשת, רשת, קבוצת משתמשים.</td><td>אובייקט <span class="en">Single IP</span> של המחשב, למשל <code>PC-OFFICE-05 = 192.168.10.50</code></td><td>לשים <span class="en">Any</span> — ואז חסמתם את האתר לכל הארגון.</td></tr>
-    <tr><td><b class="en">Destination</b><br>יעד</td><td>לאן החיבור הולך ברמת IP: שרת, רשת, אובייקט. לא שם אתר.</td><td><span class="en">Any</span> (ב־1470 ביציאה לאינטרנט) או <span class="en">Internet</span> (ב־SmartConsole)</td><td>לנסות להקליד <code>youtube.com</code> כ־Destination, או לחסום IP אחד של האתר — לאתרים גדולים יש מאות כתובות שמתחלפות.</td></tr>
-    <tr><td><b class="en">Application / Services &amp; Applications</b></td><td>מה התוכן: אתר, אפליקציה, קטגוריה (הימורים, רשתות חברתיות), או שירות/פורט (HTTP 80, HTTPS 443).</td><td><span class="en">Custom URL</span> עם הדומיין, או האפליקציה המובנית (למשל YouTube) אם קיימת במאגר</td><td>לחסום שירות <span class="en">https</span> — זה חוסם את כל האינטרנט המוצפן, לא אתר אחד.</td></tr>
-    <tr><td><b class="en">Action</b><br>פעולה</td><td>מה לעשות כשיש התאמה.</td><td><span class="en">Block</span> לחסימה שקטה, או <span class="en">Block &amp; Inform</span> עם הודעה למשתמש</td><td><span class="en">Ask</span> — המשתמש יכול לאשר לעצמו ולהמשיך. זו לא חסימה.</td></tr>
-    <tr><td><b class="en">Track / Log</b></td><td>האם לרשום את האירוע בלוג.</td><td><span class="en">Log</span> — תמיד, לפחות בתקופת הבדיקה</td><td>בלי לוג אי אפשר להוכיח שהחוק עובד או למצוא למה לא.</td></tr>
-    <tr><td><b class="en">Position</b><br>מיקום</td><td>איפה החוק יושב ברשימה. נבדק מלמעלה למטה.</td><td>מעל חוק ה־<span class="en">Accept</span> הכללי שמתיר יציאה לאינטרנט</td><td>חוק חסימה מתחת לחוק היתר רחב = החוק לעולם לא ייתפס.</td></tr>
+    <tr><th>תת־תפריט</th><th>מה רואים / עושים שם</th><th>מתי נכנסים</th></tr>
+    <tr><td><b class="en">System</b></td><td>דגם (1570 Appliance), גרסת קושחה, זמן פעולה (Uptime), עומס CPU/זיכרון, מצב חיבורי האינטרנט: <span class="en">ISP (primary)</span>, <span class="en">ISP-WAN</span> נוסף אם יש, ומצב <span class="en">Management</span> — חיבור הניהול. נקודה ירוקה = תקין, אדומה/אפורה = מנותק או כבוי.</td><td>תחילת כל טיפול: «המכשיר חי? האינטרנט מחובר? איזו גרסה?»</td></tr>
+    <tr><td><b class="en">Security Dashboard</b></td><td>תמונת אבטחה מרוכזת: אירועי אבטחה אחרונים, מכשירים נגועים, אפליקציות בסיכון, מצב הבליידים.</td><td>בדיקה מהירה אם יש משהו חריג ברשת</td></tr>
+    <tr><td><b class="en">Security Management</b></td><td>מצב הניהול של המכשיר: <span class="en">Locally Managed</span> (מנוהל מה־WebUI הזה), <span class="en">Centrally Managed</span> (מנוהל מ־SmartConsole) או מנוהל מהענן. זה קובע איפה מותר לערוך חוקים!</td><td>לפני עריכת חוקים — כדי לא לערוך במקום שיידרס</td></tr>
+    <tr><td><b class="en">Cloud Services</b></td><td>חיבור המכשיר לשירותי הענן של Check Point: רישום ל־Spark Management ב־Infinity Portal, סטטוס סנכרון, שגיאות חיבור.</td><td>כשהמכשיר לא מופיע בפורטל, או לפני חיבור ראשון לענן</td></tr>
+    <tr><td><b class="en">License</b></td><td>רישיונות ומנויים: אילו בליידים מורשים (Application Control, URL Filtering, IPS, Anti-Virus…), תאריכי תפוגה, חבילת תמיכה.</td><td>כשחוק לא נאכף או בלייד כבוי — קודם בודקים רישיון</td></tr>
+    <tr><td><b class="en">Site Map</b></td><td>עץ כל דפי ה־WebUI. הדרך המהירה למצוא הגדרה כשלא זוכרים באיזו קטגוריה היא.</td><td>«איפה מגדירים X?»</td></tr>
   </table>
 
-  <h3>סוגי אובייקטים שתפגשו</h3>
-  <div class="grid">
-    <div class="card"><h3><span class="en">Single IP / Host</span></h3><p>מחשב אחד, כתובת אחת. זה ה־Source שלנו. ב־1470 אפשר לקשור אותו ל־MAC כדי שה־DHCP תמיד ייתן לו את אותה כתובת (<span class="en">Reserve IP</span>).</p></div>
-    <div class="card"><h3><span class="en">Network / IP Range</span></h3><p>רשת שלמה או טווח כתובות. מתאים לחסימה למחלקה, לא למחשב בודד.</p></div>
-    <div class="card"><h3><span class="en">Custom URL / Custom Application</span></h3><p>הגדרה ידנית של אתר לפי מחרוזת בכתובת או ביטוי רגולרי (<span class="en">Regex</span>). זה הכלי לחסימת דומיין ספציפי שאין לו אפליקציה מובנית.</p></div>
-    <div class="card"><h3><span class="en">Category</span></h3><p>קטגוריה מובנית מהענן של Check Point: Gambling, Social Networking, Streaming Media ועוד. חוסם קבוצה שלמה, לא אתר אחד.</p></div>
-    <div class="card"><h3><span class="en">User Group / Access Role</span></h3><p>חסימה לפי משתמש או קבוצה ב־Active Directory, במקום לפי IP. דורש <span class="en">User Awareness</span> פעיל. טוב כשאותו אדם עובד מכמה מחשבים.</p></div>
-    <div class="card"><h3><span class="en">Any</span> מול <span class="en">Internet</span></h3><p><span class="en">Any</span> = כל יעד, כולל רשת פנימית. <span class="en">Internet</span> (SmartConsole) = רק החוצה. לחסימת אתר מעדיפים <span class="en">Internet</span> כשקיים, כדי לא לגעת בתעבורה פנימית.</p></div>
-  </div>
+  <h3>Monitoring — ניטור (בתוך Home)</h3>
+  <table>
+    <tr><th>תת־תפריט</th><th>מה רואים שם</th></tr>
+    <tr><td><b class="en">Notifications</b></td><td>התראות מערכת: רישיון שעומד לפוג, עדכון זמין, חיבור ISP שנפל, מכשיר נגוע.</td></tr>
+    <tr><td><b class="en">Assets</b></td><td>מכשירים שהתגלו ברשת: IP, MAC, שם, מערכת הפעלה, סוג מכשיר. מכאן אפשר לשמור מחשב כאובייקט עם MAC אוטומטי — שימושי מאוד לפני חסימת אתר למחשב ספציפי.</td></tr>
+    <tr><td><b class="en">Monitoring</b></td><td>גרפי תעבורה ורוחב פס, אפליקציות שצורכות הכי הרבה, אירועי אבטחה לאורך זמן.</td></tr>
+    <tr><td><b class="en">Extended Monitoring</b></td><td>ניטור מורחב ומפורט יותר (תלוי רישיון/חיבור לענן).</td></tr>
+    <tr><td><b class="en">Reports</b></td><td>דוחות תקופתיים: ניתוח רשת, ניתוח אבטחה, מכשירים נגועים.</td></tr>
+  </table>
 
-  <div class="alert info">
-    <b>כלל אצבע לקריאת חוק:</b> קראו אותו כמשפט: «<b>מ־</b>Source <b>אל</b> Destination, <b>בשימוש</b> Application — <b>בצע</b> Action ו<b>רשום</b> Log». אם המשפט לא הגיוני בעברית, החוק כנראה שגוי.
-  </div>
+  <h3>Troubleshooting — אבחון תקלות (בתוך Home)</h3>
+  <table>
+    <tr><th>תת־תפריט</th><th>מה עושים שם</th></tr>
+    <tr><td><b class="en">Dr. Spark</b></td><td>כלי אבחון מובנה של Check Point: בודק חיבורים, הגדרות ובעיות נפוצות ומציע תיקונים. צעד ראשון טוב כש«משהו לא עובד» ולא יודעים למה.</td></tr>
+    <tr><td><b class="en">Tools</b></td><td>כלי רשת מהמכשיר עצמו: Ping, Traceroute, בדיקת DNS, לכידת תעבורה (tcpdump) ועוד — בודקים מה־1570 החוצה, בלי תלות במחשב.</td></tr>
+    <tr><td><b class="en">Support</b></td><td>פרטי תמיכה, יצירת קובץ אבחון (CPinfo) לפתיחת קריאה מול Check Point/הספק.</td></tr>
+  </table>
 
-  <h3>שתי רשימות חוקים ב־1470 — לא להתבלבל</h3>
-  <p>בממשק המקומי של ה־1470 ה־<span class="en">Access Policy</span> מחולק לשני חלקים:</p>
-  <ul>
-    <li><b class="en">Outgoing access to the Internet</b> — תעבורה יוצאת לאינטרנט. <b>כאן</b> בונים חסימת אתר, ורק כאן מופיעה עמודת <span class="en">Application</span>.</li>
-    <li><b class="en">Incoming, internal and VPN traffic</b> — כניסה מבחוץ, תעבורה פנימית ו־VPN. חסימת אתר לא שייכת לכאן.</li>
-  </ul>
-  <p>בנוסף יש <b>מדיניות ברירת מחדל</b> (<span class="en">Standard</span> בדרך כלל) שמייצרת חוקים אוטומטיים, וחוקים ידניים שהם חריגים מעליה. חוק החסימה הידני שלנו חייב לשבת מעל חוק ההיתר האוטומטי/הכללי.</p>
+  <div class="alert info"><b>סדר בדיקה קבוע בתחילת טיפול:</b> <span class="path">Home &gt; System</span> (חי? ISP ירוק? גרסה?) ← <span class="path">Home &gt; License</span> (מנוי בתוקף?) ← <span class="path">Home &gt; Security Management</span> (מי מנהל?) ← <span class="path">Home &gt; Notifications</span> (התראות?). ארבע דקות שחוסכות שעה.</div>
 </section>
 
-<section id="builder">
-  <h2 class="sec">2 · בונה חוק: מלאו וקבלו את החוק המדויק</h2>
-  <p class="secsub">הזינו את פרטי המחשב והאתר, בחרו ממשק — ותקבלו את שורת החוק ואת רשימת הצעדים לאותו ממשק. הכול רץ בדפדפן שלכם, שום דבר לא נשלח לשום מקום.</p>
+<section id="device">
+  <div class="cathead"><div class="catnum">2</div><h2 class="sec">מכשיר — רשת, חיבורים והגדרות מערכת</h2><span class="enname">Device</span></div>
+  <p class="secsub">כאן מגדירים את המכשיר עצמו כנתב: איך הוא מתחבר לאינטרנט, איך הרשת הפנימית בנויה, מי מחלק כתובות, ואיך מגבים/מעדכנים. <b>שינוי כאן יכול לנתק את כל האתר</b> — עובדים עם גיבוי ועם תוכנית חזרה.</p>
 
+  <h3>כל פריט בתפריט Device, לפי הסדר שבמכשיר</h3>
+  <p><b class="en">Network</b> — רשת:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Internet</b></td><td>חיבורי ה־ISP של המכשיר: חיבור ראשי וחיבורים נוספים (WAN נוסף, LTE בדגמים מתאימים), סוג חיבור (DHCP / PPPoE / IP סטטי), עדיפות וגיבוי בין קווים, בדיקת חיות של הקו, וכתובת ציבורית.</td><td>בישראל: נתב בזק מקדימה = בדרך כלל DHCP ממנו (Double NAT); Bridge בנתב = PPPoE כאן. לא משנים בלי לדעת מי מנהל את הקו.</td></tr>
+    <tr><td><b class="en">Wireless</b></td><td>רשתות Wi-Fi של המכשיר עצמו (בדגמי W): SSID, סיסמה/הצפנה, ערוצים, רשת אורחים, שיוך רשת אלחוטית ל־VLAN או לרשת פנימית/מבודדת.</td><td>מחשב ב־Wi-Fi של נתב בזק עוקף את ה־1570. רשת אורחים חייבת להיות מבודדת מהרשת הפנימית.</td></tr>
+    <tr><td><b class="en">Local Network</b></td><td>הרשת הפנימית: ממשקי LAN, Switch פנימי, Bridge, VLAN ‏(802.1Q), DMZ, כתובות Alias, ושרת DHCP לכל רשת — טווח, Gateway, DNS, ושמירת כתובת קבועה לפי MAC ‏(Reserve IP).</td><td>כאן קובעים למחשב כתובת קבועה כדי שחוק חסימה לפי IP לא יישבר. שינוי כתובת LAN מנתק את כולם — עם גיבוי ותוכנית.</td></tr>
+    <tr><td><b class="en">Hotspot</b></td><td>פורטל התחברות (Captive Portal) לרשת אורחים/ציבורית: משתמש חייב להזדהות או לאשר תנאים בדף בדפדפן לפני גלישה, עם הגבלות זמן/משתמשים.</td><td>מתאים לאורחים, לא לעובדים. Hotspot בלי בידוד רשת = אורח בתוך הרשת הפנימית.</td></tr>
+    <tr><td><b class="en">MAC Filtering</b></td><td>סינון לפי כתובת MAC בממשקי LAN/Wireless: רשימת מורשים (Allow) או רשימת חסומים (Deny). רק MAC ברשימה מתחבר, או MAC ברשימה נחסם.</td><td>MAC אפשר לזייף בקלות — זו שכבת סדר, לא אבטחה אמיתית. רשימת Allow שגויה נועלת את כולם בחוץ, כולל אתכם.</td></tr>
+    <tr><td><b class="en">DNS</b></td><td>הגדרות DNS של המכשיר: שרתי DNS שהוא שואל, DNS שמוחזר ללקוחות DHCP, ורשומות/הפניות מקומיות אם מוגדרות.</td><td>DNS שגוי = «אין אינטרנט» למרות שהקו תקין. DNS פנימי נכון חשוב ל־Active Directory ולשמות שרתים מקומיים.</td></tr>
+    <tr><td><b class="en">Proxy</b></td><td>הגדרת Proxy חיצוני שהמכשיר עצמו משתמש בו ליציאה לשירותים (למשל עדכונים/ענן) כשאין יציאה ישירה לאינטרנט, לפי כתובת ופורט של שרת ה־Proxy הארגוני.</td><td>זה Proxy של המכשיר, לא סינון גלישה למשתמשים. בלי Proxy ארגוני אמיתי — משאירים כבוי.</td></tr>
+  </table>
+  <p><b class="en">System</b> — מערכת:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">System Operations</b></td><td>פעולות מערכת: גיבוי הגדרות ושחזור, עדכון קושחה (Firmware Upgrade), אתחול (Reboot), וחזרה להגדרות יצרן (Factory Defaults).</td><td>גיבוי לפני כל שינוי משמעותי ומחוץ למכשיר. Factory Defaults מוחק הכול — חוקים, VPN, אובייקטים.</td></tr>
+    <tr><td><b class="en">Administrators</b></td><td>משתמשי המנהל של המכשיר: יצירת מנהלים, סיסמות, הרשאות (מלא/קריאה בלבד), והגדרות חוזק סיסמה.</td><td>מנהל אישי לכל אדם, לא חשבון משותף. מוחקים/משביתים מנהל שעזב.</td></tr>
+    <tr><td><b class="en">Administrator Access</b></td><td>מאיפה מותר לנהל את המכשיר: WebUI/SSH, מאילו רשתות/כתובות, פורטים, וגישת ניהול מרחוק.</td><td>ניהול רק מרשת פנימית, VPN או ענן. לעולם לא WebUI פתוח לאינטרנט.</td></tr>
+    <tr><td><b class="en">Device Details</b></td><td>פרטי המכשיר: שם (Hostname), דגם, מספר סידורי, גרסה ופרטי זיהוי נוספים של ה־1570.</td><td>שם ברור למכשיר חוסך בלבול בפורטל ובלוגים כשיש כמה מכשירים.</td></tr>
+    <tr><td><b class="en">Date and Time</b></td><td>שעון המכשיר: אזור זמן, תאריך/שעה ידניים או סנכרון NTP משרתי זמן.</td><td>שעון שגוי שובר חיבור לענן, רישיונות, תעודות ו־VPN, ומשבש לוגים. NTP תקין הוא תנאי בסיס.</td></tr>
+    <tr><td><b class="en">DDNS and Device Access</b></td><td>שם דינמי (Dynamic DNS) שמצביע לכתובת הציבורית המשתנה של הקו, וגישת Reach My Device — הגעה לממשק המכשיר מרחוק דרך שירות הענן של Check Point בלי כתובת קבועה.</td><td>שימושי ל־VPN/ניהול בקו בלי IP קבוע. גישה מרחוק = סיסמות חזקות והגבלות, תמיד.</td></tr>
+    <tr><td><b class="en">Tools</b></td><td>כלי מערכת/רשת מהמכשיר עצמו: Ping, Traceroute, בדיקות DNS וחיבור, ולכידת תעבורה לפי גרסה.</td><td>בודקים מה־1570 החוצה כדי להפריד תקלת קו מתקלת מחשב. אותם כלים מופיעים גם ב־Logs and Monitoring &gt; Diagnostics.</td></tr>
+  </table>
+  <p><b class="en">Advanced Routing</b> — ניתוב מתקדם (רק כשיש רשתות/קווים שדורשים זאת):</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">BGP</b></td><td>פרוטוקול ניתוב דינמי בין מערכות אוטונומיות (AS): שכנים (Peers), מספר AS, הכרזת רשתות וקבלת מסלולים — למשל מול ספק אינטרנט או רשת ארגונית גדולה.</td><td>לא נוגעים בלי תכנון AS ומסננים. BGP שגוי יכול להכריז רשתות לא נכונות החוצה.</td></tr>
+    <tr><td><b class="en">PIM</b></td><td>ניתוב Multicast: הפצת תעבורת שידור קבוצתי (וידאו/שידורים) בין רשתות במצבי Sparse/Dense/SSM, עם IGMP בממשקים.</td><td>רלוונטי רק אם באמת יש שירות Multicast. אחרת משאירים כבוי.</td></tr>
+    <tr><td><b class="en">OSPF</b></td><td>פרוטוקול ניתוב פנימי דינמי: המכשיר לומד מסלולים מנתבים פנימיים אחרים באזורים (Areas) ומחשב את הדרך הקצרה, במקום ניתוב סטטי ידני.</td><td>מתאים כשיש כמה נתבים פנימיים. אזור/ממשק שגוי = מסלולים חסרים או לולאות.</td></tr>
+    <tr><td><b class="en">Inbound Route Filters</b></td><td>מסנני מסלולים נכנסים: אילו מסלולים שמתקבלים מ־BGP/OSPF/RIP מתקבלים לטבלת הניתוב ואילו נדחים, עם שינוי עדיפות.</td><td>ההגנה מפני מסלול שגוי/זדוני שמשתלט על הניתוב.</td></tr>
+    <tr><td><b class="en">Route Redistribution</b></td><td>העברת מסלולים בין פרוטוקולים: למשל מסלולים סטטיים או OSPF מוכרזים ל־BGP, עם מסננים ומדדים.</td><td>בלי מסנן, קל להכריז החוצה רשתות פנימיות שלא התכוונתם.</td></tr>
+    <tr><td><b class="en">Routing Options</b></td><td>הגדרות ניתוב כלליות: עדיפויות (Preference) למקורות מסלול, התנהגות טבלת הניתוב ואפשרויות מתקדמות נוספות.</td><td>משנים רק כשמבינים איזה מסלול ינצח ולמה.</td></tr>
+    <tr><td><b class="en">Routing Monitor</b></td><td>ניטור הניתוב: צפייה בטבלת הניתוב הפעילה, מסלולים שנלמדו ומצב שכני פרוטוקולי הניתוב.</td><td>המקום לבדוק «למה התעבורה יוצאת דווקא מכאן» לפני שמשנים הגדרה.</td></tr>
+  </table>
+
+  <h3>הכנה לחסימת אתר — מה עושים ב־Device לפני החוק</h3>
+  <ol class="steps">
+    <li><h3>ודאו שהמחשב באמת עובר דרך ה־1570</h3>
+      <p>במחשב הריצו <code>ipconfig /all</code> ורשמו: <b>IPv4 Address</b>, <b>Physical Address</b> (MAC), <b>Default Gateway</b>, <b>DNS Servers</b>. ה־Gateway חייב להיות כתובת ה־LAN של ה־1570. אם ה־Gateway הוא נתב בזק והמחשב לא עובר דרך ה־1570 — שום חוק לא ישפיע עליו (ראו פרק Infinity / אין ניהול נתב).</p></li>
+    <li><h3>קבעו למחשב כתובת קבועה</h3>
+      <p>חוק לפי IP עובד רק אם ה־IP לא משתנה. הדרך הנקייה: <span class="path">Device &gt; Network &gt; Local Network</span> → הרשת הרלוונטית → DHCP → <span class="en">Reserve IP address for specific MAC</span> עם ה־MAC של המחשב. חלופות: Reservation בשרת DHCP אחר, או IP סטטי במחשב מחוץ לטווח ה־DHCP.</p></li>
+    <li><h3>גיבוי לפני שינוי</h3>
+      <p><span class="path">Device &gt; System &gt; System Operations &gt; Backup</span> ושמרו את הקובץ מחוץ למכשיר. אם המכשיר מחובר ל־Spark Management — יש גם גיבוי לענן.</p></li>
+  </ol>
+</section>
+
+<section id="access">
+  <div class="cathead"><div class="catnum">3</div><h2 class="sec">מדיניות גישה — חוקי Firewall וחסימת אתרים</h2><span class="enname">Access Policy</span></div>
+  <p class="secsub">זו הקטגוריה המרכזית: כאן מחליטים <b>מי</b> פונה <b>לאן</b>, <b>באיזה שירות או אתר</b>, ו<b>מה לעשות</b> עם זה. כאן חוסמים אתר למחשב ספציפי, כאן פותחים פורט לשרת (NAT), וכאן מגדירים HTTPS Inspection.</p>
+
+  <h3>כל פריט בתפריט Access Policy, לפי הסדר שבמכשיר</h3>
+  <p><b class="en">Firewall</b>:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Blade Control</b></td><td>הפעלה/כיבוי ומצב הבליידים של מדיניות הגישה: Firewall, Application Control ו־URL Filtering, ורמת המדיניות הכללית (Standard/Strict/Off). מנעול ליד בלייד = מנוהל מהענן.</td><td>בלי Application Control + URL Filtering דלוקים ומורשים, חסימת אתר לא תיאכף. Off = אין הגנה בכלל.</td></tr>
+    <tr><td><b class="en">Policy</b></td><td>רשימת החוקים עצמה: Outgoing access to the Internet (יציאה לאינטרנט, עם עמודת Application — כאן חוסמים אתר) ו־Incoming, internal and VPN traffic (כניסה, פנימי ו־VPN).</td><td>סדר החוקים קובע: ראשון שמתאים מנצח. חוק חסימה מעל חוק ההיתר הכללי.</td></tr>
+    <tr><td><b class="en">Servers</b></td><td>אשף הגדרת שרתים פנימיים החשופים החוצה: בוחרים סוג שרת (Web, דואר, מצלמות, אחר), כתובת ופורטים, והמכשיר יוצר אוטומטית חוקי גישה ו־NAT מתאימים.</td><td>הדרך הבטוחה לפתוח שירות: מגבילים Source לכתובות מוכרות. RDP/מצלמות לכל האינטרנט = הזמנה לתקיפה; עדיף VPN.</td></tr>
+    <tr><td><b class="en">NAT</b></td><td>תרגום כתובות: Hide NAT ביציאה לאינטרנט (כל הרשת בכתובת הציבורית של הקו), NAT סטטי לשרת, וכללי NAT ידניים מתקדמים.</td><td>ב־Double NAT מול נתב בזק, NAT כאן לבד לא פותח כניסה מבחוץ. לחסימת אתר יוצאת זה לא מפריע.</td></tr>
+    <tr><td><b class="en">SD-WAN</b></td><td>בחירת קו חכמה כשיש כמה חיבורי אינטרנט: ניתוב אפליקציות לפי ביצועים/עדיפות (למשל שיחות בקו היציב, הורדות בקו המהיר), עם בדיקת איכות קווים.</td><td>דורש רישיון SD-WAN וכמה קווים. עם קו אחד אין לזה משמעות.</td></tr>
+    <tr><td><b class="en">VoIP</b></td><td>טיפול בתעבורת טלפוניה: זיהוי SIP/H.323, פתיחת פורטי מדיה דינמיים (RTP) בצורה מבוקרת, ואשף טופולוגיות VoIP נפוצות מול מרכזייה מקומית או בענן.</td><td>שיחות חד־כיווניות/ניתוקים הם לרוב NAT/ALG. משנים כאן רק מול ספק הטלפוניה.</td></tr>
+    <tr><td><b class="en">Fast Accel</b></td><td>האצת תעבורה: Smart Accel מאיץ אפליקציות אמינות בעלות רוחב פס גבוה, ו־Bypass מעביר תעבורה מוגדרת בלי בדיקה מעמיקה לשיפור ביצועים.</td><td>Bypass = פחות בדיקה. רק לתעבורה מוכרת ובטוחה, עם תיעוד — לא כפתרון ל«איטי» בלי אבחון.</td></tr>
+    <tr><td><b class="en">IoT</b></td><td>IoT Protect: זיהוי מכשירי IoT ברשת (מצלמות, מדפסות, בקרים), סיווגם והגנה עליהם במדיניות ייעודית, עם ניטור מכשירים שהתגלו.</td><td>דורש רישיון. מצלמות IoT הן יעד תקיפה נפוץ — בידוד VLAN + IoT Protect הם שילוב נכון.</td></tr>
+  </table>
+  <p><b class="en">User Awareness</b>:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Blade Control</b></td><td>הפעלת זיהוי משתמשים: המכשיר מקשר כתובת IP למשתמש/קבוצת Active Directory (שאילתות AD, אימות בדפדפן, Identity Collector), כדי לכתוב חוקים לפי זהות ולא רק לפי IP.</td><td>בלי זה, Source בחוק הוא מחשב/רשת בלבד. עם זה, חוסמים לפי מחלקה/משתמש גם כשהוא עובר מחשב.</td></tr>
+  </table>
+  <p><b class="en">QoS</b> — איכות שירות:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Blade Control</b></td><td>הפעלת/כיבוי תעדוף רוחב הפס במכשיר ורוחב הפס הכולל של הקו שעליו מחשבים את התעדוף.</td><td>QoS בלי הגדרת רוחב קו נכונה מתעדף לפי מספרים דמיוניים.</td></tr>
+    <tr><td><b class="en">Policy</b></td><td>חוקי תעדוף: איזו אפליקציה/משתמש/רשת מקבלים עדיפות, מגבלת רוחב פס (Limit) או מינימום מובטח — למשל שיחות VoIP מעל הורדות.</td><td>תעדוף לא יוצר רוחב פס; הוא מחליט מי סובל כשאין מספיק.</td></tr>
+  </table>
+  <p><b class="en">SSL Inspection</b> — בדיקת תעבורה מוצפנת:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Policy</b></td><td>מדיניות פענוח HTTPS: למי ולמה מפענחים (Inspect) ולמי לא (Bypass), לפי מקור, יעד וקטגוריה, והפעלת הבדיקה עצמה.</td><td>דורש תעודת CA במחשבים. מפעילים כמדיניות מתוכננת, לא כצעד ראשון לחסימת אתר.</td></tr>
+    <tr><td><b class="en">Exceptions</b></td><td>חריגים שלא מפענחים: בנקים, שירותי בריאות, אפליקציות עם Certificate Pinning ויעדים רגישים — לפי דומיין/קטגוריה/מקור.</td><td>חריג רחב מדי מבטל את הבדיקה. חריג ממוקד ומתועד בלבד.</td></tr>
+    <tr><td><b class="en">Advanced</b></td><td>הגדרות מתקדמות של מנוע הבדיקה: תעודת ה־CA של המכשיר, טיפול בשגיאות תעודה, גרסאות TLS, ביצועים והתנהגות מול אתרים בעייתיים.</td><td>נוגעים רק באבחון תקלת Inspection ספציפית, עם לוג ביד.</td></tr>
+  </table>
+
+  <h3>המושגים: כל עמודה בחוק, בלי בלבול</h3>
+  <p>חוק (<span class="en">Rule</span>) הוא משפט אחד: <b>מי</b> פונה, <b>לאן</b>, <b>באיזה שירות/אתר</b>, ו<b>מה לעשות</b>. ה־1570 קורא חוקים מלמעלה למטה, והחוק הראשון שמתאים (<span class="en">First Match</span>) מנצח — הסדר חשוב לא פחות מהתוכן.</p>
+  <table>
+    <tr><th>עמודה</th><th>מה זה אומר</th><th>מה שמים בחסימת אתר למחשב אחד</th><th>טעות נפוצה</th></tr>
+    <tr><td><b class="en">Source</b><br>מקור</td><td>מי יוזם את החיבור: IP, אובייקט רשת, רשת, קבוצת משתמשים.</td><td>אובייקט המחשב: <code>PC-OFFICE-05 = 192.168.10.50</code></td><td><span class="en">Any</span> — ואז חסמתם לכולם.</td></tr>
+    <tr><td><b class="en">Destination</b><br>יעד</td><td>לאן החיבור הולך ברמת IP. לא שם אתר.</td><td><span class="en">Any</span> (ב־1570) או <span class="en">Internet</span> (ב־SmartConsole)</td><td>להקליד <code>youtube.com</code> כ־Destination, או לחסום IP אחד של אתר עם מאות כתובות מתחלפות.</td></tr>
+    <tr><td><b class="en">Application</b></td><td>מה התוכן: אתר, אפליקציה, קטגוריה, או שירות/פורט.</td><td><span class="en">Custom URL</span> עם הדומיין, או אפליקציה מובנית (YouTube) אם קיימת</td><td>לחסום שירות <span class="en">https</span> — חוסם את כל האינטרנט המוצפן.</td></tr>
+    <tr><td><b class="en">Action</b></td><td>מה לעשות בהתאמה.</td><td><span class="en">Block</span> או <span class="en">Block &amp; Inform</span></td><td><span class="en">Ask</span> — המשתמש מאשר לעצמו. זו לא חסימה.</td></tr>
+    <tr><td><b class="en">Log</b></td><td>האם לרשום בלוג.</td><td><span class="en">Log</span> — תמיד, לפחות בבדיקה</td><td>בלי לוג אי אפשר להוכיח שהחוק עובד.</td></tr>
+    <tr><td><b class="en">Position</b></td><td>מיקום ברשימה, נבדק מלמעלה למטה.</td><td>מעל חוק ההיתר הכללי ליציאה לאינטרנט</td><td>חוק חסימה מתחת לחוק היתר רחב = לעולם לא ייתפס.</td></tr>
+  </table>
+  <div class="alert info"><b>כלל אצבע:</b> קראו חוק כמשפט: «<b>מ־</b>Source <b>אל</b> Destination, <b>בשימוש</b> Application — <b>בצע</b> Action ו<b>רשום</b> Log». אם המשפט לא הגיוני בעברית, החוק כנראה שגוי. בנוסף, ב־1570 יש מדיניות ברירת מחדל (<span class="en">Standard</span> בדרך כלל) שמייצרת חוקים אוטומטיים, וחוקים ידניים הם חריגים מעליה — חוק החסימה חייב לשבת מעל חוק ההיתר.</div>
+
+  <h3>בונה חוק: מלאו וקבלו את החוק המדויק</h3>
   <div class="builder">
     <h3>פרטי החסימה</h3>
     <div class="fields">
@@ -259,7 +355,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
         </select></div>
       <div><label for="f-iface">ממשק ניהול<small>איפה אתם עורכים את החוק</small></label>
         <select id="f-iface">
-          <option value="webui" selected>1470 — WebUI מקומי</option>
+          <option value="webui" selected>1570 — WebUI מקומי</option>
           <option value="infinity">Infinity Portal — Spark Management</option>
           <option value="smart">SmartConsole (ניהול מרכזי)</option>
           <option value="harmony">Infinity Portal — Harmony Connect</option>
@@ -271,468 +367,514 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:v
       <span id="copy-msg" role="status" style="align-self:center;color:var(--gr);font-weight:700"></span>
     </div>
   </div>
-</section>
 
-<section id="prep">
-  <h2 class="sec">3 · הכנה: חמש דקות שחוסכות שעה של תקלות</h2>
-  <p class="secsub">רוב חסימות האתר ש«לא עובדות» נכשלות לא בחוק עצמו, אלא בהכנה: כתובת IP שהשתנתה, מחשב שעוקף את ה־1470, או רישיון כבוי.</p>
+  <h3>חסימת אתר למחשב ספציפי ב־1570 — צעד אחר צעד</h3>
+  <p>לפני החוק: כתובת קבועה למחשב (קטגוריה 2, Device), ובדיקת בליידים ורישיון (<span class="path">Access Policy &gt; Firewall &gt; Blade Control</span> + <span class="path">Home &gt; License</span>: Application Control ו־URL Filtering פעילים, מנוי בתוקף, והמכשיר מחובר לאינטרנט לעדכון חתימות וקטגוריות מהענן של Check Point).</p>
 
-  <ol class="steps">
-    <li><h3>זהו את המחשב בוודאות</h3>
-      <p>במחשב עצמו הריצו <code>ipconfig /all</code> ורשמו: <b>IPv4 Address</b>, <b>Physical Address</b> (MAC), <b>Default Gateway</b> ו־<b>DNS Servers</b>. ה־Default Gateway חייב להיות ה־1470 (או נתב שמעביר דרכו את כל התעבורה). אם ה־Gateway הוא נתב בזק והמחשב לא עובר דרך ה־1470 — שום חוק ב־1470 לא ישפיע עליו. ראו פרק 7.</p></li>
-    <li><h3>קבעו למחשב כתובת קבועה</h3>
-      <p>חוק לפי IP עובד רק אם ה־IP לא משתנה. שלוש אפשרויות, מהטובה לפחות:</p>
-      <ul>
-        <li><b>DHCP Reservation ב־1470</b> — באובייקט המחשב מסמנים <span class="en">Reserve IP address for this MAC</span> (אם ה־1470 הוא שרת ה־DHCP). זו הדרך הנקייה.</li>
-        <li><b>Reservation בשרת DHCP אחר</b> (Windows Server / נתב) — לפי MAC.</li>
-        <li><b>IP סטטי במחשב</b> — עובד, אבל חייב להיות מחוץ לטווח ה־DHCP כדי למנוע כפילות.</li>
-      </ul></li>
-    <li><h3>בדקו שהבליידים פעילים ומורשים</h3>
-      <p>חסימת אתר דורשת <span class="en">Application Control</span> ו־<span class="en">URL Filtering</span> פעילים, עם רישיון/מנוי בתוקף וחיבור אינטרנט מה־1470 לענן של Check Point (לעדכון חתימות וקטגוריות). ב־WebUI: <span class="path">Access Policy &gt; Blade Control</span> ובדקו גם <span class="path">Home &gt; Licenses</span>. אם המנוי פג — חוקי URL עלולים לא להיאכף, וזה בדיוק מה שקורה בהרבה מכשירי 1470 ותיקים.</p></li>
-    <li><h3>גיבוי וצילום מצב לפני שינוי</h3>
-      <p>לפני שנוגעים: <span class="path">Device &gt; System Operations &gt; Backup</span> (או גיבוי לענן אם מחובר ל־Spark Management), וצילום מסך של רשימת החוקים הקיימת. ככה אפשר לחזור אחורה בדקה אם משהו נשבר.</p></li>
-    <li><h3>החליטו מה בדיוק חוסמים</h3>
-      <ul>
-        <li>דומיין אחד (<code>youtube.com</code>) או גם תתי־דומיינים (<code>m.youtube.com</code>, <code>music.youtube.com</code>)?</li>
-        <li>האם יש אפליקציה מובנית במאגר (YouTube, Facebook, TikTok)? אם כן — עדיף אותה, היא תופסת גם תעבורת אפליקציה.</li>
-        <li>חסימה מלאה או רק בשעות עבודה? ב־1470 אפשר להגביל חוק לשעות (<span class="en">Time</span>).</li>
-        <li>הודעה למשתמש או חסימה שקטה?</li>
-      </ul></li>
-  </ol>
-</section>
+  <p><b>שלב א׳ — אובייקט המחשב (ה־Source)</b> נוצר בקטגוריה 6: <span class="path">Users and Objects &gt; Network Resources &gt; Network Objects &gt; New</span>, סוג Single IP, שם <code>PC-OFFICE-05</code>, כתובת <code>192.168.10.50</code>, הערה מי המשתמש ומי ביקש. קיצור: מ־<span class="path">Home &gt; Assets</span> שומרים את המחשב כאובייקט וה־MAC מתמלא לבד.</p>
+  <p><b>שלב ב׳ — הגדרת האתר (ה־Application)</b> גם בקטגוריה 6: <span class="path">Users and Objects &gt; Network Resources &gt; Applications and URLs</span>. קודם מחפשים אפליקציה מובנית (YouTube, Facebook, TikTok) — עדיפה, תופסת גם תעבורת אפליקציה. אין? יוצרים <span class="en">Custom URL</span> עם הדומיין בלי <code>https://</code>: <code>youtube.com</code>, וכדי לתפוס תתי־דומיינים מוסיפים <code>*.youtube.com</code> אם הממשק מאפשר, או <span class="en">Custom Application</span> עם המחרוזת המלאה <code>youtube.com</code>. לקבוצת אתרים בונים <span class="en">Custom Application Group</span>, למשל <code>Blocked-Sites-Office</code>; ולחסימת תחום שלם בוחרים קטגוריה מובנית (Gambling, Social Networking, Streaming Media).</p>
+  <div class="alert"><b>זהירות עם מחרוזת חלקית:</b> <code>youtube</code> לבדו יתפוס גם אתרים לגיטימיים שמכילים את המילה בכתובת. תמיד דומיין מלא: <code>youtube.com</code>.</div>
 
-<section id="webui">
-  <h2 class="sec">4 · חסימת אתר למחשב ספציפי ב־1470 — WebUI מקומי, צעד אחר צעד</h2>
-  <p class="secsub">זה המסלול כשה־1470 מנוהל מקומית (<span class="en">Locally Managed</span>) או מחובר ל־Spark Management אבל ה־Access Policy לא נעול מהענן. נכנסים בדפדפן לכתובת הניהול של המכשיר (בדרך כלל ה־Default Gateway של הרשת, או <code>https://my.firewall</code> מתוך הרשת הפנימית).</p>
-
-  <h3>שלב א׳ — יצירת אובייקט המחשב (ה־Source)</h3>
-  <ol class="steps">
-    <li><h3>פתחו את רשימת האובייקטים</h3>
-      <p><span class="path">Users &amp; Objects &gt; Network Objects</span> ולחצו <b>New</b>.</p></li>
-    <li><h3>בחרו סוג Single IP</h3>
-      <p>שם: <code>PC-OFFICE-05</code> (בלי רווחים). כתובת: <code>192.168.10.50</code>. הוסיפו הערה: מי המשתמש, איפה המחשב, ומי ביקש את החסימה — בעוד חצי שנה תודו לעצמכם.</p></li>
-    <li><h3>קשרו ל־MAC ושמרו כתובת</h3>
-      <p>אם ה־1470 מחלק DHCP: סמנו <span class="en">Reserve IP</span> והזינו את ה־MAC של המחשב. מעכשיו המחשב תמיד יקבל את אותה כתובת, והחוק לא «יישבר» אחרי שבוע.</p></li>
-    <li><h3>Apply / Save</h3><p>ודאו שהאובייקט מופיע ברשימה.</p></li>
-  </ol>
-  <p><b>קיצור דרך:</b> ב־<span class="path">Logs &amp; Monitoring &gt; Active Devices</span> (או <span class="en">Assets</span> בגרסאות חדשות יותר) אפשר למצוא את המחשב לפי שם/IP/MAC ולשמור אותו כאובייקט — ה־MAC מתמלא אוטומטית.</p>
-
-  <h3>שלב ב׳ — הגדרת האתר (ה־Application)</h3>
-  <ol class="steps">
-    <li><h3>חפשו קודם אפליקציה מובנית</h3>
-      <p><span class="path">Users &amp; Objects &gt; Applications &amp; URLs</span> וחפשו את שם האתר (YouTube, Facebook, WhatsApp Web…). אם קיים — השתמשו בו ודלגו לשלב ג׳. אפליקציה מובנית מזהה גם תעבורה שאינה רק דומיין אחד.</p></li>
-    <li><h3>אם אין — צרו Custom URL</h3>
-      <p><span class="path">New &gt; Custom URL</span> והזינו את הדומיין <b>בלי</b> <code>https://</code> ובלי נתיב: <code>youtube.com</code>. כדי לתפוס גם תתי־דומיינים הוסיפו גם <code>*.youtube.com</code> אם הממשק מאפשר, או צרו <span class="en">Custom Application</span> עם המחרוזת <code>youtube.com</code> — מחרוזת חלקית תופסת כל כתובת שמכילה אותה.</p>
-      <div class="alert"><b>זהירות עם מחרוזת חלקית:</b> <code>youtube</code> לבדו יתפוס גם אתרים לגיטימיים שמכילים את המילה בכתובת. כתבו תמיד דומיין מלא: <code>youtube.com</code>.</div></li>
-    <li><h3>לקטגוריה שלמה</h3>
-      <p>אם הבקשה היא «לחסום הימורים» ולא אתר אחד — בחרו את הקטגוריה <span class="en">Gambling</span> מרשימת הקטגוריות. אפשר גם לבנות <span class="en">Custom Application Group</span> שמאגד כמה אתרים וקטגוריות תחת שם אחד, למשל <code>Blocked-Sites-Office</code>.</p></li>
-  </ol>
-
-  <h3>שלב ג׳ — בניית החוק</h3>
+  <p><b>שלב ג׳ — החוק עצמו, כאן ב־Access Policy:</b></p>
   <ol class="steps">
     <li><h3>עברו לחוקי היציאה לאינטרנט</h3>
-      <p><span class="path">Access Policy &gt; Firewall &gt; Policy</span> ובחרו את החלק <b class="en">Outgoing access to the Internet</b>.</p></li>
-    <li><h3>הוסיפו חוק חדש במיקום הנכון</h3>
-      <p>לחצו <b>New</b> ובחרו מיקום <b>מעל</b> החוק הכללי שמתיר יציאה לאינטרנט (<span class="en">Above</span> החוק הרלוונטי, או גררו את החוק החדש למעלה אחרי היצירה). חוק חסימה מתחת לחוק היתר = לא עובד.</p></li>
+      <p><span class="path">Access Policy &gt; Firewall &gt; Policy</span> ובחרו <b class="en">Outgoing access to the Internet</b>. לא החלק של Incoming/internal/VPN.</p></li>
+    <li><h3>חוק חדש במיקום הנכון</h3>
+      <p><b>New</b>, במיקום <b>מעל</b> החוק הכללי שמתיר יציאה לאינטרנט (או גררו למעלה אחרי היצירה).</p></li>
     <li><h3>מלאו את העמודות</h3>
       <table>
         <tr><th>שדה</th><th>ערך</th><th>למה</th></tr>
-        <tr><td><b class="en">Name</b></td><td><code>Block-Youtube-PC-OFFICE-05</code></td><td>שם שמסביר את עצמו בלוג ובחיפוש</td></tr>
-        <tr><td><b class="en">Source</b></td><td><code>PC-OFFICE-05</code></td><td>רק המחשב הזה. לא Any, לא כל הרשת</td></tr>
-        <tr><td><b class="en">Destination</b></td><td><span class="en">Any</span></td><td>האתר מוגדר בעמודה הבאה; היעד ברמת IP הוא האינטרנט כולו</td></tr>
-        <tr><td><b class="en">Application</b></td><td><code>youtube.com</code> (Custom URL) או האפליקציה המובנית</td><td>זה מה שנחסם בפועל</td></tr>
-        <tr><td><b class="en">Service</b></td><td><span class="en">Any</span> (ברירת מחדל)</td><td>לא לצמצם ל־https בלבד בלי סיבה</td></tr>
-        <tr><td><b class="en">Action</b></td><td><span class="en">Block &amp; Inform</span> או <span class="en">Block</span></td><td>עם הודעה המשתמש מבין שזו מדיניות, לא תקלה</td></tr>
-        <tr><td><b class="en">Log</b></td><td><span class="en">Log</span></td><td>לאימות ולמעקב</td></tr>
-        <tr><td><b class="en">Comment</b></td><td>«נחסם לבקשת מנהל, תאריך, מספר פנייה»</td><td>תיעוד בתוך החוק עצמו</td></tr>
+        <tr><td><b class="en">Name</b></td><td><code>Block-Youtube-PC-OFFICE-05</code></td><td>שם שמסביר את עצמו בלוג</td></tr>
+        <tr><td><b class="en">Source</b></td><td><code>PC-OFFICE-05</code></td><td>רק המחשב הזה</td></tr>
+        <tr><td><b class="en">Destination</b></td><td><span class="en">Any</span></td><td>האתר מוגדר בעמודה הבאה</td></tr>
+        <tr><td><b class="en">Application</b></td><td><code>youtube.com</code> או האפליקציה המובנית</td><td>זה מה שנחסם בפועל</td></tr>
+        <tr><td><b class="en">Service</b></td><td><span class="en">Any</span></td><td>לא לצמצם ל־https בלי סיבה</td></tr>
+        <tr><td><b class="en">Action</b></td><td><span class="en">Block &amp; Inform</span> או <span class="en">Block</span></td><td>עם הודעה המשתמש מבין שזו מדיניות</td></tr>
+        <tr><td><b class="en">Log</b></td><td><span class="en">Log</span></td><td>לאימות</td></tr>
+        <tr><td><b class="en">Time / Comment</b></td><td>הגבלת שעות אם צריך; הערה: מי ביקש, תאריך, מספר פנייה</td><td>תיעוד בתוך החוק</td></tr>
       </table></li>
-    <li><h3>Apply ושמירה</h3>
-      <p>ב־1470 מקומי אין Publish/Install כמו ב־SmartConsole — <b>Apply</b> מפעיל את החוק מיד על המכשיר.</p></li>
-    <li><h3>בדקו מהמחשב עצמו</h3>
-      <p>מהמחשב החסום: פתחו דפדפן במצב פרטי, נסו <code>https://www.youtube.com</code> וגם <code>https://m.youtube.com</code>. אחר כך בדקו שמחשב אחר באותה רשת כן נכנס — כדי לוודא שחסמתם רק את מי שהתכוונתם. פירוט מלא בפרק 9.</p></li>
+    <li><h3>Apply</h3>
+      <p>בניהול מקומי אין Publish/Install כמו ב־SmartConsole — <b>Apply</b> מפעיל מיד. אם המכשיר מנוהל מהענן/מרכזית, עורכים שם (פרק Infinity).</p></li>
+    <li><h3>בדקו</h3>
+      <p>מהמחשב החסום במצב פרטי: <code>https://www.youtube.com</code> וגם <code>https://m.youtube.com</code> — לא נפתח. ממחשב אחר — נפתח. ובלוג יש אירוע Block (קטגוריה 7).</p></li>
   </ol>
 
-  <div class="alert info"><b>החוק לא תופס?</b> שלושת החשודים הראשונים: (1) החוק מתחת לחוק היתר, (2) ה־IP של המחשב שונה מהאובייקט, (3) המחשב לא עובר דרך ה־1470. רשימת בדיקה מלאה בפרק 10.</div>
-</section>
+  <h3>NAT ופתיחת פורטים — בקצרה ובזהירות</h3>
+  <ul>
+    <li><b>Hide NAT</b> ביציאה לאינטרנט: כל הרשת הפנימית יוצאת בכתובת הציבורית של הקו. ברירת מחדל, לא נוגעים בלי סיבה.</li>
+    <li><b>Port Forwarding / Server Access</b>: חיבור נכנס מהאינטרנט לפורט מסוים מועבר לשרת/מצלמה פנימיים. מגדירים: פורט חיצוני, כתובת פנימית, פורט פנימי, ו<b>מגבילים Source</b> לכתובות מוכרות ככל האפשר. פתיחת RDP/מצלמות לכל האינטרנט היא הזמנה לתקיפה — עדיף VPN (קטגוריה 5).</li>
+    <li>אם נתב בזק מקדימה ב־Double NAT, פתיחת פורט ב־1570 לבד לא תספיק — צריך גם הפניה בנתב או Bridge. לחסימת אתר יוצאת זה לא מפריע.</li>
+  </ul>
 
-<section id="infinity">
-  <h2 class="sec">5 · Infinity Portal: אותו חוק, מהענן</h2>
-  <p class="secsub">«Infinity» הוא לא מוצר אחד. בתוך <span class="en">Infinity Portal</span> יש כמה אפליקציות שונות, ול־1470 רלוונטית בעיקר אחת: <span class="en">Spark Management</span> (היורש של SMP). חשוב להבין איזו אפליקציה פתוחה אצלכם, כי ה־Source/Destination מתנהגים אחרת בכל אחת.</p>
-
-  <table>
-    <tr><th>אפליקציה בפורטל</th><th>מה היא מנהלת</th><th>רלוונטי ל־1470?</th><th>איפה האתר בחוק</th></tr>
-    <tr><td><b class="en">Spark Management</b></td><td>מכשירי Spark/SMB בענן: Plans, Gateways, בליידים, Access Policy, לוגים, גיבוי, קושחה</td><td><b>כן</b> — אם המכשיר חובר ל־Cloud Services ונמצא בחשבון שלכם</td><td>עמודת <span class="en">Application</span>, כמו ב־WebUI. Destination = Any</td></tr>
-    <tr><td><b class="en">Smart-1 Cloud</b></td><td>שרת ניהול מרכזי בענן, מנוהל ב־SmartConsole</td><td>אפשרי למכשירים מנוהלים מרכזית, ברישיון נפרד</td><td><span class="en">Services &amp; Applications</span>. Destination = Internet</td></tr>
-    <tr><td><b class="en">Harmony Connect</b></td><td>אבטחת אינטרנט בענן (SASE): הסניף מתחבר במנהרה לענן Check Point</td><td>לא מנהל את ה־1470 עצמו; מחליף את נקודת האכיפה</td><td><b>Destination</b> הוא אובייקט האתר/הקטגוריה</td></tr>
-    <tr><td><b class="en">Harmony Endpoint / Browser</b></td><td>הגנה על המחשב/הדפדפן עצמו</td><td>חלופה כשאין שליטה ברשת</td><td>Destination = URL/דומיין/קטגוריה, Source = משתמש/קבוצה</td></tr>
-  </table>
-
-  <h3>איך בונים את החוק ב־Spark Management</h3>
-  <ol class="steps">
-    <li><h3>היכנסו לחשבון הנכון</h3>
-      <p><code>portal.checkpoint.com</code> → תפריט → <span class="path">Quantum &gt; Spark Management</span>. אם אתם ספק שירות (MSP) עם כמה לקוחות — ודאו שאתם ב־<span class="en">Tenant</span> של הלקוח הנכון. חצי מהמקרים של «המכשיר לא מופיע» הם פשוט חשבון/טננט לא נכון.</p></li>
-    <li><h3>מצאו את המכשיר ובדקו שהוא מחובר</h3>
-      <p><span class="path">Gateways</span> → חפשו את ה־1470 לפי שם/מספר סידורי. בדקו סטטוס חיבור ומתי נראה לאחרונה (<span class="en">Last Seen</span>). מכשיר מנותק לא יקבל שינוי מדיניות עד שיתחבר מחדש.</p></li>
-    <li><h3>הבינו Plan מול Gateway — איפה עורכים?</h3>
-      <p>ב־Spark Management ההגדרות יושבות ב־<span class="en">Plan</span> (תבנית שחלה על הרבה מכשירים) ואפשר לדרוס אותן למכשיר בודד (<span class="en">Gateway Override / Unlock from Plan</span>).</p>
-      <ul>
-        <li>חסימה ללקוח אחד / מכשיר אחד → ערכו ב־<b>Gateway</b> עם דריסה מקומית, לא ב־Plan המשותף.</li>
-        <li>חסימה לכל הלקוחות באותו Plan → ערכו ב־<b>Plan</b>, בזהירות: זה יחול על כולם.</li>
-      </ul></li>
-    <li><h3>בדקו מי מנהל את ה־Access Policy: ענן או מקומי</h3>
-      <p>לכל נושא הגדרות יש מתג <span class="en">Manage in SMP</span>:</p>
-      <ul>
-        <li><b>ON</b> — הענן מנהל, ה־WebUI המקומי נעול לאותו נושא. עורכים רק בפורטל.</li>
-        <li><b>OFF</b> — הניהול מקומי ב־WebUI של ה־1470 (פרק 4), והפורטל משמש ללוגים/גיבוי/ניטור.</li>
-      </ul>
-      <p>אם ערכתם במקום הלא נכון, השינוי יידרס בסנכרון הבא. זה מקור קלאסי ל«החוק נעלם».</p></li>
-    <li><h3>בנו את החוק</h3>
-      <p>בתוך ה־Gateway (או ה־Plan): <span class="path">Software Blades &gt; Access Policy</span> → חוקי <b class="en">Outgoing</b> → <b>New Rule</b> מעל חוק ההיתר הכללי, עם אותם ערכים בדיוק כמו בפרק 4: Source = אובייקט המחשב, Destination = Any, Application = האתר, Action = Block / Block &amp; Inform, Log = Log.</p>
-      <p>אובייקטים (מחשב, Custom URL) יוצרים באותו הקשר של ה־Gateway/Plan — שימו לב שאובייקט שנוצר ב־Plan אחד לא בהכרח קיים ב־Plan אחר.</p></li>
-    <li><h3>שמרו וודאו שהמכשיר קיבל את השינוי</h3>
-      <p>אחרי <b>Save/Apply</b> בפורטל, המכשיר מושך את ההגדרות בסנכרון. בדקו ב־Gateway שהסטטוס תקין ואין שגיאת סנכרון, ואז בדקו מהמחשב החסום ובלוגים בפורטל.</p></li>
-  </ol>
-
-  <div class="alert"><b>מגבלת 1470 בפורטל:</b> מכשירי 1400 ותיקים חוברו בעבר ל־SMP הישן שעבר ל־Infinity Portal, אבל הדגם בסוף תמיכה. ייתכן שתראו את המכשיר ולוגים, אבל יכולות חדשות (חלק מה־Access Policy המתקדם, SD-WAN, אובייקטים מרובים בחוק) דורשות קושחה R81.10.10+ שקיימת רק ב־1500 ומעלה. אם אפשרות מסוימת לא מופיעה — זו כנראה מגבלת דגם/קושחה, לא טעות שלכם.</div>
-
-  <h3>Harmony Connect — כשאין מכשיר ברשת בכלל</h3>
-  <p>אם האתר מחובר ל־<span class="en">Harmony Connect</span>, התעבורה יוצאת במנהרה לענן Check Point ושם נאכפת המדיניות. כאן מבנה החוק שונה:</p>
-  <ol class="steps">
-    <li><h3>נתיב</h3><p><span class="path">Infinity Portal &gt; Harmony Connect &gt; Policy &gt; Internet Access</span></p></li>
-    <li><h3>חוק חדש מעל חוק ה־Allow הכללי</h3>
-      <p><b>Action</b> = Block · <b>Name</b> = שם ברור · <b>Source</b> = המשתמש/הקבוצה/האתר (Site) שעליו חל החוק · <b>Destination</b> = אובייקט האתר, הקטגוריה או ה־URL שרוצים לחסום (יוצרים ב־<span class="en">Manage Objects</span>).</p>
-      <p>שימו לב: כאן ה־Source הוא בדרך כלל <b>משתמש/קבוצה/סניף</b>, לא מחשב בודד לפי IP פנימי — כי הענן לא רואה את ה־LAN שלכם באותה צורה. לחסימת מחשב אחד ספציפי, ניהול מקומי ב־1470 או Endpoint מתאימים יותר.</p></li>
-    <li><h3>Install Policy</h3><p>השינויים חלים רק אחרי לחיצה על <b class="en">Install Policy</b> (פרסום לענן). בלי זה החוק קיים במסך אבל לא נאכף.</p></li>
-  </ol>
-</section>
-
-<section id="smartconsole">
-  <h2 class="sec">6 · ניהול מרכזי ב־SmartConsole (כשה־1470 לא מנוהל מקומית)</h2>
-  <p class="secsub">אם ה־1470 מוגדר <span class="en">Centrally Managed</span>, ה־WebUI המקומי לא ייתן לערוך מדיניות אבטחה — היא מגיעה משרת ניהול (<span class="en">Security Management Server</span> / Smart-1 / Smart-1 Cloud) דרך SmartConsole. ככה בונים שם את אותו חוק:</p>
-  <ol class="steps">
-    <li><h3>אובייקט המחשב</h3>
-      <p><span class="path">Object Explorer &gt; New &gt; Host</span> — שם <code>PC-OFFICE-05</code>, כתובת <code>192.168.10.50</code>.</p></li>
-    <li><h3>אובייקט האתר</h3>
-      <p><span class="path">Object Explorer &gt; New &gt; Custom Application/Site</span> — שם <code>Site-Youtube</code>, וב־<span class="en">URL List</span> הוסיפו <code>youtube.com</code> ו־<code>*.youtube.com</code> בלי <code>https://</code>. אם יש אפליקציה מובנית — השתמשו בה במקום.</p></li>
-    <li><h3>ודאו שהבליידים פעילים על ה־Gateway</h3>
-      <p>ב־<span class="path">Gateways &amp; Servers</span> פתחו את ה־1470 ובדקו ש־<span class="en">Application Control</span> ו־<span class="en">URL Filtering</span> מסומנים. בלי זה החוק לא ייאכף.</p></li>
-    <li><h3>החוק עצמו</h3>
-      <p><span class="path">Security Policies &gt; Access Control &gt; Policy</span> — בשכבה (<span class="en">Layer</span>) שבה מופעל URL Filtering, הוסיפו חוק מעל חוק ההיתר הכללי:</p>
-      <table>
-        <tr><th>Name</th><th>Source</th><th>Destination</th><th>Services &amp; Applications</th><th>Action</th><th>Track</th><th>Install On</th></tr>
-        <tr><td>Block-Youtube-PC05</td><td>PC-OFFICE-05</td><td>Internet</td><td>Site-Youtube</td><td>Drop / Block + UserCheck</td><td>Log</td><td>ה־1470 (Policy Targets)</td></tr>
-      </table>
-      <p>המלצת Check Point: לא לערבב Application Control ו־URL Filtering באותו חוק — חוק נפרד לכל אחד, כדי שההתאמה תהיה צפויה.</p></li>
-    <li><h3>Publish ואז Install Policy — שני שלבים נפרדים</h3>
-      <p><b>Publish</b> שומר את השינוי בשרת הניהול. <b>Install Policy</b> דוחף אותו ל־1470. מי שעשה רק Publish ולא Install — החוק לא קיים על המכשיר. זו אחת התקלות הנפוצות ביותר.</p></li>
-    <li><h3>אמתו</h3><p>בדיקה מהמחשב + לוג ב־<span class="path">Logs &amp; Monitor</span> עם סינון לפי IP המקור ושם החוק.</p></li>
-  </ol>
-</section>
-
-<section id="norouter">
-  <h2 class="sec">7 · «אין ניהול נתב»: כל התרחישים ומה עושים בכל אחד</h2>
-  <p class="secsub">המשפט הזה יכול לומר ארבעה דברים שונים לגמרי. זהו קודם באיזה תרחיש אתם — הפתרון שונה בכל אחד.</p>
-
-  <div class="topo">
-    <div class="card">
-      <h3>תרחיש א׳ — הנתב של בזק מקדימה, ה־1470 מאחוריו, המחשבים מאחורי ה־1470</h3>
-      <div class="chain">PC → <span class="good">Check Point 1470</span> → Bezeq Router → Internet</div>
-      <p><b>זה תקין.</b> לא צריך ניהול לנתב בזק כדי לחסום אתר ביציאה: החסימה נעשית ב־1470 כשהתעבורה עוברת דרכו. Double NAT עלול להפריע לדברים אחרים (VPN נכנס, פתיחת פורטים), אבל לא לחסימת אתר יוצאת. ודאו רק שה־Default Gateway של המחשב הוא ה־1470.</p>
-    </div>
-    <div class="card">
-      <h3>תרחיש ב׳ — המחשב מחובר לנתב בזק ועוקף את ה־1470</h3>
-      <div class="chain">PC → Bezeq Router → Internet<br><span class="bad">Check Point 1470 — לא במסלול</span></div>
-      <p><b>שום חוק לא יעזור.</b> אם המחשב ב־Wi-Fi של נתב בזק או מחובר ישירות אליו, התעבורה לא עוברת ב־1470. הפתרון הוא טופולוגי: לחבר את המחשב/הרשת מאחורי ה־1470, לכבות Wi-Fi בנתב או להפוך אותו ל־Bridge/מודם בלבד (בתיאום עם מי שמנהל את הקו), ורק אז החוק יתפוס.</p>
-    </div>
-    <div class="card">
-      <h3>תרחיש ג׳ — ה־1470 לא מופיע ב־Infinity Portal</h3>
-      <div class="chain">Infinity Portal → <span class="bad">Gateway not found</span></div>
-      <p>בדקו לפי הסדר:</p>
-      <ul>
-        <li>חשבון/Tenant נכון בפורטל? הרשאות לאפליקציית Spark Management?</li>
-        <li>המכשיר בכלל חובר אי־פעם ל־Cloud Services? ב־WebUI המקומי: <span class="path">Home &gt; Cloud Services</span> — סטטוס חיבור, רישום, שגיאות.</li>
-        <li>יש למכשיר אינטרנט, DNS ו־NTP תקינים? בלי DNS/שעה נכונה, חיבור לענן נכשל.</li>
-        <li>המכשיר שייך לחשבון של ספק/אינטגרטור אחר (למשל מי שהתקין)? אז צריך שיעבירו בעלות/גישה — לא פותחים חשבון חדש ומצפים שהמכשיר יקפוץ.</li>
-        <li>המכשיר מנוהל מרכזית ב־SmartConsole? אז הוא לא אמור להיות מנוהל מ־Spark Management — עורכים ב־SmartConsole (פרק 6).</li>
-      </ul>
-      <p><b>לא</b> עושים Factory Reset כדי «לחבר מחדש» בלי גיבוי ותוכנית — מאבדים את כל ההגדרות, ה־VPN והחוקים.</p>
-    </div>
-    <div class="card">
-      <h3>תרחיש ד׳ — אין סיסמת ניהול / אין גישה בכלל ל־1470</h3>
-      <div class="chain">WebUI → <span class="bad">Login failed</span></div>
-      <p>בלי גישת מנהל אי אפשר לשנות מדיניות על המכשיר, וזו בכוונה. האפשרויות הלגיטימיות:</p>
-      <ul>
-        <li>לפנות לבעל המכשיר/הספק שמנהל אותו ולבקש שיבצע את החסימה או ייתן גישה מוגבלת.</li>
-        <li>אם המכשיר שלכם ואיבדתם סיסמה — תהליך שחזור/איפוס לפי תיעוד Check Point, עם גיבוי וחלון תחזוקה. זה מוחק הגדרות.</li>
-        <li>פתרון זמני על המחשב עצמו (למטה) — רק כגישור, לא כתחליף.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3>פתרונות זמניים על המחשב עצמו — ומה המגבלות שלהם</h3>
-  <table>
-    <tr><th>שיטה</th><th>איך</th><th>מגבלה</th></tr>
-    <tr><td><b>קובץ Hosts</b></td><td>ב־<code>C:\Windows\System32\drivers\etc\hosts</code> מוסיפים <code>127.0.0.1 youtube.com</code> וגם <code>www.youtube.com</code> (דורש הרשאות מנהל), ואז <code>ipconfig /flushdns</code></td><td>עובד רק על המחשב הזה, רק לדומיינים שכתבתם, ומשתמש עם הרשאות יכול למחוק. דפדפן עם DNS-over-HTTPS עלול לעקוף.</td></tr>
-    <tr><td><b>DNS מסנן</b></td><td>להפנות את המחשב ל־DNS עם סינון קטגוריות, או DNS פנימי עם רשימת חסימה</td><td>משתמש יכול להחליף DNS או להשתמש ב־DoH. לא חוסם גישה ישירה ב־IP.</td></tr>
-    <tr><td><b>Windows Firewall</b></td><td>חוק Outbound שחוסם טווחי IP של האתר</td><td>לאתרים גדולים יש טווחים עצומים ומשתנים; תחזוקה כמעט בלתי אפשרית וסיכון לחסום שירותים אחרים על אותה תשתית (למשל Google).</td></tr>
-    <tr><td><b>מדיניות דפדפן / Endpoint</b></td><td>Chrome/Edge Policy או Harmony Endpoint/Browser מה־Infinity Portal</td><td>הפתרון הנקי כשאין שליטה ברשת: נאכף על המחשב/המשתמש עצמו, מנוהל מרכזית, עם לוגים.</td></tr>
-  </table>
-  <p><b>השורה התחתונה:</b> חסימה אמיתית ומתועדת נעשית בנקודת האכיפה שהתעבורה עוברת דרכה — ה־1470, הענן (Harmony Connect) או המחשב עצמו (Endpoint). אם אף אחת מהן לא בשליטתכם, צריך לקבל גישה מאחת מהן; אין קסם מהצד.</p>
-</section>
-
-<section id="https">
-  <h2 class="sec">8 · HTTPS: מה ה־1470 רואה ומה לא</h2>
-  <p class="secsub">כמעט כל האתרים היום מוצפנים. חשוב לדעת מה אפשר לחסום בלי לפתוח את ההצפנה, ומתי חייבים <span class="en">HTTPS Inspection</span>.</p>
+  <h3>HTTPS: מה ה־1570 רואה ומה לא</h3>
   <div class="grid">
     <div class="card"><h3>בלי HTTPS Inspection</h3>
       <ul>
-        <li>המכשיר רואה את <b>שם הדומיין</b> (SNI / תעודת השרת), לא את הנתיב המלא.</li>
-        <li>אפשר לחסום <b>אתר שלם</b>: <code>youtube.com</code> — כן.</li>
-        <li>אי אפשר לחסום רק עמוד אחד בתוך אתר: <code>youtube.com/watch?v=...</code> — לא.</li>
-        <li>הודעת חסימה (<span class="en">Block &amp; Inform / UserCheck</span>) עלולה לא להופיע ב־HTTPS — המשתמש יראה שגיאת חיבור במקום הודעה מסודרת. החסימה עצמה עדיין עובדת.</li>
+        <li>המכשיר רואה <b>שם דומיין</b> (SNI/תעודה), לא נתיב מלא.</li>
+        <li>חסימת <b>אתר שלם</b> (<code>youtube.com</code>) — כן. עמוד אחד בתוך אתר — לא.</li>
+        <li>הודעת Block &amp; Inform עלולה לא להופיע ב־HTTPS; המשתמש יראה שגיאת חיבור. החסימה עובדת.</li>
       </ul></div>
     <div class="card"><h3>עם HTTPS Inspection</h3>
       <ul>
-        <li>המכשיר מפענח ובודק את התעבורה, רואה URL מלא ותוכן.</li>
-        <li>אפשר חסימה לפי נתיב, קטגוריה מדויקת והודעת חסימה תקינה.</li>
-        <li>דורש התקנת תעודת CA של המכשיר על המחשבים, אחרת הדפדפן יציג אזהרות אבטחה.</li>
-        <li>יש אתרים/אפליקציות עם <span class="en">Certificate Pinning</span> (בנקים, חלק מהאפליקציות) שיישברו — מגדירים להם חריגים (<span class="en">Bypass</span>).</li>
+        <li>פענוח ובדיקת URL מלא ותוכן, קטגוריות מדויקות, הודעת חסימה תקינה.</li>
+        <li>דורש התקנת תעודת CA של המכשיר במחשבים, אחרת אזהרות אבטחה בדפדפן.</li>
+        <li>אתרים/אפליקציות עם Certificate Pinning (בנקים) יישברו — מגדירים חריגי Bypass.</li>
       </ul></div>
   </div>
-  <div class="alert info"><b>להחלטה מעשית:</b> לחסימת אתר שלם למחשב אחד, בדרך כלל <b>לא צריך</b> להפעיל HTTPS Inspection רק בשביל זה. מפעילים אותו כחלק ממדיניות אבטחה רחבה, עם תכנון תעודות וחריגים — לא כצעד ראשון.</div>
+  <div class="alert info"><b>החלטה מעשית:</b> לחסימת אתר שלם למחשב אחד בדרך כלל <b>לא צריך</b> HTTPS Inspection. מפעילים אותו כמדיניות רחבה עם תכנון תעודות וחריגים. דרכי עקיפה להכיר: VPN/Proxy/Tor (חוסמים גם קטגוריות Anonymizer/VPN אם זו המדיניות), DoH בדפדפן (עוקף DNS פנימי, לא חסימת דומיין), דומיינים חלופיים, IPv6 במסלול אחר, ו־Hotspot מהטלפון.</div>
+</section>
 
-  <h3>דרכי עקיפה שצריך להכיר</h3>
+<section id="threat">
+  <div class="cathead"><div class="catnum">4</div><h2 class="sec">מניעת איומים — הגנה מפני תקיפות ומזיקים</h2><span class="enname">Threat Prevention</span></div>
+  <p class="secsub">אם Access Policy מחליט <b>מי מורשה לאן</b>, Threat Prevention בודק <b>האם התעבורה המורשית עצמה מסוכנת</b>: ניצול חולשות, וירוסים בקבצים, מחשב נגוע שמדבר עם שרת פיקוד, קבצים לא מוכרים ודואר זבל.</p>
+
+  <h3>כל פריט בתפריט Threat Prevention, לפי הסדר שבמכשיר</h3>
+  <p><b class="en">Threat Prevention</b>:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Blade Control</b></td><td>הפעלה/כיבוי ומצב בליידי מניעת האיומים: IPS, Anti-Virus, Anti-Bot ו־DNS Security, Threat Emulation — ורמת ההגנה הכללית. מנעול = מנוהל מהענן.</td><td>בלייד כבוי = אין הגנה, גם עם רישיון. בודקים מול Home &gt; License.</td></tr>
+    <tr><td><b class="en">Exceptions</b></td><td>חריגי מניעת איומים: שירות לגיטימי שנחסם מקבל חריג ממוקד לפי Source/Destination/הגנה, במקום לכבות בלייד שלם.</td><td>חריג עם הערה ותאריך, וצמצום מקסימלי. חריג Any/Any מבטל את ההגנה.</td></tr>
+    <tr><td><b class="en">Infected Devices</b></td><td>רשימת מכשירים ברשת שזוהו כנגועים או חשודים (למשל מדברים עם שרת פיקוד), עם פרטי האירוע והמכשיר.</td><td>אירוע כאן = מחשב שצריך בידוד וטיפול עכשיו, לא «רעש». אותו מסך מופיע גם ב־Logs and Monitoring &gt; Status.</td></tr>
+  </table>
+  <p><b class="en">Protections</b> — הגנות:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">IPS Protections</b></td><td>רשימת הגנות ה־IPS אחת־אחת: חיפוש הגנה, וקביעת Prevent (חוסם) / Detect (רק לוג) / Inactive לפי פרופיל ההגנה, ועדכון חתימות מהענן.</td><td>Prevent הוא ברירת המחדל בעסק חי. Detect הוא כלי אבחון זמני, לא מצב קבוע.</td></tr>
+    <tr><td><b class="en">Engine Settings</b></td><td>הגדרות מנועי הבדיקה המתקדמות: התנהגות IPS/Anti-Virus/Anti-Bot/Threat Emulation בעומס, מצב Detect-only, היקף סריקת קבצים ודואר, והגדרות DNS Security.</td><td>אזור למנוסים בלבד. שינוי כאן בלי לוג שמוכיח בעיה עלול להחליש הגנה בשקט.</td></tr>
+  </table>
+  <p><b class="en">Anti-Spam</b> — דואר זבל:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Blade Control</b></td><td>הפעלת סינון דואר זבל ואבטחת דואר כששרת דואר יושב מאחורי המכשיר: רמת סינון ופעולה על הודעות חשודות.</td><td>בלי שרת דואר מקומי, לרוב לא רלוונטי — הדואר בענן מסונן בענן.</td></tr>
+    <tr><td><b class="en">Exceptions</b></td><td>חריגי Anti-Spam: שולחים/דומיינים לגיטימיים שלא ייחסמו (Allow) או שייחסמו תמיד (Block), לפי כתובת/דומיין.</td><td>Allow לפי דומיין שלם פותח דלת לזיוף שולח. מעדיפים כתובות מדויקות.</td></tr>
+  </table>
+  <h3>הבליידים עצמם — מה כל אחד עושה</h3>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">IPS</b></td><td>מזהה וחוסם ניסיונות ניצול חולשות בתעבורת רשת לפי חתימות והתנהגות.</td><td>מוגדר ב־Protections &gt; IPS Protections.</td></tr>
+    <tr><td><b class="en">Anti-Virus</b></td><td>סורק קבצים ב־HTTP/FTP/דואר וחוסם מזיקים מוכרים.</td><td>סריקת HTTPS דורשת SSL Inspection פעיל.</td></tr>
+    <tr><td><b class="en">Anti-Bot / DNS Security</b></td><td>מזהה מחשב נגוע שמדבר עם שרת Command &amp; Control וחוסם דומייני DNS זדוניים.</td><td>אירוע Anti-Bot = כמעט תמיד מחשב נגוע לטיפול.</td></tr>
+    <tr><td><b class="en">Threat Emulation</b></td><td>פותח קבצים חשודים ב־Sandbox בענן ובודק התנהגות לפני מסירה.</td><td>דורש מנוי וחיבור לענן; עלול לעכב הורדות מעט.</td></tr>
+    <tr><td><b class="en">Anti-Spam</b></td><td>סינון דואר זבל לשרת דואר מקומי.</td><td>מוגדר בקבוצת Anti-Spam שלמעלה.</td></tr>
+  </table>
+
+  <h3>מה עושים בקטגוריה בפועל</h3>
   <ul>
-    <li><b>VPN / Proxy / Tor</b> — אם המשתמש מפעיל VPN, ה־1470 רואה מנהרה אחת ולא את האתר שבתוכה. חוסמים גם קטגוריות Anonymizer/VPN אם זו המדיניות.</li>
-    <li><b>DNS-over-HTTPS (DoH)</b> בדפדפן — עוקף DNS פנימי, אבל לא עוקף חסימת דומיין ב־URL Filtering עצמה.</li>
-    <li><b>גישה ב־IP ישיר / דומיין חלופי / מראה (Mirror)</b> — אתרים חסומים צצים בדומיינים חדשים. קטגוריה מובנית מתעדכנת מהענן; Custom URL לא.</li>
-    <li><b>IPv6</b> — אם הרשת מפעילה IPv6 והמחשב יוצא דרכו במסלול אחר, חוק IPv4 לא יתפוס. בדקו ב־<code>ipconfig /all</code> אם יש כתובת IPv6 גלובלית.</li>
-    <li><b>נקודת גישה מהטלפון</b> — מחשב שמתחבר ל־Hotspot לא עובר ברשת בכלל. זו בעיית מדיניות/Endpoint, לא Firewall.</li>
+    <li><b>Blade Control</b> — מוודאים שהבליידים דלוקים. בלייד כבוי = אין הגנה, גם אם «יש רישיון». בודקים מול <span class="path">Home &gt; License</span>.</li>
+    <li><b>Policy / Profiles</b> — בוחרים רמת הגנה (למשל פרופיל מחמיר/מאוזן) ומה חל על איזו תעבורה: נכנסת, יוצאת, פנימית.</li>
+    <li><b>Exceptions</b> — חריג נקודתי כששירות לגיטימי נחסם: Source/Destination/הגנה ספציפיים, עם הערה ותאריך. לא מכבים בלייד שלם בגלל שירות אחד.</li>
+    <li><b>עדכונים</b> — חתימות IPS/AV/Anti-Bot מתעדכנות מהענן של Check Point. מכשיר בלי אינטרנט/בלי מנוי = הגנה שמתיישנת. בודקים ב־<span class="path">Home &gt; Notifications</span>.</li>
+    <li><b>Detect מול Prevent</b> — Detect רק רושם בלוג, Prevent חוסם. במכשיר חי של עסק, ברירת המחדל צריכה להיות Prevent; Detect הוא כלי אבחון זמני.</li>
+  </ul>
+  <div class="alert"><b>לא לבלבל:</b> חסימת אתר למחשב ספציפי היא <b>לא</b> Threat Prevention — היא Access Policy עם Application Control/URL Filtering (קטגוריה 3). Threat Prevention נכנס לתמונה כשהאתר/הקובץ עצמו זדוני, לא כשמדיניות הארגון אוסרת אותו.</div>
+</section>
+
+<section id="vpn">
+  <div class="cathead"><div class="catnum">5</div><h2 class="sec">רשת פרטית וירטואלית — גישה מרחוק וחיבור סניפים</h2><span class="enname">VPN</span></div>
+  <p class="secsub">שני סוגים שונים לגמרי תחת אותה קטגוריה: <b>Remote Access</b> — אדם מבחוץ מתחבר לרשת הארגון; <b>Site to Site</b> — שני אתרים/מכשירים מחוברים במנהרה קבועה.</p>
+
+  <h3>כל פריט בתפריט VPN, לפי הסדר שבמכשיר</h3>
+  <p><b class="en">Remote Access</b> — גישת משתמשים מרחוק:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Blade Control</b></td><td>הפעלת גישה מרחוק ובחירת שיטות חיבור: לקוח Check Point למחשב, אפליקציית Mobile לטלפון, SSL VPN בדפדפן, L2TP מובנה — ומדיניות ברירת מחדל למחוברים.</td><td>מפעילים רק שיטות שבאמת משתמשים בהן. כל שיטה פתוחה היא דלת נוספת.</td></tr>
+    <tr><td><b class="en">Remote Access Users</b></td><td>מי מורשה להתחבר מרחוק: משתמשים מקומיים, קבוצות, קבוצות Active Directory ו־RADIUS, והרשאות הגישה של כל אחד לרשת הפנימית.</td><td>משתמש VPN הוא Source בחוקי Access Policy — מגבילים לשרתים שהוא צריך, לא לכל הרשת.</td></tr>
+    <tr><td><b class="en">Connected Remote Users</b></td><td>מי מחובר עכשיו ב־VPN מרחוק: משתמש, כתובת, זמן חיבור ותעבורה — וניתוק משתמש במידת הצורך.</td><td>המקום לבדוק «הוא באמת מחובר?» ולנתק חיבור חשוד מיד.</td></tr>
+    <tr><td><b class="en">Authentication Servers</b></td><td>שרתי האימות למשתמשי VPN: Active Directory ו־RADIUS, ואימות דו־שלבי (2FA) אם מופעל.</td><td>סיסמה חלשה ב־VPN = דלת פתוחה לארגון. 2FA הוא חובה מעשית.</td></tr>
+    <tr><td><b class="en">Advanced</b></td><td>הגדרות מתקדמות: טווח כתובות למחוברי VPN, DNS שמוחזר ללקוח, Split Tunnel מול ניתוב הכול במנהרה, פורטים וסימניות SSL VPN.</td><td>Split Tunnel מהיר אבל חלק מהתעבורה עוקף את המכשיר — החלטת מדיניות, לא ברירת מחדל שקטה.</td></tr>
+  </table>
+  <p><b class="en">Site to Site</b> — חיבור בין אתרים:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Blade Control</b></td><td>הפעלת Site to Site VPN במכשיר.</td><td>בלי הבלייד דלוק, אף מנהרה לא תעלה גם אם האתר מוגדר.</td></tr>
+    <tr><td><b class="en">VPN Sites</b></td><td>כל אתר מרוחק: שם, כתובת ציבורית/שם מארח של המכשיר השני, אימות (מפתח משותף PSK או תעודה), רשתות היעד בצד השני (Encryption Domain), והצפנה.</td><td>שני הצדדים חייבים להתאים בדיוק: PSK/תעודה, אלגוריתמים, רשתות. אי־התאמה = מנהרה שלא עולה.</td></tr>
+    <tr><td><b class="en">Community</b></td><td>קהילת VPN: קבוצת מכשירים שמחוברים ביניהם בטופולוגיית Star (מרכז וסניפים) או Mesh, עם הגדרות משותפות לכל החברים.</td><td>מתאים לכמה סניפים. לסניף אחד, VPN Site בודד פשוט יותר.</td></tr>
+    <tr><td><b class="en">VPN Tunnels</b></td><td>מצב המנהרות בפועל: איזו מנהרה למעלה/למטה, מתי עלתה, שגיאות IKE/IPsec ותעבורה.</td><td>המקום הראשון לבדוק מנהרה שנפלה, יחד עם Security Logs.</td></tr>
+    <tr><td><b class="en">Advanced</b></td><td>הגדרות מתקדמות: אלגוריתמי IKE/IPsec, מנהרה קבועה (Permanent Tunnel), NAT-T מאחורי NAT, VTI לניתוב דרך מנהרה, וזמני חידוש מפתחות.</td><td>ב־Double NAT מול נתב בזק צריך NAT-T והפניות בנתב, אחרת המנהרה לא תעלה מבחוץ.</td></tr>
+  </table>
+  <p><b class="en">Certificates</b> — תעודות:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Trusted CAs</b></td><td>רשויות אישור (CA) שהמכשיר סומך עליהן לאימות תעודות של צד שני ב־VPN ובשירותים אחרים: הוספת CA חיצוני ובדיקת תוקף.</td><td>CA לא מוכר/פג תוקף = אימות נכשל ומנהרה שלא עולה.</td></tr>
+    <tr><td><b class="en">Installed Certificates</b></td><td>תעודות מותקנות על המכשיר עצמו לשימושי VPN/שירותים: ייבוא, צפייה בתוקף והחלפה לפני תפוגה.</td><td>תעודה שפגה מפילה VPN בלי ששיניתם כלום. עוקבים אחרי תאריכי תפוגה.</td></tr>
+    <tr><td><b class="en">Internal Certificate</b></td><td>התעודה הפנימית של המכשיר מה־CA הפנימי שלו, המשמשת לאימות המכשיר מול שותפי VPN ולקוחות.</td><td>מחדשים/מחליפים רק בתכנון — שותפים שסומכים על הישנה יפסיקו להתחבר.</td></tr>
+  </table>
+  <ul>
+    <li>תעבורת VPN נבדקת גם בחוקי <span class="en">Incoming, internal and VPN traffic</span> ב־Access Policy — מנהרה שעולה לא אומרת שהכול מותר לעבור בה.</li>
+    <li>חסימת אתר למחשב: אם המחשב יוצא לאינטרנט דרך מנהרת VPN לאתר אחר או VPN אישי, ה־1570 המקומי עלול לא לראות את האתר שבתוך המנהרה.</li>
   </ul>
 </section>
 
-<section id="verify">
-  <h2 class="sec">9 · בדיקה נכונה: להוכיח שהחסימה עובדת</h2>
+<section id="objects">
+  <div class="cathead"><div class="catnum">6</div><h2 class="sec">משתמשים ואובייקטים — אבני הבניין של החוקים</h2><span class="enname">Users and Objects</span></div>
+  <p class="secsub">חוקים לא נכתבים בכתובות גולמיות אלא באובייקטים עם שמות. כאן יוצרים את ה־Source (המחשב), את ה־Application (האתר), את המשתמשים ואת השירותים — ואז משתמשים בהם ב־Access Policy. אובייקט טוב = חוק קריא, לוג ברור, ושינוי במקום אחד שמתעדכן בכל החוקים.</p>
+
+  <h3>כל פריט בתפריט Users and Objects, לפי הסדר שבמכשיר</h3>
+  <p><b class="en">Users Management</b> — ניהול משתמשים:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">User Awareness</b></td><td>הגדרת זיהוי משתמשים מהצד של האובייקטים: מקורות זהות (Active Directory, אימות בדפדפן, Identity Collector) שמקשרים IP למשתמש/קבוצה לחוקים לפי זהות.</td><td>משלים את Access Policy &gt; User Awareness &gt; Blade Control: שם מפעילים, כאן מגדירים מקורות.</td></tr>
+    <tr><td><b class="en">Users</b></td><td>משתמשים מקומיים וקבוצות משתמשים: יצירה, סיסמות, שיוך לקבוצות, והרשאות VPN/גישה.</td><td>משתמש אישי לכל אדם. קבוצות לפי מחלקה/תפקיד, לא לפי שם אדם.</td></tr>
+    <tr><td><b class="en">Administrators</b></td><td>מנהלי המכשיר מהצד של המשתמשים: מי מנהל את ה־WebUI/CLI ובאילו הרשאות.</td><td>אותם מנהלים כמו ב־Device &gt; System &gt; Administrators — שני מסכים לאותו נושא. לא חשבון משותף.</td></tr>
+    <tr><td><b class="en">Authentication Servers</b></td><td>שרתי Active Directory ו־RADIUS שהמכשיר מאמת מולם משתמשים, קבוצות AD לחוקים, ופרטי חיבור לשרת.</td><td>חשבון שירות AD עם הרשאות מינימליות, וסיסמה שמתוחזקת — כשל כאן מפיל זיהוי משתמשים ו־VPN.</td></tr>
+  </table>
+  <p><b class="en">Network Resources</b> — משאבי רשת:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Servers</b></td><td>אובייקטי שרתים: שרתים פנימיים עם כתובת, שירותים ומדיניות גישה/NAT, כפי שנוצרו באשף השרתים.</td><td>משלים את Access Policy &gt; Firewall &gt; Servers: שם יוצרים בחשיפה החוצה, כאן רואים/עורכים את האובייקטים.</td></tr>
+    <tr><td><b class="en">Applications and URLs</b></td><td>אפליקציות וקטגוריות מובנות מהענן, Custom URL, Custom Application וקבוצות אפליקציות — כאן מגדירים את האתר לחסימה.</td><td>דומיין מלא בלי https://. אפליקציה מובנית עדיפה על Custom URL כשקיימת.</td></tr>
+    <tr><td><b class="en">Services</b></td><td>שירותים ופורטים: TCP/UDP, פורט בודד או טווח, שירותים מובנים ומותאמים לשימוש בעמודת Service בחוקים.</td><td>שירות מותאם עם שם ברור, לא «פורט 8443» בלי הסבר.</td></tr>
+    <tr><td><b class="en">Service Groups</b></td><td>קבוצות שירותים: איגוד כמה שירותים תחת שם אחד לחוק אחד — למשל כל שירותי שרת דואר או מצלמות.</td><td>קבוצה רחבה מדי בחוק היתר פותחת יותר ממה שהתכוונתם.</td></tr>
+    <tr><td><b class="en">Network Objects</b></td><td>אובייקטי רשת: מחשב (Single IP), רשת, טווח IP, קבוצת אובייקטים ודומיין (FQDN) — כאן יוצרים את אובייקט המחשב שהוא ה־Source בחסימה.</td><td>שם בלי רווחים + הערה. מחשב אחד = Single IP אחד עם כתובת קבועה.</td></tr>
+  </table>
+
+  <h3>כללי עבודה עם אובייקטים</h3>
+  <ul class="check">
+    <li>שמות בלי רווחים, שמסבירים את עצמם: <code>PC-OFFICE-05</code> ולא <code>New-Object-3</code>.</li>
+    <li>הערה בכל אובייקט: מי/מה זה, מי ביקש, תאריך.</li>
+    <li>מחשב אחד = אובייקט Single IP אחד, עם כתובת קבועה (Reserve IP לפי MAC ב־Device).</li>
+    <li>אתר אחד = Custom URL עם דומיין מלא; כמה אתרים = קבוצה אחת עם שם ברור.</li>
+    <li>לא מוחקים אובייקט שבשימוש בחוק — קודם מסירים מהחוקים, אחרת שוברים מדיניות.</li>
+    <li>חסימה לפי משתמש/קבוצת AD עדיפה כשהאדם עובר בין מחשבים; לפי IP עדיפה כשכמה אנשים חולקים מחשב אחד.</li>
+  </ul>
+
+  <h3>יצירת שני האובייקטים לחסימת האתר — בפועל</h3>
   <ol class="steps">
-    <li><h3>מהמחשב החסום</h3>
-      <p>חלון פרטי/גלישה בסתר (בלי מטמון), נסו את האתר ב־<code>www</code>, בלי <code>www</code>, ובתת־דומיין נוסף. נקו מטמון DNS: <code>ipconfig /flushdns</code>. שימו לב: חיבור שכבר היה פתוח לפני החוק עלול להמשיך עד שייסגר — סגרו את הדפדפן לגמרי ופתחו מחדש.</p></li>
-    <li><h3>ממחשב אחר באותה רשת</h3>
-      <p>אותו אתר חייב לעבוד. אם גם הוא חסום — החוק רחב מדי (Source = Any או רשת שלמה).</p></li>
-    <li><h3>בלוגים</h3>
-      <p>ב־1470: <span class="path">Logs &amp; Monitoring &gt; Security Logs</span>, סינון לפי IP המקור של המחשב והאתר. חפשו אירוע <span class="en">Block / Drop</span> עם שם החוק שלכם ובלייד <span class="en">URL Filtering / Application Control</span>. ב־Infinity Portal הלוגים נמצאים תחת ה־Gateway ב־Spark Management. ב־SmartConsole: <span class="path">Logs &amp; Monitor</span>.</p>
-      <p>אין לוג בכלל? התעבורה כנראה לא עוברת במכשיר, או שהחוק לא נתפס והתעבורה עברה בחוק אחר. יש לוג Accept בחוק אחר? החוק שלכם מתחתיו או שההתאמה לא מדויקת.</p></li>
-    <li><h3>בדקו שלא שברתם דברים אחרים</h3>
-      <p>גלישה רגילה, דואר, אפליקציות עבודה, VPN אם יש. חסימת קטגוריה רחבה (למשל Streaming) עלולה לחסום גם שירות לגיטימי.</p></li>
-    <li><h3>תעדו וסגרו פנייה</h3>
-      <p>שם חוק, מחשב, אתר, מי ביקש, תאריך, וצילום לוג. אם החסימה זמנית — רשמו תאריך הסרה, או הגבילו את החוק בזמן מראש.</p></li>
+    <li><h3>אובייקט המחשב</h3>
+      <p><span class="path">Users and Objects &gt; Network Resources &gt; Network Objects &gt; New</span> → Single IP → שם <code>PC-OFFICE-05</code>, כתובת <code>192.168.10.50</code>, הערה. Apply.</p></li>
+    <li><h3>אובייקט האתר</h3>
+      <p><span class="path">Users and Objects &gt; Network Resources &gt; Applications and URLs</span> → חפשו קודם אפליקציה מובנית בשם האתר. אין? <b>New &gt; Custom URL</b> → <code>youtube.com</code> (בלי https://, בלי נתיב), והוסיפו <code>*.youtube.com</code> לתתי־דומיינים אם אפשר. Apply.</p></li>
+    <li><h3>עכשיו החוק</h3>
+      <p>חוזרים לקטגוריה 3, <span class="path">Access Policy &gt; Firewall &gt; Policy &gt; Outgoing</span>, ובונים את החוק מהאובייקטים שיצרתם — בדיוק כבונה החוק למעלה.</p></li>
   </ol>
 </section>
 
-<section id="trouble">
-  <h2 class="sec">10 · תקלות נפוצות ופתרונן</h2>
+<section id="logs">
+  <div class="cathead"><div class="catnum">7</div><h2 class="sec">לוגים וניטור — להוכיח מה קרה</h2><span class="enname">Logs and Monitoring</span></div>
+  <p class="secsub">בלי לוגים, כל טיפול הוא ניחוש. כאן מוכיחים שחסימה עובדת, מוצאים למה חוק לא תופס, ורואים מי נגוע, מי מחובר ב־VPN, ומה עובר ברשת עכשיו.</p>
+
+  <h3>כל פריט בתפריט Logs and Monitoring, לפי הסדר שבמכשיר</h3>
+  <p><b class="en">Logs</b> — לוגים:</p>
   <table>
-    <tr><th>תופעה</th><th>סיבה סבירה</th><th>מה בודקים / מתקנים</th></tr>
-    <tr><td>האתר עדיין נפתח במחשב החסום</td><td>חוק מתחת לחוק היתר; IP שונה; מחשב עוקף את ה־1470; חיבור ישן פתוח</td><td>סדר חוקים, <code>ipconfig</code> מול האובייקט, Default Gateway, סגירת דפדפן + Flush DNS, לוג</td></tr>
-    <tr><td>האתר חסום לכולם</td><td>Source = Any / רשת שלמה, או עריכה ב־Plan משותף בפורטל</td><td>צמצמו Source לאובייקט המחשב; בפורטל ערכו ב־Gateway ולא ב־Plan</td></tr>
-    <tr><td>החוק נעלם אחרי זמן</td><td>נערך מקומית אבל הנושא מנוהל מהענן (Manage in SMP = ON), ולהפך</td><td>בדקו את מתג הניהול וערכו במקום אחד בלבד</td></tr>
-    <tr><td>ב־SmartConsole החוק קיים אבל לא עובד</td><td>Publish בלי Install Policy, או Install On למכשיר לא נכון</td><td>Install Policy על ה־1470 הנכון, ודאו הצלחה בלי שגיאות</td></tr>
-    <tr><td>אין הודעת חסימה, רק שגיאת דפדפן</td><td>HTTPS בלי HTTPS Inspection</td><td>תקין; החסימה עובדת. הודעה מסודרת דורשת Inspection + תעודה במחשבים</td></tr>
-    <tr><td>חלק מהאתר עובד (תמונות/וידאו כן, עמוד לא)</td><td>האתר משתמש בדומיינים נוספים (CDN, API)</td><td>בדקו בלוג אילו דומיינים עוברים, הוסיפו אותם ל־Custom Application Group, או השתמשו באפליקציה המובנית</td></tr>
-    <tr><td>עבד שבוע ואז הפסיק</td><td>ה־IP של המחשב השתנה (DHCP), או מנוי URL Filtering פג</td><td>DHCP Reservation לפי MAC; בדקו רישיונות ותאריכי תפוגה</td></tr>
-    <tr><td>המכשיר לא מופיע בפורטל</td><td>טננט לא נכון, לא חובר ל־Cloud Services, שייך לחשבון אחר, אין DNS/NTP</td><td>פרק 7, תרחיש ג׳ — לפי הסדר, בלי Factory Reset</td></tr>
-    <tr><td>אפשרות לא מופיעה בממשק</td><td>מגבלת דגם/קושחה של 1470 (R77.20) או הרשאות חסרות</td><td>בדקו גרסה והרשאות; יכולות חדשות דורשות 1500+ עם R81.10.10+</td></tr>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Security Logs</b></td><td>כל אירועי האבטחה: חוקים שהתאימו (Accept/Block/Drop), Application Control, URL Filtering, IPS, Anti-Bot, Anti-Virus. סינון לפי IP מקור, אתר, שם חוק, בלייד וזמן.</td><td>כאן מוכיחים חסימה: אירוע Block עם שם החוק שלכם. אין לוג = התעבורה לא עברה במכשיר.</td></tr>
+    <tr><td><b class="en">System Logs</b></td><td>אירועי מערכת: עליית/נפילת חיבור ISP, DHCP, שגיאות שירותים, אתחולים ועדכונים.</td><td>תקלות חיבור ומערכת מתחילות כאן, לא ב־Security Logs.</td></tr>
+    <tr><td><b class="en">Audit Logs</b></td><td>מי שינה מה בממשק ומתי: כניסות מנהלים, שינויי חוקים, אובייקטים והגדרות.</td><td>«מי נגע בחוק?» — בקרה ומעקב אחרי שינויים.</td></tr>
+    <tr><td><b class="en">External Log Servers</b></td><td>שליחת לוגים לשרת חיצוני (Syslog/SIEM): כתובת שרת, פורט, פורמט ואילו לוגים נשלחים.</td><td>לוגים על המכשיר מוגבלים במקום ובזמן. SIEM חיצוני שומר היסטוריה ומתריע.</td></tr>
+    <tr><td><b class="en">Notifications</b></td><td>התראות מערכת: רישיון שעומד לפוג, עדכון זמין, קו שנפל, מכשיר נגוע — וערוצי ההתראה אם מוגדרים.</td><td>אותן התראות כמו ב־Home &gt; Monitoring &gt; Notifications.</td></tr>
   </table>
+  <p><b class="en">Status</b> — מצב חי:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Assets</b></td><td>מכשירים שהתגלו ברשת: IP, MAC, שם, סוג ומערכת הפעלה. מכאן שומרים מחשב כאובייקט עם MAC אוטומטי.</td><td>הדרך המהירה לזהות את המחשב האמיתי לפני חסימה.</td></tr>
+    <tr><td><b class="en">Wireless Active Devices</b></td><td>מכשירים מחוברים כרגע ל־Wi-Fi של המכשיר: מי מחובר, לאיזו רשת, עוצמת אות ותעבורה.</td><td>מחשב «שלא עובד עליו החוק» מתגלה כאן מחובר לרשת אורחים/אחרת.</td></tr>
+    <tr><td><b class="en">Paired Mobile Devices</b></td><td>טלפונים/מכשירים ניידים שצומדו למכשיר (למשל לאפליקציית ניהול/אישורים), וניהול הצימוד.</td><td>מכשיר מצומד שאינו מוכר = לבדוק מיד מי צימד ולמה.</td></tr>
+    <tr><td><b class="en">Infected Devices</b></td><td>מכשירים שזוהו כנגועים/חשודים, עם פרטי האירוע.</td><td>אותו מסך כמו ב־Threat Prevention. בידוד וטיפול, לא התעלמות.</td></tr>
+    <tr><td><b class="en">VPN Tunnels</b></td><td>מצב מנהרות Site to Site ומשתמשי Remote Access מחוברים.</td><td>אותו מידע כמו ב־VPN &gt; Site to Site &gt; VPN Tunnels.</td></tr>
+    <tr><td><b class="en">Connections</b></td><td>חיבורים פתוחים כרגע דרך המכשיר: מקור, יעד, שירות/אפליקציה ותעבורה.</td><td>אבחון חי: לאן המחשב מדבר עכשיו, לפני שמאשימים חוק.</td></tr>
+    <tr><td><b class="en">Access Points</b></td><td>נקודות גישה אלחוטיות מנוהלות/שהתגלו, מצבן והרשתות שהן משדרות (בדגמי Wi-Fi).</td><td>נקודת גישה לא מוכרת ברשת היא סיכון אבטחה, לא רק «Wi-Fi נוסף».</td></tr>
+    <tr><td><b class="en">Monitoring</b></td><td>גרפי תעבורה ורוחב פס, אפליקציות ומשתמשים מובילים, ואירועי אבטחה לאורך זמן.</td><td>אותו ניטור כמו ב־Home &gt; Monitoring &gt; Monitoring.</td></tr>
+    <tr><td><b class="en">Extended Monitoring</b></td><td>ניטור מורחב ומפורט יותר, תלוי רישיון/חיבור לענן.</td><td>כשצריך היסטוריה ועומק מעבר לגרפים הבסיסיים.</td></tr>
+    <tr><td><b class="en">Reports</b></td><td>דוחות תקופתיים: ניתוח רשת, ניתוח אבטחה ומכשירים נגועים, להפקה/שליחה תקופתית.</td><td>לסקירה חודשית מול לקוח/הנהלה, לא לאבחון תקלה חיה.</td></tr>
+    <tr><td><b class="en">Dr. Spark</b></td><td>כלי האבחון המובנה: בדיקות חיבור והגדרות והצעות תיקון לבעיות נפוצות.</td><td>אותו כלי כמו ב־Home &gt; Troubleshooting &gt; Dr. Spark. צעד ראשון כשלא יודעים למה.</td></tr>
+  </table>
+  <p><b class="en">Diagnostics</b> — אבחון:</p>
+  <table>
+    <tr><th>פריט בתפריט (לפי הסדר)</th><th>מה זה ומה עושים שם</th><th>דגש מהשטח</th></tr>
+    <tr><td><b class="en">Tools</b></td><td>כלי אבחון מהמכשיר: Ping, Traceroute, בדיקת DNS, לכידת תעבורה (tcpdump) ובדיקות חיבור נוספות.</td><td>בודקים מה־1570 החוצה. אותם כלים גם ב־Device &gt; System &gt; Tools וב־Home &gt; Troubleshooting.</td></tr>
+    <tr><td><b class="en">SNMP</b></td><td>הגדרת SNMP לניטור חיצוני: גרסה (v2c/v3), Community/משתמשים, ומאילו כתובות מותר לשאול את המכשיר.</td><td>SNMPv3 עם אימות בלבד, ורק משרת הניטור. Community ציבורי = מידע רשת לכולם.</td></tr>
+  </table>
+
+  <h3>בדיקה נכונה של חסימת אתר — להוכיח, לא להרגיש</h3>
+  <ol class="steps">
+    <li><h3>מהמחשב החסום</h3>
+      <p>חלון פרטי/גלישה בסתר, נסו עם <code>www</code>, בלי, ובתת־דומיין. נקו מטמון DNS: <code>ipconfig /flushdns</code>. חיבור שהיה פתוח לפני החוק עלול להמשיך — סגרו דפדפן לגמרי ופתחו מחדש.</p></li>
+    <li><h3>ממחשב אחר באותה רשת</h3>
+      <p>אותו אתר חייב לעבוד. אם גם הוא חסום — החוק רחב מדי (Source = Any/רשת שלמה, או עריכה ב־Plan משותף בענן).</p></li>
+    <li><h3>בלוג</h3>
+      <p><span class="path">Logs and Monitoring &gt; Logs &gt; Security Logs</span>, סינון לפי IP של המחשב והאתר. מחפשים אירוע <span class="en">Block</span> עם שם החוק שלכם ובלייד URL Filtering/Application Control. אין לוג בכלל? התעבורה כנראה לא עוברת במכשיר. יש לוג Accept בחוק אחר? החוק שלכם מתחתיו או ההתאמה לא מדויקת.</p></li>
+    <li><h3>שלא שברתם דברים אחרים</h3>
+      <p>גלישה רגילה, דואר, אפליקציות עבודה, VPN. קטגוריה רחבה עלולה לחסום שירות לגיטימי.</p></li>
+    <li><h3>תיעוד וסגירה</h3>
+      <p>שם חוק, מחשב, אתר, מי ביקש, תאריך, צילום לוג. חסימה זמנית — רשמו תאריך הסרה או הגבילו בזמן מראש.</p></li>
+  </ol>
+</section>
+
+<section id="infinity">
+  <h2 class="sec">Infinity Portal — וכשאין ניהול לנתב</h2>
+  <p class="secsub">«Infinity» הוא לא מוצר אחד. בתוך <span class="en">Infinity Portal</span> יש כמה אפליקציות, ול־1570 רלוונטית בעיקר <span class="en">Spark Management</span> — ניהול מכשירי Spark מהענן. חשוב לדעת איזו אפליקציה פתוחה, כי ה־Source/Destination מתנהגים אחרת בכל אחת.</p>
+
+  <table>
+    <tr><th>אפליקציה בפורטל</th><th>מה היא מנהלת</th><th>רלוונטי ל־1570?</th><th>איפה האתר בחוק</th></tr>
+    <tr><td><b class="en">Spark Management</b></td><td>מכשירי Spark בענן: Plans, Gateways, בליידים, Access Policy, לוגים, גיבוי, קושחה</td><td><b>כן</b> — אם המכשיר חובר ב־<span class="path">Home &gt; Cloud Services</span> לחשבון שלכם</td><td>עמודת Application, כמו ב־WebUI. Destination = Any</td></tr>
+    <tr><td><b class="en">Smart-1 Cloud</b></td><td>שרת ניהול מרכזי בענן, ב־SmartConsole</td><td>אפשרי בניהול מרכזי, ברישיון נפרד</td><td>Services &amp; Applications. Destination = Internet</td></tr>
+    <tr><td><b class="en">Harmony Connect</b></td><td>אבטחת אינטרנט בענן (SASE): הסניף במנהרה לענן Check Point</td><td>לא מנהל את ה־1570; מחליף את נקודת האכיפה</td><td><b>Destination</b> הוא אובייקט האתר/הקטגוריה</td></tr>
+    <tr><td><b class="en">Harmony Endpoint / Browser</b></td><td>הגנה על המחשב/הדפדפן עצמו</td><td>חלופה כשאין שליטה ברשת</td><td>Destination = URL/קטגוריה, Source = משתמש/קבוצה</td></tr>
+  </table>
+
+  <h3>בניית החוק ב־Spark Management, צעד אחר צעד</h3>
+  <ol class="steps">
+    <li><h3>חשבון וטננט נכונים</h3>
+      <p><code>portal.checkpoint.com</code> → <span class="path">Quantum &gt; Spark Management</span>. אם אתם ספק עם כמה לקוחות — ודאו שאתם ב־Tenant של הלקוח הנכון. חצי ממקרי «המכשיר לא מופיע» הם טננט לא נכון.</p></li>
+    <li><h3>מצאו את המכשיר ובדקו חיבור</h3>
+      <p><span class="path">Gateways</span> → ה־1570 לפי שם/מספר סידורי. בדקו סטטוס ו־<span class="en">Last Seen</span>. מכשיר מנותק לא יקבל שינוי עד שיתחבר.</p></li>
+    <li><h3>Plan מול Gateway — איפה עורכים?</h3>
+      <p>ההגדרות יושבות ב־<span class="en">Plan</span> (תבנית להרבה מכשירים) עם אפשרות דריסה למכשיר בודד. חסימה למכשיר/לקוח אחד → עורכים ב־<b>Gateway</b>. חסימה לכל הלקוחות באותו Plan → ב־<b>Plan</b>, בזהירות.</p></li>
+    <li><h3>מי מנהל את ה־Access Policy?</h3>
+      <p>לכל נושא יש מתג <span class="en">Manage in SMP</span>: <b>ON</b> = הענן מנהל וה־WebUI נעול לאותו נושא; <b>OFF</b> = ניהול מקומי ב־WebUI והפורטל ללוגים/גיבוי/ניטור. עריכה במקום הלא נכון תידרס בסנכרון — מקור קלאסי ל«החוק נעלם».</p></li>
+    <li><h3>בנו את החוק</h3>
+      <p>ב־Gateway (או Plan): <span class="path">Software Blades &gt; Access Policy</span> → חוקי Outgoing → New Rule מעל ההיתר הכללי, אותם ערכים כמו בקטגוריה 3: Source = אובייקט המחשב, Destination = Any, Application = האתר, Action = Block/Block &amp; Inform, Log = Log. אובייקטים יוצרים באותו הקשר (Gateway/Plan).</p></li>
+    <li><h3>שמרו וודאו סנכרון</h3>
+      <p>אחרי Save/Apply המכשיר מושך הגדרות. בדקו שאין שגיאת סנכרון, ואז בדקו מהמחשב ובלוגים בפורטל.</p></li>
+  </ol>
+
+  <h3>ניהול מרכזי ב־SmartConsole</h3>
+  <p>אם ה־1570 מוגדר <span class="en">Centrally Managed</span> (רואים ב־<span class="path">Home &gt; Security Management</span>), ה־WebUI המקומי לא ייתן לערוך מדיניות — היא מגיעה משרת ניהול דרך SmartConsole:</p>
+  <ol class="steps">
+    <li><h3>אובייקטים</h3>
+      <p><span class="path">Object Explorer &gt; New &gt; Host</span>: <code>PC-OFFICE-05 = 192.168.10.50</code>. ו־<span class="path">New &gt; Custom Application/Site</span>: URL List עם <code>youtube.com</code> ו־<code>*.youtube.com</code> בלי https://.</p></li>
+    <li><h3>בליידים על ה־Gateway</h3>
+      <p>ב־<span class="path">Gateways &amp; Servers</span> ודאו Application Control ו־URL Filtering מסומנים על ה־1570.</p></li>
+    <li><h3>החוק</h3>
+      <p><span class="path">Security Policies &gt; Access Control &gt; Policy</span>, בשכבה עם URL Filtering, מעל ההיתר הכללי: Source = PC-OFFICE-05, Destination = Internet, Services &amp; Applications = האתר, Action = Drop/Block, Track = Log, Install On = ה־1570. לא מערבבים Application Control ו־URL Filtering באותו חוק.</p></li>
+    <li><h3>Publish ואז Install Policy</h3>
+      <p>שני שלבים נפרדים: Publish שומר בשרת, Install Policy דוחף למכשיר. רק Publish = החוק לא קיים על ה־1570.</p></li>
+  </ol>
+
+  <h3>Harmony Connect — כשאין מכשיר ברשת</h3>
+  <p>אם האתר מחובר ל־Harmony Connect, התעבורה יוצאת במנהרה לענן ושם נאכפת המדיניות: <span class="path">Infinity Portal &gt; Harmony Connect &gt; Policy &gt; Internet Access</span> → חוק חדש מעל ה־Allow הכללי: Action = Block, Source = משתמש/קבוצה/סניף, <b>Destination = אובייקט האתר/הקטגוריה</b> (יוצרים ב־Manage Objects), ואז <b class="en">Install Policy</b>. שימו לב: Source כאן הוא משתמש/סניף, לא מחשב בודד לפי IP פנימי — לחסימת מחשב אחד, ה־1570 או Endpoint מתאימים יותר.</p>
+
+  <h3>«אין ניהול נתב» — ארבעה תרחישים, ארבעה פתרונות</h3>
+  <div class="topo">
+    <div class="card">
+      <h3>א׳ — נתב בזק מקדימה, 1570 מאחוריו, מחשבים מאחורי ה־1570</h3>
+      <div class="chain">PC → <span class="good">Quantum Spark 1570</span> → Bezeq Router → Internet</div>
+      <p><b>תקין.</b> לא צריך ניהול לנתב בזק כדי לחסום אתר ביציאה. Double NAT מפריע ל־VPN נכנס/פתיחת פורטים, לא לחסימה יוצאת. ודאו Gateway של המחשב = ה־1570.</p>
+    </div>
+    <div class="card">
+      <h3>ב׳ — המחשב מחובר לנתב בזק ועוקף את ה־1570</h3>
+      <div class="chain">PC → Bezeq Router → Internet<br><span class="bad">1570 — לא במסלול</span></div>
+      <p><b>שום חוק לא יעזור.</b> הפתרון טופולוגי: לחבר את המחשב/הרשת מאחורי ה־1570, לכבות Wi-Fi בנתב או Bridge (בתיאום עם מנהל הקו), ורק אז החוק תופס.</p>
+    </div>
+    <div class="card">
+      <h3>ג׳ — ה־1570 לא מופיע ב־Infinity Portal</h3>
+      <div class="chain">Infinity Portal → <span class="bad">Gateway not found</span></div>
+      <ul>
+        <li>חשבון/Tenant והרשאות Spark Management נכונים?</li>
+        <li>המכשיר חובר ל־Cloud Services? בודקים ב־<span class="path">Home &gt; Cloud Services</span>: סטטוס, רישום, שגיאות.</li>
+        <li>אינטרנט, DNS ו־NTP תקינים במכשיר?</li>
+        <li>המכשיר שייך לחשבון של ספק/אינטגרטור אחר? צריך העברת בעלות/גישה מהם.</li>
+        <li>מנוהל מרכזית ב־SmartConsole? אז לא מנוהל מ־Spark Management.</li>
+      </ul>
+      <p><b>לא</b> עושים Factory Reset כדי «לחבר מחדש» בלי גיבוי ותוכנית.</p>
+    </div>
+    <div class="card">
+      <h3>ד׳ — אין סיסמת ניהול ל־1570</h3>
+      <div class="chain">WebUI → <span class="bad">Login failed</span></div>
+      <ul>
+        <li>לפנות לבעל המכשיר/הספק שיבצע את החסימה או ייתן גישה מוגבלת.</li>
+        <li>מכשיר שלכם ואיבדתם סיסמה — שחזור/איפוס לפי תיעוד Check Point, עם גיבוי וחלון תחזוקה. זה מוחק הגדרות.</li>
+        <li>פתרון זמני על המחשב עצמו (למטה) — גישור בלבד.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>פתרונות זמניים על המחשב עצמו — ומגבלותיהם</h3>
+  <table>
+    <tr><th>שיטה</th><th>איך</th><th>מגבלה</th></tr>
+    <tr><td><b>קובץ Hosts</b></td><td>ב־<code>C:\Windows\System32\drivers\etc\hosts</code> מוסיפים <code>127.0.0.1 youtube.com</code> ו־<code>www.youtube.com</code> (הרשאות מנהל), ואז <code>ipconfig /flushdns</code></td><td>רק המחשב הזה, רק דומיינים שכתבתם, משתמש עם הרשאות יכול למחוק, DoH עלול לעקוף.</td></tr>
+    <tr><td><b>DNS מסנן</b></td><td>הפניית המחשב ל־DNS עם סינון קטגוריות</td><td>אפשר להחליף DNS/DoH; לא חוסם IP ישיר.</td></tr>
+    <tr><td><b>Windows Firewall</b></td><td>חוק Outbound לטווחי IP של האתר</td><td>טווחים עצומים ומשתנים; סיכון לחסום שירותים אחרים על אותה תשתית.</td></tr>
+    <tr><td><b>מדיניות דפדפן / Endpoint</b></td><td>Chrome/Edge Policy או Harmony Endpoint/Browser מהפורטל</td><td>הפתרון הנקי בלי שליטה ברשת: נאכף על המחשב/המשתמש, מנוהל מרכזית, עם לוגים.</td></tr>
+  </table>
+  <p><b>השורה התחתונה:</b> חסימה אמיתית נעשית בנקודת האכיפה שהתעבורה עוברת דרכה — ה־1570, הענן, או המחשב עצמו. אם אף אחת לא בשליטתכם, צריך גישה מאחת מהן.</p>
 </section>
 
 <section id="cli">
-  <h2 class="sec">11 · CLI של ה־1470: כל הפקודות החשובות, קלט ופלט</h2>
-  <p class="secsub">מתחברים ב־SSH לכתובת הניהול של המכשיר (או בכבל Console). נוחתים ב־<span class="en">Clish</span> — המעטפת המוגבלת של Gaia Embedded. משם אפשר לעבור ל־<span class="en">Expert Mode</span> (לינוקס מלא) עם הפקודה <code>expert</code> וסיסמת Expert. הפלטים למטה הם <b>דוגמאות</b> בפורמט האמיתי; הערכים אצלכם יהיו שונים.</p>
-
-  <div class="alert"><b>כללי זהב ב־CLI:</b> מקש <b>TAB</b> משלים פקודות ומציג אפשרויות — זו הדרך הבטוחה לגלות תחביר מדויק בגרסה שלכם. פקודות <code>show</code> בטוחות (קריאה בלבד). פקודות <code>set/add/delete</code> משנות הגדרות — אחריהן מריצים <code>save config</code>. ואם המכשיר מנוהל מרכזית/מהענן, שינוי מקומי ב־CLI עלול להידרס בסנכרון או בהתקנת מדיניות הבאה.</div>
+  <h2 class="sec">CLI של ה־1570 — פקודות, קלט ופלט</h2>
+  <p class="secsub">מתחברים ב־SSH לכתובת הניהול (או Console). נוחתים ב־<span class="en">Clish</span>, המעטפת של Gaia Embedded; <code>expert</code> + סיסמת Expert מעביר ללינוקס מלא. הפלטים הם <b>דוגמאות בפורמט האמיתי</b> — הערכים אצלכם שונים.</p>
+  <div class="alert"><b>כללי זהב:</b> <b>TAB</b> משלים פקודות ומציג אפשרויות — הדרך הבטוחה לגלות תחביר בגרסה שלכם. <code>show</code> = קריאה בלבד, בטוח. <code>set/add/delete</code> משנים הגדרות — אחריהם <code>save config</code>. במכשיר מנוהל ענן/מרכזית, שינוי מקומי עלול להידרס בסנכרון.</div>
 
   <h3>א. עזרה וגילוי פקודות</h3>
-  <pre>CP1470&gt; show commands
-# פלט: רשימת כל פקודות ה-Clish שהמשתמש שלכם רשאי להריץ
+  <pre>CP1570&gt; show commands
+# פלט: כל פקודות ה-Clish שהמשתמש שלכם רשאי להריץ
 
-CP1470&gt; show extended commands
-# פלט: פקודות מורחבות נוספות (חלקן פקודות Expert זמינות מתוך Clish)
+CP1570&gt; show extended commands
+# פלט: פקודות מורחבות נוספות
 
-CP1470&gt; add access-rule type outgoing [TAB]
-# פלט: רשימת הפרמטרים האפשריים להמשך הפקודה</pre>
-  <p>זו התשובה המדויקת ל«כל הפקודות שאפשר להריץ»: הרשימה המלאה תלויה בגרסת הקושחה ובהרשאות, והמכשיר עצמו מדפיס אותה עם <code>show commands</code>.</p>
+CP1570&gt; add access-rule type outgoing [TAB]
+# פלט: הפרמטרים האפשריים להמשך הפקודה</pre>
+  <p>זו התשובה המדויקת ל«כל הפקודות שאפשר להריץ»: הרשימה תלויה בגרסה ובהרשאות, והמכשיר מדפיס אותה בעצמו.</p>
 
   <h3>ב. מידע על המכשיר והגרסה</h3>
-  <pre>CP1470&gt; show version all
-Product version Check Point Gaia Embedded R77.20.87
-OS build 990173160
-OS kernel version 2.6.36.4
-OS edition 32-bit
+  <pre>CP1570&gt; show version all
+Product version Check Point Gaia Embedded R81.10.15
+# (הגרסה המדויקת אצלכם עשויה להיות שונה - זה הפורמט)
 
-CP1470&gt; show uptime
+CP1570&gt; show uptime
 Uptime is 45 days, 3 hours, 12 minutes
 
-CP1470&gt; show hostname
-CP1470
+CP1570&gt; show hostname
+CP1570
 
-CP1470&gt; show clock
-Thu Dec 31 07:30:00 IST 2026</pre>
+CP1570&gt; show clock
+Thu Dec 31 08:30:00 IST 2026</pre>
 
-  <h3>ג. רשת: ממשקים, ניתוב, ARP, DNS</h3>
-  <pre>CP1470&gt; show interfaces
+  <h3>ג. רשת: ממשקים, ניתוב, DNS</h3>
+  <pre>CP1570&gt; show interfaces
 Interface LAN   state on   mac-addr 00:1c:7f:xx:xx:xx  ipv4-address 192.168.10.1/24
 Interface WAN   state on   mac-addr 00:1c:7f:xx:xx:xy  ipv4-address 203.0.113.10/29
-Interface DMZ   state off
 
-CP1470&gt; show route
+CP1570&gt; show route
 default via 203.0.113.9 dev WAN
 192.168.10.0/24 dev LAN  scope link
 203.0.113.8/29 dev WAN  scope link
 
-CP1470&gt; show dns
+CP1570&gt; show dns
 Primary DNS   8.8.8.8
 Secondary DNS 1.1.1.1
 
-CP1470&gt; ping 8.8.8.8
+CP1570&gt; ping 8.8.8.8
 PING 8.8.8.8: 56 data bytes
 64 bytes from 8.8.8.8: icmp_seq=0 ttl=116 time=12.4 ms
 64 bytes from 8.8.8.8: icmp_seq=1 ttl=116 time=11.9 ms</pre>
-  <p>ב־Expert Mode אפשר גם: <code>arp -n</code> (טבלת ARP — מי ה־MAC של כל IP ברשת), <code>ip route get 8.8.8.8</code> (דרך איזה ממשק יוצאת תעבורה ליעד), <code>ifconfig</code> (מצב ממשקים ושגיאות).</p>
+  <p>ב־Expert: <code>arp -n</code> (MAC של כל IP), <code>ip route get 8.8.8.8</code> (דרך איזה ממשק יוצאים), <code>ifconfig</code> (מצב ושגיאות ממשקים).</p>
 
-  <h3>ד. צפייה בחוקים הקיימים — לפני שנוגעים</h3>
-  <pre>CP1470&gt; show access-rules type outgoing
+  <h3>ד. צפייה בחוקים — לפני שנוגעים</h3>
+  <pre>CP1570&gt; show access-rules type outgoing
 # פלט: טבלת חוקי היציאה לאינטרנט - מספר, שם, Source, Destination,
-#      Application, Service, Action, Log. ככה רואים איפה החוק שלנו צריך לשבת.
+#      Application, Service, Action, Log
 
-CP1470&gt; show access-rules type incoming-internal-and-vpn
-# פלט: טבלת חוקי כניסה / פנימי / VPN
+CP1570&gt; show access-rules type incoming-internal-and-vpn
+# פלט: חוקי כניסה / פנימי / VPN
 
-CP1470&gt; show access-rule type outgoing name Block-Youtube-PC-OFFICE-05
+CP1570&gt; show access-rule type outgoing name Block-Youtube-PC-OFFICE-05
 # פלט: פרטי חוק בודד לפי שם
 
-CP1470&gt; show access-rule type outgoing position 2
-# פלט: פרטי החוק שבמיקום 2 ברשימה הידנית</pre>
+CP1570&gt; show access-rule type outgoing position 2
+# פלט: החוק שבמיקום 2</pre>
 
   <h3>ה. יצירת חוק החסימה מה־CLI</h3>
-  <p>האובייקטים (מחשב, Custom URL) צריכים להתקיים קודם — יוצרים אותם ב־WebUI (פרק 4) או בודקים שמות קיימים עם TAB. אחר כך:</p>
-  <pre>CP1470&gt; add access-rule type outgoing name Block-Youtube-PC-OFFICE-05 action block-inform log log source PC-OFFICE-05 destination Any application-name youtube.com position 1 comment "Blocked per manager request"
+  <p>האובייקטים (מחשב, Custom URL) חייבים להתקיים קודם — יוצרים ב־WebUI (קטגוריה 6) או בודקים שמות עם TAB:</p>
+  <pre>CP1570&gt; add access-rule type outgoing name Block-Youtube-PC-OFFICE-05 action block-inform log log source PC-OFFICE-05 destination Any application-name youtube.com position 1 comment "Blocked per manager request"
 
-# פירוק הפקודה:
-#   name             שם החוק (בלי רווחים)
-#   action           block | block-inform | accept | ask | inform
-#   log              log | none | alert | account
-#   source           אובייקט המחשב (ה-Source)
-#   destination      Any (האתר מוגדר ב-application)
-#   application-name האפליקציה / ה-Custom URL לחסימה
-#   position         מיקום ברשימה - מעל חוק ההיתר הכללי
-#   comment          הערה בתיעוד החוק
+# פירוק: name=שם החוק | action=block/block-inform/accept/ask
+#        log=log/none/alert | source=אובייקט המחשב
+#        destination=Any | application-name=האתר/האפליקציה
+#        position=מעל חוק ההיתר הכללי
 
-CP1470&gt; save config
+CP1570&gt; save config
 # פלט: Configuration saved successfully</pre>
-  <div class="alert info"><b>שם האפליקציה:</b> אם יצרתם Custom URL בשם אחר, או שאתם משתמשים באפליקציה מובנית (למשל YouTube) — כתבו את השם המדויק כפי שהוא מופיע בממשק. הקלידו <code>application-name</code> ואז TAB כדי לראות את הרשימה שהמכשיר מכיר. שם לא קיים = שגיאת <span class="en">Bad parameter</span>.</div>
+  <div class="alert info"><b>שם האפליקציה:</b> כתבו את השם המדויק מהממשק. הקלידו <code>application-name</code> ואז TAB לרשימה שהמכשיר מכיר. שם לא קיים = שגיאת Bad parameter. להגבלת שעות מוסיפים: <code>hours-range-enabled true hours-range-from 08:00 hours-range-to 17:00</code>.</div>
 
-  <h3>ו. עריכה, השבתה ומחיקה של חוק</h3>
-  <pre>CP1470&gt; set access-rule type outgoing name Block-Youtube-PC-OFFICE-05 disabled true
-# החוק מושבת זמנית (לא נמחק) - שימושי לבדיקה מהירה
+  <h3>ו. עריכה, השבתה ומחיקה</h3>
+  <pre>CP1570&gt; set access-rule type outgoing name Block-Youtube-PC-OFFICE-05 disabled true
+# השבתה זמנית (לא מחיקה) - לבדיקה מהירה
 
-CP1470&gt; set access-rule type outgoing name Block-Youtube-PC-OFFICE-05 disabled false
-# החוק מופעל מחדש
+CP1570&gt; set access-rule type outgoing name Block-Youtube-PC-OFFICE-05 disabled false
+# הפעלה מחדש
 
-CP1470&gt; delete access-rule type outgoing name Block-Youtube-PC-OFFICE-05
-# מחיקת החוק לצמיתות
+CP1570&gt; delete access-rule type outgoing name Block-Youtube-PC-OFFICE-05
+# מחיקה לצמיתות
 
-CP1470&gt; save config</pre>
+CP1570&gt; save config</pre>
 
-  <h3>ז. גיבוי הגדרות וייצוא</h3>
-  <pre>CP1470&gt; show configuration
-# פלט: כל הגדרות המכשיר כסדרת פקודות Clish.
-# שמרו את הפלט לקובץ טקסט - זה תיעוד מלא של המצב הקיים.
-# שימו לב: הפלט עלול להכיל גיבובי סיסמאות - שמרו אותו במקום מאובטח.
+  <h3>ז. גיבוי וייצוא הגדרות</h3>
+  <pre>CP1570&gt; show configuration
+# פלט: כל ההגדרות כפקודות Clish. שמרו לקובץ טקסט כתיעוד.
+# עלול להכיל גיבובי סיסמות - שמרו במקום מאובטח.
 
-# ב-Expert Mode, ייצוא לקובץ על המכשיר:
-[Expert@CP1470]# clish -A -i -c "show configuration" -v &gt; /var/log/config.txt
-[Expert@CP1470]# clish -A -i -c "show access-rules type outgoing" -v &gt;&gt; /var/log/config.txt</pre>
+[Expert@CP1570]# clish -A -i -c "show configuration" -v &gt; /var/log/config.txt
+[Expert@CP1570]# clish -A -i -c "show access-rules type outgoing" -v &gt;&gt; /var/log/config.txt</pre>
 
-  <h3>ח. מצב ניהול וענן</h3>
-  <pre>CP1470&gt; show security-management mode
-# פלט לדוגמה: locally-managed  (או centrally-managed)
-
-# שינוי מצב ניהול - פעולה כבדה, רק בתכנון מראש ועם גיבוי:
-CP1470&gt; set security-management mode locally-managed
-CP1470&gt; set security-management mode centrally-managed</pre>
-  <div class="alert danger"><b>אזהרה:</b> מעבר בין ניהול מקומי למרכזי הוא לא «מתג» תמים — המדיניות המקומית לא עוברת אוטומטית למרכזית ולהפך, וצריך לבנות חוקים מחדש ולקבוע אמון (SIC) מול שרת הניהול. לא מריצים את זה כדי לפתור חסימת אתר.</div>
+  <h3>ח. מצב ניהול</h3>
+  <pre>CP1570&gt; show security-management mode
+# פלט לדוגמה: locally-managed  (או centrally-managed)</pre>
+  <div class="alert danger"><b>אזהרה:</b> מעבר בין ניהול מקומי למרכזי (<code>set security-management mode ...</code>) הוא פעולה כבדה: המדיניות לא עוברת אוטומטית, צריך לבנות חוקים מחדש ולקבוע אמון (SIC). לא מריצים כדי לפתור חסימת אתר.</div>
 
   <h3>ט. Expert Mode: אבחון מתקדם</h3>
-  <pre>CP1470&gt; expert
+  <pre>CP1570&gt; expert
 Enter expert password:
-[Expert@CP1470]# fw ver
-This is Check Point's software version R77.20.87 - Build 990173160
+[Expert@CP1570]# fw ver
+This is Check Point's software version R81.10.15
+# (דוגמת פורמט - הגרסה אצלכם עשויה להיות שונה)
 
-[Expert@CP1470]# fw stat
+[Expert@CP1570]# fw stat
 HOST      POLICY     DATE
-localhost Standard   31Dec2026 07:30:00
-# שם המדיניות הפעילה ומתי הותקנה
+localhost Standard   31Dec2026 08:30:00
+# המדיניות הפעילה ומתי הותקנה
 
-[Expert@CP1470]# fw tab -t connections -s
-# סיכום טבלת החיבורים הפעילים (כמה חיבורים פתוחים כרגע)
+[Expert@CP1570]# fw tab -t connections -s
+# סיכום חיבורים פעילים
 
-[Expert@CP1470]# cpstat fw
-# סטטיסטיקות Firewall: מדיניות, ממשקים, תעבורה
+[Expert@CP1570]# cpstat fw
+# סטטיסטיקות Firewall
 
-[Expert@CP1470]# cplic print
-# רישיונות מותקנים ותאריכי תפוגה - כאן בודקים אם URL Filtering בתוקף
+[Expert@CP1570]# cplic print
+# רישיונות ותפוגות - כאן בודקים URL Filtering
 
-[Expert@CP1470]# top
-# עומס CPU וזיכרון בזמן אמת (q ליציאה)
+[Expert@CP1570]# top
+# CPU וזיכרון בזמן אמת (q ליציאה)
 
-[Expert@CP1470]# df -h
-# מקום פנוי בדיסק - דיסק מלא = לוגים ושירותים נופלים</pre>
-  <p>פקודות Expert נוספות לאבחון עמוק (בזהירות, במכשיר חי): <code>fw ctl zdebug drop</code> מציג חבילות שנזרקות בזמן אמת — שימושי לראות חסימה קורית, אבל מייצר פלט רב; עוצרים עם Ctrl+C. <code>cpinfo -y all</code> מציג חבילות ותיקונים מותקנים.</p>
+[Expert@CP1570]# df -h
+# מקום בדיסק - דיסק מלא מפיל לוגים ושירותים</pre>
+  <p>עוד לאבחון עמוק בזהירות: <code>fw ctl zdebug drop</code> מציג חבילות שנזרקות בזמן אמת (פלט רב, Ctrl+C לעצירה); <code>cpinfo -y all</code> מציג חבילות ותיקונים.</p>
 
-  <h3>י. שרת ניהול מרכזי (אם קיים) — mgmt_cli</h3>
-  <p>כשה־1470 מנוהל מ־SmartConsole, החוקים לא נערכים על המכשיר אלא בשרת הניהול. שם אפשר גם ב־CLI:</p>
+  <h3>י. שרת ניהול מרכזי — mgmt_cli</h3>
   <pre># על שרת הניהול (או Smart-1 Cloud דרך API):
 mgmt_cli -r true show hosts
 mgmt_cli -r true add host name "PC-OFFICE-05" ip-address "192.168.10.50"
 mgmt_cli -r true publish
-# ואז התקנת מדיניות על ה-Gateway דרך SmartConsole / API</pre>
-  <p>גם כאן: בלי <span class="en">Publish</span> ובלי <span class="en">Install Policy</span> שום דבר לא מגיע ל־1470.</p>
+# ואז Install Policy על ה-1570 דרך SmartConsole / API</pre>
 </section>
 
-<section id="faq">
-  <h2 class="sec">שאלות נפוצות</h2>
+<section id="trouble">
+  <h2 class="sec">תקלות נפוצות ושאלות</h2>
+  <table>
+    <tr><th>תופעה</th><th>סיבה סבירה</th><th>מה בודקים / מתקנים</th></tr>
+    <tr><td>האתר עדיין נפתח במחשב החסום</td><td>חוק מתחת להיתר; IP שונה; מחשב עוקף את ה־1570; חיבור ישן פתוח</td><td>סדר חוקים, ipconfig מול האובייקט, Gateway, סגירת דפדפן + Flush DNS, לוג</td></tr>
+    <tr><td>האתר חסום לכולם</td><td>Source = Any/רשת, או עריכה ב־Plan משותף</td><td>צמצמו Source למחשב; בפורטל ערכו ב־Gateway</td></tr>
+    <tr><td>החוק נעלם אחרי זמן</td><td>נערך במקום הלא נכון (Manage in SMP)</td><td>בדקו מתג ניהול, ערכו במקום אחד</td></tr>
+    <tr><td>ב־SmartConsole החוק לא עובד</td><td>Publish בלי Install, או Install On שגוי</td><td>Install Policy על ה־1570 הנכון</td></tr>
+    <tr><td>אין הודעת חסימה, רק שגיאת דפדפן</td><td>HTTPS בלי Inspection</td><td>תקין; הודעה מסודרת דורשת Inspection + תעודה</td></tr>
+    <tr><td>חלק מהאתר עובד</td><td>דומייני CDN/API נוספים</td><td>בדקו בלוג מה עובר, הוסיפו לקבוצה או השתמשו באפליקציה מובנית</td></tr>
+    <tr><td>עבד שבוע ואז הפסיק</td><td>IP השתנה (DHCP) או מנוי פג</td><td>Reserve IP לפי MAC; בדקו Home &gt; License</td></tr>
+    <tr><td>המכשיר לא מופיע בפורטל</td><td>טננט שגוי, לא חובר לענן, חשבון אחר, DNS/NTP</td><td>פרק Infinity, תרחיש ג׳ — בלי Factory Reset</td></tr>
+    <tr><td>אפשרות לא מופיעה בממשק</td><td>גרסת קושחה, תת־דגם, רישיון או הרשאות</td><td>בדקו Home &gt; System / License; חפשו ב־Site Map</td></tr>
+  </table>
 
-  <details><summary>למה לא פשוט לחסום את ה־IP של האתר ב־Destination?</summary>
-  <p>כי לאתר גדול אין IP אחד. YouTube/Facebook/TikTok יושבים על מאות ואלפי כתובות CDN שמתחלפות לפי מיקום ועומס, ואותן כתובות משרתות גם שירותים אחרים. חסימת IP אחד לא תעבוד, וחסימת טווח שלם עלולה לשבור שירותים לגיטימיים. לכן חוסמים לפי דומיין/אפליקציה בעמודת Application, עם Destination = Any/Internet.</p></details>
+  <details><summary>למה לא לחסום את ה־IP של האתר ב־Destination?</summary>
+  <p>לאתר גדול אין IP אחד: מאות כתובות CDN מתחלפות, שמשרתות גם שירותים אחרים. חסימת IP אחד לא תעבוד, וחסימת טווח תשבור שירותים לגיטימיים. חוסמים לפי דומיין/אפליקציה ב־Application, עם Destination = Any/Internet.</p></details>
 
   <details><summary>אפשר לחסום רק בשעות עבודה?</summary>
-  <p>כן. בחוק ב־1470 אפשר להגביל לשעות (<span class="en">Time / Hours Range</span>), ב־SmartConsole מוסיפים אובייקט <span class="en">Time</span>, וב־CLI מוסיפים לפקודה <code>hours-range-enabled true hours-range-from 08:00 hours-range-to 17:00</code>.</p></details>
+  <p>כן: בחוק ב־1570 מגבילים ב־Time/Hours Range, ב־SmartConsole מוסיפים אובייקט Time, וב־CLI: <code>hours-range-enabled true hours-range-from 08:00 hours-range-to 17:00</code>.</p></details>
 
-  <details><summary>אפשר לחסום לפי משתמש במקום לפי מחשב?</summary>
-  <p>כן, עם <span class="en">User Awareness</span> וקבוצות Active Directory: ה־Source יהיה קבוצת משתמשים במקום אובייקט IP. זה עדיף כשהמשתמש עובר בין מחשבים, ופחות טוב כשכמה אנשים חולקים מחשב אחד.</p></details>
+  <details><summary>אפשר לחסום לפי משתמש במקום מחשב?</summary>
+  <p>כן, עם User Awareness וקבוצות Active Directory: Source = קבוצת משתמשים. עדיף כשהמשתמש עובר בין מחשבים; פחות טוב כשחולקים מחשב אחד.</p></details>
 
-  <details><summary>מה ההבדל בין Block ל־Block &amp; Inform ל־Ask?</summary>
-  <p><b>Block</b> — חסימה שקטה, המשתמש רואה שגיאת דפדפן. <b>Block &amp; Inform</b> — חסימה עם הודעת הסבר (ב־HTTPS ההודעה דורשת בדרך כלל HTTPS Inspection). <b>Ask</b> — המשתמש נשאל אם זה לצורכי עבודה ויכול להמשיך; זו לא חסימה, זה תיעוד והרתעה.</p></details>
+  <details><summary>מה ההבדל בין Block, Block &amp; Inform ו־Ask?</summary>
+  <p><b>Block</b> — שקט, שגיאת דפדפן. <b>Block &amp; Inform</b> — עם הודעת הסבר (ב־HTTPS דורש בדרך כלל Inspection). <b>Ask</b> — המשתמש מאשר וממשיך; תיעוד והרתעה, לא חסימה.</p></details>
 
-  <details><summary>ה־1470 עדיין בטוח לשימוש?</summary>
-  <p>הוא עובד, אבל בסוף תמיכה מאוקטובר 2024: אין תיקוני אבטחה, אין חתימות חדשות מובטחות, והקושחה תקועה ב־R77.20.87. למכשיר שיושב על קו אינטרנט של עסק, ההמלצה המקצועית היא לתכנן החלפה ל־1570/1590 או 1600/1800 עם מנוי בתוקף. עד אז: סיסמאות חזקות, ניהול רק מהרשת הפנימית, גיבויים, ולא לחשוף ממשק ניהול לאינטרנט.</p></details>
+  <details><summary>צריך ניהול לנתב בזק כדי לחסום אתר ב־1570?</summary>
+  <p>לא, כל עוד המחשבים מאחורי ה־1570. ניהול הנתב נדרש רק כשהמחשב עוקף את ה־1570 או לפתיחת פורטים נכנסת/VPN נכנס ב־Double NAT.</p></details>
 
-  <details><summary>צריך ניהול לנתב בזק כדי לחסום אתר ב־Check Point?</summary>
-  <p>לא, כל עוד המחשבים מאחורי ה־1470 והתעבורה עוברת דרכו. ניהול הנתב נדרש רק אם המחשב עוקף את ה־1470 (למשל Wi-Fi של הנתב) וצריך לשנות טופולוגיה, או לפתיחת פורטים נכנסת. ראו פרק 7.</p></details>
+  <details><summary>איפה מתחילים כל טיפול במכשיר?</summary>
+  <p>קטגוריה 1, Home: System (חי? ISP ירוק? גרסה?) ← License ← Security Management (מי מנהל?) ← Notifications. ורק אז הולכים לקטגוריה הרלוונטית.</p></details>
 </section>
 
 <footer>
   <h3 style="margin-top:0">מקורות רשמיים (Check Point)</h3>
   <ul class="srcs">
-    <li><a href="https://sc1.checkpoint.com/documents/SMB_R81.10.X/AdminGuides_Locally_Managed/EN/Content/Topics/Working-with-Firewall-Access-Policy.htm" target="_blank" rel="noopener">Working with the Firewall Access Policy — Spark Locally Managed Admin Guide</a> (מבנה החוקים זהה בעיקרו גם ב־1400/R77.20)</li>
+    <li><a href="https://sc1.checkpoint.com/documents/SMB_R81.10.X/AdminGuides_Locally_Managed/EN/CP_R81.10.X_Quantum_Spark_1500_1600_1800_1900_2000_Appliances_Locally_Managed_AdminGuide.pdf" target="_blank" rel="noopener">R81.10.X Quantum Spark 1500/1600/1800/1900/2000 Locally Managed Administration Guide</a> — המדריך הרשמי לסדרה של ה־1570</li>
+    <li><a href="https://sc1.checkpoint.com/documents/SMB_R81.10.X/AdminGuides_Locally_Managed/EN/Content/Topics/Working-with-Firewall-Access-Policy.htm" target="_blank" rel="noopener">Working with the Firewall Access Policy — Spark Locally Managed</a></li>
     <li><a href="https://sc1.checkpoint.com/documents/SMB_R81.10.X/AdminGuides_Locally_Managed/EN/Content/Topics/Managing-Applications-URLs.htm" target="_blank" rel="noopener">Managing Applications &amp; URLs — Custom URL / Custom Application</a></li>
     <li><a href="https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SecurityManagement_AdminGuide/Content/Topics-SECMG/Creating-Application-Control-and-URL-Filtering-Rules.htm" target="_blank" rel="noopener">Creating Application Control and URL Filtering Rules — SmartConsole</a></li>
     <li><a href="https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Quantum-Spark-Management/Content/Topics-QSM/Plans.htm" target="_blank" rel="noopener">Quantum Spark Management in Infinity Portal — Plans &amp; Gateways</a></li>
     <li><a href="https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Harmony-Connect-Admin-Guide/Topics-Harmony-Connect-AG/Policy/Internet-Access.htm" target="_blank" rel="noopener">Harmony Connect — Internet Access Policy</a></li>
+    <li><a href="https://support.checkpoint.com/results/sk/sk179004" target="_blank" rel="noopener">sk179004 — R81.10 for Spark Appliances (1500/1600/1800)</a></li>
     <li><a href="https://support.checkpoint.com/results/sk/sk180467" target="_blank" rel="noopener">sk180467 — Spark Management Application in Infinity Portal</a></li>
-    <li><a href="https://sc1.checkpoint.com/documents/SMB_R80.20.50/CLI/Topics/add-access-rule-type-outgoing.htm" target="_blank" rel="noopener">CLI Reference — add access-rule type outgoing</a></li>
-    <li><a href="https://www.checkpoint.com/support-services/support-life-cycle-policy/" target="_blank" rel="noopener">Check Point Support Life Cycle Policy — סוף תמיכה ל־1400/R77.20</a></li>
   </ul>
-  <p>המדריך נכתב כהסבר כללי לעבודה מקצועית. לפני שינוי במכשיר חי של לקוח: גיבוי, אישור, חלון תחזוקה ובדיקה אחרי השינוי. שמות תפריטים עשויים להשתנות מעט בין גרסאות קושחה.</p>
+  <p>המדריך נכתב כהסבר כללי לעבודה מקצועית על Quantum Spark 1570. לפני שינוי במכשיר חי של לקוח: גיבוי, אישור, חלון תחזוקה ובדיקה אחרי השינוי. שמות תפריטים עשויים להשתנות מעט בין גרסאות קושחה ותת־דגמים.</p>
   <p>Created by Liviu Holivia</p>
 </footer>
 </div>
@@ -744,12 +886,8 @@ mgmt_cli -r true publish
       ifaceEl=document.getElementById('f-iface'), out=document.getElementById('rule-out'),
       copyBtn=document.getElementById('btn-copy'), copyMsg=document.getElementById('copy-msg');
   var summary='';
-
-  function cleanSite(s){
-    return s.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];
-  }
+  function cleanSite(s){return s.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0];}
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-
   function render(){
     var name=(nameEl.value.trim()||'PC-01').replace(/\s+/g,'-');
     var ip=ipEl.value.trim()||'192.168.1.50';
@@ -757,10 +895,8 @@ mgmt_cli -r true publish
     var action=actEl.value, iface=ifaceEl.value;
     var ruleName='Block-'+site.split('.')[0]+'-'+name;
     var dest, appCol, steps;
-
     if(iface==='harmony'){
-      dest='אובייקט האתר: '+site;
-      appCol='— (האתר ב-Destination)';
+      dest='אובייקט האתר: '+site; appCol='— (האתר ב-Destination)';
       steps=[
         'Infinity Portal > Harmony Connect > Policy > Internet Access',
         'Manage Objects: צרו/בחרו אובייקט אתר עבור '+site,
@@ -773,8 +909,8 @@ mgmt_cli -r true publish
       steps=[
         'Object Explorer > New > Host: '+name+' = '+ip,
         'Object Explorer > New > Custom Application/Site: URL List = '+site+' , *.'+site,
-        'ודאו Application Control + URL Filtering פעילים על ה-Gateway',
-        'Security Policies > Access Control: חוק מעל ההיתר הכללי — Source='+name+', Destination=Internet, Services & Applications='+site+', Action=Drop/Block, Track=Log, Install On=ה-1470',
+        'ודאו Application Control + URL Filtering פעילים על ה-1570',
+        'Security Policies > Access Control: חוק מעל ההיתר הכללי — Source='+name+', Destination=Internet, Services & Applications='+site+', Action=Drop/Block, Track=Log, Install On=ה-1570',
         'Publish ואז Install Policy (שני שלבים!)',
         'בדיקה מהמחשב + לוג ב-Logs & Monitor'
       ];
@@ -782,7 +918,7 @@ mgmt_cli -r true publish
       dest='Any'; appCol='Application: '+site;
       steps=[
         'portal.checkpoint.com > Quantum > Spark Management (טננט נכון!)',
-        'Gateways: בחרו את ה-1470, ודאו שהוא מחובר (Last Seen)',
+        'Gateways: בחרו את ה-1570, ודאו שהוא מחובר (Last Seen)',
         'ערכו ב-Gateway (דריסה מקומית) ולא ב-Plan משותף, אלא אם החסימה לכל הלקוחות',
         'ודאו Manage in SMP = ON עבור Access Policy, אחרת עורכים ב-WebUI המקומי',
         'אובייקט מחשב: '+name+' = '+ip+' (עם Reserve IP לפי MAC אם אפשר)',
@@ -793,26 +929,25 @@ mgmt_cli -r true publish
     } else {
       dest='Any'; appCol='Application: '+site;
       steps=[
-        'WebUI > Users & Objects > Network Objects > New > Single IP: '+name+' = '+ip+' (+ Reserve IP לפי MAC)',
-        'Users & Objects > Applications & URLs: חפשו אפליקציה מובנית, או New > Custom URL: '+site,
-        'Access Policy > Firewall > Policy > Outgoing access to the Internet',
+        'קטגוריה 1 Home: בדקו System (ISP ירוק), License בתוקף, Security Management = Locally Managed',
+        'קטגוריה 2 Device > Local Network: Reserve IP למחשב '+name+' ('+ip+') לפי MAC',
+        'קטגוריה 6 Users and Objects > Network Resources > Network Objects > New > Single IP: '+name+' = '+ip,
+        'קטגוריה 6 Users and Objects > Network Resources > Applications and URLs: אפליקציה מובנית או New > Custom URL: '+site,
+        'קטגוריה 3 Access Policy > Firewall > Policy > Outgoing access to the Internet',
         'New Rule מעל חוק ההיתר הכללי: Name='+ruleName+', Source='+name+', Destination=Any, Application='+site+', Action='+action.replace('&amp;','&')+', Log=Log',
-        'Apply (ב-1470 מקומי החוק פעיל מיד)',
-        'בדיקה: מהמחשב החסום האתר לא נפתח, ממחשב אחר כן, ויש לוג Block'
+        'Apply (בניהול מקומי החוק פעיל מיד)',
+        'קטגוריה 7 Logs and Monitoring > Logs > Security Logs: בדקו אירוע Block, ומהמחשב החסום האתר לא נפתח וממחשב אחר כן'
       ];
     }
-
     var cli='';
     if(iface==='webui'||iface==='infinity'){
-      cli='\nפקודת CLI מקבילה (Clish על ה-1470, אחרי יצירת האובייקטים):\n'+
+      cli='\nפקודת CLI מקבילה (Clish על ה-1570, אחרי יצירת האובייקטים):\n'+
         'add access-rule type outgoing name '+ruleName+' action '+(action.indexOf('Inform')>-1?'block-inform':action.toLowerCase())+
         ' log log source '+name+' destination Any application-name '+site+' position 1\nsave config';
     }
-
     summary='חוק חסימה: '+ruleName+'\nSource: '+name+' ('+ip+')\nDestination: '+dest+'\n'+appCol+
       '\nAction: '+action.replace('&amp;','&')+'\nLog: Log\n\nצעדים:\n'+
       steps.map(function(s,i){return (i+1)+'. '+s;}).join('\n')+cli;
-
     out.innerHTML=
       '<div class="flow" role="img" aria-label="שורת החוק שנבנתה">'+
       '<div class="cell src"><div class="h">Source</div><div class="v">'+esc(name)+'</div><div class="s">'+esc(ip)+'</div></div>'+
@@ -827,7 +962,6 @@ mgmt_cli -r true publish
       steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>'+
       (cli?'<pre>'+esc(cli.trim())+'</pre>':'');
   }
-
   [nameEl,ipEl,siteEl,actEl,ifaceEl].forEach(function(el){
     el.addEventListener('input',render); el.addEventListener('change',render);
   });
